@@ -111,7 +111,7 @@
 		"useRootPaddingAwareAlignments": true,
 		"custom": {
 			"uptime": { "since": "2024-06-01T00:00:00Z" },
-			"version": "v3.0 · 2026.10"
+			"version": "v3.2 · 2026.11"
 		}
 	},
 	"styles": {

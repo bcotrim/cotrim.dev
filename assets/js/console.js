@@ -25,9 +25,33 @@
 		});
 	}
 
+	function clockTicker() {
+		const clocks = [];
+		document.querySelectorAll('[data-con-clock]').forEach((node) => {
+			try {
+				clocks.push({
+					node,
+					format: new Intl.DateTimeFormat('en-GB', {
+						timeZone: node.getAttribute('data-tz') || undefined,
+						hour: '2-digit',
+						minute: '2-digit',
+						second: '2-digit',
+						timeZoneName: 'short',
+					}),
+				});
+			} catch (_) {}
+		});
+		return () => {
+			const now = new Date();
+			clocks.forEach(({ node, format }) => { node.textContent = format.format(now); });
+		};
+	}
+
 	function initUptime() {
-		tickUptime();
-		setInterval(tickUptime, 1000);
+		const tickClock = clockTicker();
+		const tick = () => { tickUptime(); tickClock(); };
+		tick();
+		setInterval(tick, 1000);
 	}
 
 	function initActiveNav() {

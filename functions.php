@@ -67,17 +67,16 @@ add_action( 'wp_enqueue_scripts', 'cotrimdev_enqueue_assets' );
 
 function cotrimdev_palette_data( $version ) {
 	$posts = array();
-	$ids   = get_posts(
+	$all   = get_posts(
 		array(
 			'post_type'      => 'post',
 			'post_status'    => 'publish',
 			'posts_per_page' => -1,
 			'orderby'        => 'date',
 			'order'          => 'DESC',
-			'fields'         => 'ids',
 		)
 	);
-	foreach ( $ids as $id ) {
+	foreach ( wp_list_pluck( $all, 'ID' ) as $id ) {
 		$posts[] = array(
 			'number' => sprintf( '#%03d', cotrimdev_post_number( $id ) ),
 			'title'  => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
@@ -268,11 +267,67 @@ function cotrimdev_primary_tag( $post_id ) {
 	return 'essay';
 }
 
-/**
- * Running index: total post count - current position (newest = highest number).
- * Cached per-request in a static array.
- */
+function cotrimdev_register_post_meta() {
+	register_post_meta(
+		'post',
+		'cotrim_number',
+		array(
+			'type'              => 'integer',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'absint',
+			'auth_callback'     => function () {
+				return current_user_can( 'edit_posts' );
+			},
+		)
+	);
+	cotrimdev_backfill_post_numbers();
+}
+add_action( 'init', 'cotrimdev_register_post_meta' );
+
+function cotrimdev_backfill_post_numbers() {
+	global $wpdb;
+	if ( get_option( 'cotrimdev_numbers_backfilled' ) ) {
+		return;
+	}
+	$numbered = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = %s", 'cotrim_number' ) );
+	if ( 0 === $numbered ) {
+		$ids = get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'orderby'        => 'date',
+				'order'          => 'ASC',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+		foreach ( $ids as $i => $id ) {
+			update_post_meta( $id, 'cotrim_number', $i + 1 );
+		}
+	}
+	update_option( 'cotrimdev_numbers_backfilled', 1 );
+}
+
+function cotrimdev_assign_post_number( $new_status, $old_status, $post ) {
+	global $wpdb;
+	if ( 'publish' !== $new_status || 'publish' === $old_status || 'post' !== $post->post_type ) {
+		return;
+	}
+	cotrimdev_backfill_post_numbers();
+	if ( (int) get_post_meta( $post->ID, 'cotrim_number', true ) > 0 ) {
+		return;
+	}
+	$max = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(CAST(meta_value AS UNSIGNED)) FROM {$wpdb->postmeta} WHERE meta_key = %s", 'cotrim_number' ) );
+	update_post_meta( $post->ID, 'cotrim_number', $max + 1 );
+}
+add_action( 'transition_post_status', 'cotrimdev_assign_post_number', 10, 3 );
+
 function cotrimdev_post_number( $post_id ) {
+	$stored = (int) get_post_meta( $post_id, 'cotrim_number', true );
+	if ( $stored > 0 ) {
+		return $stored;
+	}
 	static $map = null;
 	if ( null === $map ) {
 		$all = get_posts(

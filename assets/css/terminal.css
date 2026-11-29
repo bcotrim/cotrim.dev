@@ -251,7 +251,10 @@ body.cotrimdev-retro-theme .wp-site-blocks > footer {
 	color: var(--dim);
 }
 
-[data-con-uptime] { font-variant-numeric: tabular-nums; }
+[data-con-uptime],
+[data-con-clock] { font-variant-numeric: tabular-nums; }
+
+.con-local { color: var(--dim); white-space: nowrap; }
 
 .con-pulse {
 	display: inline-block;
@@ -1511,6 +1514,15 @@ hr.wp-block-separator,
 
 	.con-caret { display: none; }
 	.con-nav .wp-block-navigation-item__content { padding: 6px 7px; font-size: 12px; }
+	.con-shell-end { gap: 4px; }
+
+	.con-status {
+		flex-wrap: wrap;
+		gap: 8px 24px;
+		padding-block: 16px;
+	}
+
+	.con-build { width: 100%; }
 
 	.con-postlist a.con-row { grid-template-columns: 36px 1fr auto; gap: 12px; }
 	.con-postlist .col-date { display: none; }
