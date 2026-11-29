@@ -115,6 +115,52 @@
 		update();
 	}
 
+	function initPalette() {
+		const cfg = window.cotrimPalette;
+		if (!cfg || !cfg.assets) return;
+		const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+		let loading = null;
+
+		function inject(tag, attrs) {
+			return new Promise((resolve, reject) => {
+				const node = document.createElement(tag);
+				Object.assign(node, attrs);
+				node.onload = resolve;
+				node.onerror = reject;
+				document.head.append(node);
+			});
+		}
+
+		function load() {
+			if (!loading) {
+				loading = Promise.all([
+					inject('link', { rel: 'stylesheet', href: cfg.assets.css }),
+					inject('script', { src: cfg.assets.js, async: true }),
+				]).catch((err) => { loading = null; throw err; });
+			}
+			return loading;
+		}
+
+		const show = () => load().then(() => { if (cfg.open) cfg.open(); }).catch(() => {});
+		const isTyping = (t) => t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName));
+
+		document.querySelectorAll('[data-palette-open]').forEach((button) => {
+			const key = button.querySelector('[data-palette-key]');
+			if (key) key.textContent = isMac ? '⌘K' : 'ctrl K';
+			button.hidden = false;
+			button.addEventListener('pointerenter', load, { once: true });
+			button.addEventListener('click', show);
+		});
+
+		document.addEventListener('keydown', (event) => {
+			const combo = (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k';
+			const slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isTyping(event.target);
+			if (!combo && !slash) return;
+			event.preventDefault();
+			if (!document.querySelector('dialog.palette[open]')) show();
+		});
+	}
+
 	const motion = () => document.documentElement.classList.contains('con-js');
 	const GLYPHS = '.,:;-~=+*o#%@';
 	const glyph = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
@@ -264,6 +310,7 @@
 		initActiveNav();
 		initBlogFilter();
 		initReadingProgress();
+		initPalette();
 		initMotion();
 	});
 })();

@@ -44,8 +44,52 @@ function cotrimdev_enqueue_assets() {
 		$version,
 		true
 	);
+
+	wp_add_inline_script(
+		'cotrimdev-console',
+		'window.cotrimPalette = ' . wp_json_encode( cotrimdev_palette_data( $version ) ) . ';',
+		'before'
+	);
 }
 add_action( 'wp_enqueue_scripts', 'cotrimdev_enqueue_assets' );
+
+function cotrimdev_palette_data( $version ) {
+	$posts = array();
+	$ids   = get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'fields'         => 'ids',
+		)
+	);
+	foreach ( $ids as $id ) {
+		$posts[] = array(
+			'number' => sprintf( '#%03d', cotrimdev_post_number( $id ) ),
+			'title'  => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+			'slug'   => get_post_field( 'post_name', $id ),
+			'url'    => get_permalink( $id ),
+			'tag'    => cotrimdev_primary_tag( $id ),
+		);
+	}
+	$base = get_stylesheet_directory_uri() . '/assets/';
+	return array(
+		'posts'  => $posts,
+		'links'  => array(
+			'github'   => 'https://github.com/bcotrim',
+			'linkedin' => 'https://linkedin.com/in/bcotrim',
+			'mail'     => 'mailto:bernardo@cotrim.dev',
+			'rss'      => home_url( '/feed/' ),
+		),
+		'blog'   => home_url( '/blog/' ),
+		'assets' => array(
+			'js'  => add_query_arg( 'ver', $version, $base . 'js/palette.js' ),
+			'css' => add_query_arg( 'ver', $version, $base . 'css/palette.css' ),
+		),
+	);
+}
 
 add_filter( 'syntax_highlighting_code_block_styling', '__return_false' );
 

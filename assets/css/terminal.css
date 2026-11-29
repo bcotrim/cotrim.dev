@@ -167,6 +167,36 @@ body.cotrimdev-retro-theme .wp-site-blocks > footer {
 	animation: con-blink 1.05s steps(2, jump-none) infinite;
 }
 
+.con-shell-end {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.con-cmd {
+	padding: 5px 8px;
+	border: 1px solid var(--line);
+	border-radius: var(--r-md);
+	background: transparent;
+	color: var(--dim);
+	cursor: pointer;
+	transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+.con-cmd[hidden] { display: none; }
+
+.con-cmd:hover {
+	color: var(--green-hi);
+	border-color: transparent;
+	box-shadow: var(--glow);
+}
+
+.con-cmd kbd {
+	font: 400 12px/1 var(--mono);
+	white-space: nowrap;
+}
+
 .con-nav .wp-block-navigation__container { gap: 4px; }
 
 .con-nav .wp-block-navigation-item__content {
