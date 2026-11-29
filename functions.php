@@ -72,6 +72,81 @@ function cotrimdev_post_title_transition( $content ) {
 }
 add_filter( 'render_block_core/post-title', 'cotrimdev_post_title_transition' );
 
+function cotrimdev_sidenotes( $content ) {
+	if ( ! is_singular( 'post' ) || false === strpos( $content, 'data-fn=' ) ) {
+		return $content;
+	}
+	if ( ! preg_match( '#<ol\b[^>]*class="[^"]*\bwp-block-footnotes\b[^"]*"[^>]*>(.*?)</ol>#s', $content, $list ) ) {
+		return $content;
+	}
+	preg_match_all( '#<li\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</li>#s', $list[1], $items, PREG_SET_ORDER );
+	$notes = array();
+	foreach ( $items as $item ) {
+		$backlink          = '#\s*<a\b[^>]*href="\#' . preg_quote( $item[1], '#' ) . '-link"[^>]*>.*?</a>\s*$#s';
+		$notes[ $item[1] ] = trim( preg_replace( $backlink, '', $item[2] ) );
+	}
+	if ( ! $notes ) {
+		return $content;
+	}
+	return preg_replace_callback(
+		'#<sup\b[^>]*\bdata-fn="([^"]+)"[^>]*>.*?</sup>#s',
+		function ( $m ) use ( $notes ) {
+			if ( ! isset( $notes[ $m[1] ] ) ) {
+				return $m[0];
+			}
+			return $m[0] . '<span class="con-sidenote" role="note"><span class="con-sidenote-num">' . esc_html( trim( wp_strip_all_tags( $m[0] ) ) ) . '</span> ' . $notes[ $m[1] ] . '</span>';
+		},
+		$content
+	);
+}
+add_filter( 'render_block_core/post-content', 'cotrimdev_sidenotes' );
+
+function cotrimdev_heading_id( $base, $keep = false ) {
+	static $seen = array();
+	if ( null === $base ) {
+		$seen = array();
+		return '';
+	}
+	$base = '' === $base ? 'section' : $base;
+	$id   = $base;
+	for ( $n = 2; ! $keep && isset( $seen[ $id ] ); $n++ ) {
+		$id = $base . '-' . $n;
+	}
+	$seen[ $id ] = true;
+	return $id;
+}
+
+function cotrimdev_reset_heading_ids( $pre, $block ) {
+	if ( 'core/post-content' === $block['blockName'] ) {
+		cotrimdev_heading_id( null );
+	}
+	return $pre;
+}
+add_filter( 'pre_render_block', 'cotrimdev_reset_heading_ids', 10, 2 );
+
+function cotrimdev_heading_anchor( $html ) {
+	if ( ! is_singular( 'post' ) || ! preg_match( '#^\s*<h([2-4])\b([^>]*)>(.*)</h\1>\s*$#s', $html, $m ) ) {
+		return $html;
+	}
+	$attrs = $m[2];
+	$label = trim( wp_strip_all_tags( $m[3] ) );
+	if ( preg_match( '#\bid="([^"]+)"#', $attrs, $existing ) ) {
+		$id = cotrimdev_heading_id( $existing[1], true );
+	} else {
+		$id    = cotrimdev_heading_id( sanitize_title( $label ) );
+		$attrs = ' id="' . esc_attr( $id ) . '"' . $attrs;
+	}
+	return sprintf(
+		'<h%1$s%2$s>%3$s<a class="con-anchor" href="#%4$s" aria-label="%5$s">#</a></h%1$s>',
+		$m[1],
+		$attrs,
+		$m[3],
+		esc_attr( $id ),
+		esc_attr( 'Link to section: ' . $label )
+	);
+}
+add_filter( 'render_block_core/heading', 'cotrimdev_heading_anchor' );
+
 function cotrimdev_sc_portrait() {
 	$path = get_stylesheet_directory() . '/assets/portrait.txt';
 	if ( ! is_readable( $path ) ) {
@@ -329,6 +404,23 @@ function cotrimdev_sc_post_meta() {
 	);
 }
 add_shortcode( 'con_post_meta', 'cotrimdev_sc_post_meta' );
+
+function cotrimdev_sc_post_rail() {
+	$id  = get_the_ID();
+	$tag = cotrimdev_primary_tag( $id );
+
+	return sprintf(
+		'<aside class="con-rail" aria-label="Post details"><div class="con-rail-inner"><a class="con-back" href="%1$s"><span class="sign">~ $</span> cd ..</a><p class="con-rail-num">#%2$03d</p><dl class="con-rail-meta"><div><dt>date</dt><dd><time datetime="%3$s">%4$s</time></dd></div><div><dt>read</dt><dd>%5$s</dd></div><div><dt>tag</dt><dd><a class="con-badge con-badge--%6$s" href="%7$s">%6$s</a></dd></div></dl></div></aside>',
+		esc_url( home_url( '/blog' ) ),
+		(int) cotrimdev_post_number( $id ),
+		esc_attr( get_the_date( 'c', $id ) ),
+		esc_html( get_the_date( 'Y.m.d', $id ) ),
+		esc_html( str_replace( 'm', ' min', cotrimdev_reading_time( $id ) ) ),
+		esc_attr( $tag ),
+		esc_url( add_query_arg( 'tag', $tag, home_url( '/blog/' ) ) )
+	);
+}
+add_shortcode( 'con_post_rail', 'cotrimdev_sc_post_rail' );
 
 function cotrimdev_sc_post_dek() {
 	$id      = get_the_ID();

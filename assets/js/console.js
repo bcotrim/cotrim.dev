@@ -100,13 +100,13 @@
 
 	function initReadingProgress() {
 		const bar = document.querySelector('[data-con-progress] .con-progress-fill');
-		if (!bar) return;
+		if (!bar || (window.CSS && CSS.supports('animation-timeline: scroll()'))) return;
 		let ticking = false;
 		function update() {
 			const doc = document.documentElement;
 			const max = doc.scrollHeight - window.innerHeight;
-			const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-			bar.style.width = pct + '%';
+			const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+			bar.style.transform = `scaleX(${ratio})`;
 			ticking = false;
 		}
 		window.addEventListener('scroll', () => {
