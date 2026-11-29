@@ -47,6 +47,8 @@ function cotrimdev_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'cotrimdev_enqueue_assets' );
 
+add_filter( 'syntax_highlighting_code_block_styling', '__return_false' );
+
 /**
  * Body class used as the scoping root for console.css.
  */

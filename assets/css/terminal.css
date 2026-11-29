@@ -992,7 +992,7 @@ h1.con-h1-post {
 .con-article .wp-block-post-content li { margin-bottom: 6px; }
 .con-article .wp-block-post-content li::marker { color: var(--faint); }
 
-.con-article .wp-block-post-content :not(pre) > code {
+.con-article .wp-block-post-content code:not(pre code) {
 	font: 400 0.88em var(--mono);
 	color: var(--green-hi);
 	background: var(--surface);
@@ -1013,6 +1013,129 @@ h1.con-h1-post {
 	color: var(--mute);
 	overflow-x: auto;
 }
+
+.con-article .wp-block-code { position: relative; }
+
+.con-article .wp-block-code > span {
+	display: block;
+	overflow: auto;
+}
+
+.con-article .wp-block-code code {
+	display: block;
+	padding: 0;
+	background: none;
+	border: 0;
+	font: inherit;
+	color: var(--mute);
+	white-space: pre;
+	tab-size: 4;
+}
+
+.con-article .wp-block-code code.shcb-wrap-lines { white-space: pre-wrap; }
+
+.con-article .wp-block-code[data-shcb-language-slug]::before {
+	content: attr(data-shcb-language-slug);
+	content: attr(data-shcb-language-slug) / "";
+	position: absolute;
+	top: 8px;
+	right: 12px;
+	font: 400 11px/1 var(--mono);
+	color: var(--faint);
+	pointer-events: none;
+}
+
+.shcb-language {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+}
+
+.hljs.shcb-code-table {
+	display: table;
+	width: 100%;
+	border-spacing: 0;
+	counter-reset: line;
+}
+
+.hljs.shcb-code-table > .shcb-loc {
+	display: table-row;
+	color: inherit;
+	background: none;
+	counter-increment: line;
+}
+
+.hljs.shcb-code-table .shcb-loc > span { display: table-cell; }
+
+.hljs.shcb-code-table > mark.shcb-loc { background: var(--green-wash); }
+
+.hljs.shcb-line-numbers .shcb-loc > span { padding-left: 0.75em; }
+
+.hljs.shcb-line-numbers .shcb-loc::before {
+	content: counter(line);
+	display: table-cell;
+	width: 1%;
+	padding: 0 0.75em;
+	border-right: 1px solid var(--line);
+	color: var(--faint);
+	text-align: right;
+	white-space: nowrap;
+	user-select: none;
+}
+
+.hljs-comment,
+.hljs-quote { color: var(--faint); font-style: italic; }
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-name,
+.hljs-addition { color: var(--green-hi); }
+
+.hljs-string,
+.hljs-regexp,
+.hljs-link { color: var(--blue); }
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-doctag { color: var(--amber); }
+
+.hljs-title,
+.hljs-section,
+.hljs-built_in { color: var(--ink); }
+
+.hljs-type,
+.hljs-class .hljs-title,
+.hljs-title.class_ { color: var(--pink); }
+
+.hljs-params,
+.hljs-subst { color: var(--mute); }
+
+.hljs-punctuation,
+.hljs-operator,
+.hljs-tag,
+.hljs-meta { color: var(--dim); }
+
+.hljs-tag .hljs-name { color: var(--green-hi); }
+.hljs-tag .hljs-attr { color: var(--amber); }
+
+.hljs-deletion { color: var(--amber); text-decoration: line-through; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 600; color: var(--ink); }
 
 .con-article .wp-block-quote,
 .con-article .wp-block-post-content blockquote {
