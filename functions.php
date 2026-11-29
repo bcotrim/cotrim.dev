@@ -37,10 +37,22 @@ function cotrimdev_enqueue_assets() {
 		$version
 	);
 
+	$console_deps = array();
+	if ( is_front_page() || is_404() ) {
+		wp_enqueue_script(
+			'cotrimdev-ascii',
+			get_stylesheet_directory_uri() . '/assets/js/ascii.js',
+			array(),
+			$version,
+			true
+		);
+		$console_deps[] = 'cotrimdev-ascii';
+	}
+
 	wp_enqueue_script(
 		'cotrimdev-console',
 		get_stylesheet_directory_uri() . '/assets/js/console.js',
-		array(),
+		$console_deps,
 		$version,
 		true
 	);
@@ -222,7 +234,7 @@ function cotrimdev_sc_portrait() {
 		$html .= $tone ? '<span class="t' . $tone . '">' . esc_html( $run ) . '</span>' : $run;
 		$out[] = $html;
 	}
-	return '<pre class="con-portrait" data-con-portrait data-boot role="img" aria-label="ASCII portrait of Bernardo Cotrim">' . implode( "\n", $out ) . '</pre>';
+	return '<div class="con-portrait" data-con-portrait data-boot role="img" aria-label="ASCII portrait of Bernardo Cotrim"><pre aria-hidden="true">' . implode( "\n", $out ) . '</pre></div>';
 }
 add_shortcode( 'con_portrait', 'cotrimdev_sc_portrait' );
 

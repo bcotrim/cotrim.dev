@@ -166,7 +166,8 @@
 	const glyph = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
 
 	function createPortrait() {
-		const pre = document.querySelector('[data-con-portrait]');
+		const box = document.querySelector('[data-con-portrait]');
+		const pre = box && box.querySelector('pre');
 		if (!pre) return null;
 		const cells = [];
 		let row = 0;
@@ -180,8 +181,32 @@
 		});
 		const rows = row + 1;
 		let running = false;
+		let state = null;
 
-		function play(mode) {
+		function mountGl() {
+			const ascii = window.cotrimAscii;
+			if (!ascii) return Promise.resolve(false);
+			box.classList.add('is-gl');
+			return ascii.mount(box, ascii.fromAsciiText(pre.textContent), { columns: 83, cellAspect: 5 / 3, radius: 0.22 })
+				.then((destroy) => !!destroy, () => false)
+				.then((ok) => {
+					if (!ok) box.classList.remove('is-gl');
+					return ok;
+				});
+		}
+
+		function play() {
+			if (state) return;
+			state = 'pending';
+			mountGl().then((ok) => {
+				state = ok ? 'gl' : 'text';
+				if (ok) return;
+				playText();
+				box.addEventListener('pointerenter', () => playText('glitch'));
+			});
+		}
+
+		function playText(mode) {
 			if (running) return;
 			running = true;
 			const glitch = mode === 'glitch';
@@ -191,11 +216,11 @@
 					? (Math.random() < 0.18 ? Math.random() * duration : 0)
 					: (c.row / rows) * 0.7 * duration + Math.random() * 0.3 * duration);
 			});
-			pre.classList.add('is-live');
+			box.classList.add('is-live');
 			if (!glitch) {
-				pre.classList.remove('is-rendering');
-				void pre.offsetWidth;
-				pre.classList.add('is-rendering');
+				box.classList.remove('is-rendering');
+				void box.offsetWidth;
+				box.classList.add('is-rendering');
 			}
 			const start = performance.now();
 			let last = 0;
@@ -214,14 +239,36 @@
 					return;
 				}
 				cells.forEach((c) => { c.text.data = c.final; });
-				pre.classList.remove('is-rendering');
+				box.classList.remove('is-rendering');
 				running = false;
 			}
 			requestAnimationFrame(frame);
 		}
 
-		pre.addEventListener('pointerenter', () => play('glitch'));
 		return { play };
+	}
+
+	function initGlyph404() {
+		const box = document.querySelector('[data-con-glyph]');
+		const ascii = window.cotrimAscii;
+		if (!box || !ascii) return;
+		const span = box.querySelector('span') || box;
+		const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+		fonts.then(() => {
+			const cs = getComputedStyle(span);
+			const rect = box.getBoundingClientRect();
+			const scale = 2;
+			return ascii.fromText(span.textContent.trim(), cs.fontFamily, {
+				width: rect.width * scale,
+				height: rect.height * scale,
+				size: parseFloat(cs.fontSize) * scale,
+				weight: cs.fontWeight,
+				letterSpacing: (parseFloat(cs.letterSpacing) || 0) * scale,
+				align: 'left',
+				middle: 0.5,
+			});
+		}).then((luma) => ascii.mount(box, luma, { columns: (w) => Math.max(24, Math.round(w / 5)), radius: 0.35 }))
+			.catch(() => {});
 	}
 
 	function initBoot(portrait, done) {
@@ -297,6 +344,7 @@
 	function initMotion() {
 		if (!motion()) return;
 		initFlashlight();
+		initGlyph404();
 		initBoot(createPortrait(), initStagger);
 	}
 
