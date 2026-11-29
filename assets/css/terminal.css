@@ -530,6 +530,10 @@ body.cotrimdev-retro-theme .wp-site-blocks > footer {
 	text-align: right;
 }
 
+.con-postlist--projects a.con-row { grid-template-columns: 44px 1fr auto; }
+
+.con-postlist--projects .col-num { display: flex; color: var(--faint); }
+
 .con-year {
 	display: flex;
 	justify-content: space-between;
@@ -589,13 +593,6 @@ body.cotrimdev-retro-theme .wp-site-blocks > footer {
 
 .con-empty[hidden] { display: none; }
 
-.con-card-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 12px;
-}
-
-.con-card,
 .con-project-card,
 .con-now-card,
 .con-prevnext-card {
@@ -607,13 +604,11 @@ body.cotrimdev-retro-theme .wp-site-blocks > footer {
 	transition: box-shadow var(--fast) var(--ease), border-color var(--fast) var(--ease), background var(--fast) var(--ease);
 }
 
-.con-card,
 .con-project-card {
 	position: relative;
 	isolation: isolate;
 }
 
-.con-card::before,
 .con-project-card::before {
 	content: "";
 	position: absolute;
@@ -626,24 +621,14 @@ body.cotrimdev-retro-theme .wp-site-blocks > footer {
 	pointer-events: none;
 }
 
-.con-card:hover::before,
 .con-project-card:hover::before { opacity: 1; }
 
-.con-card {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	min-height: 136px;
-	padding: 18px;
-}
 
-.con-card:hover,
 .con-project-card:hover {
 	border-color: transparent;
 	box-shadow: var(--glow);
 }
 
-.con-card-name,
 .con-project-name {
 	display: flex;
 	align-items: center;
@@ -653,27 +638,13 @@ body.cotrimdev-retro-theme .wp-site-blocks > footer {
 	color: var(--ink);
 }
 
-.con-card-name .con-icon,
 .con-project-name .con-icon {
 	color: var(--faint);
 	transition: color var(--fast) var(--ease);
 }
 
-.con-card:hover .con-icon,
 .con-project-card:hover .con-icon { color: var(--green-hi); }
 
-.con-card p {
-	margin: 0;
-	font-size: 13px;
-	line-height: 1.5;
-	color: var(--dim);
-}
-
-.con-card-meta {
-	margin-top: auto;
-	font: 400 12px/1 var(--mono);
-	color: var(--faint);
-}
 
 .con-kv {
 	margin: 0;
@@ -1381,7 +1352,6 @@ hr.wp-block-separator,
 }
 
 .con-js .con-postlist .con-row,
-.con-js .con-card,
 .con-js .con-project-card,
 .con-js .con-now-card,
 .con-js .con-kv > div { opacity: 0; }
@@ -1526,8 +1496,9 @@ hr.wp-block-separator,
 
 	.con-postlist a.con-row { grid-template-columns: 36px 1fr auto; gap: 12px; }
 	.con-postlist .col-date { display: none; }
+	.con-postlist--projects a.con-row { grid-template-columns: 36px 1fr auto; }
+	.con-postlist--projects .col-date { display: block; min-width: 0; }
 
-	.con-card-grid,
 	.con-now-grid,
 	.con-prevnext { grid-template-columns: 1fr; }
 

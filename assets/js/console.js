@@ -336,7 +336,7 @@
 	}
 
 	function initStagger() {
-		const targets = document.querySelectorAll('.con-postlist .con-row, .con-card, .con-project-card, .con-now-card, .con-kv > div');
+		const targets = document.querySelectorAll('.con-postlist .con-row, .con-project-card, .con-now-card, .con-kv > div');
 		if (!targets.length) return;
 		if (!('IntersectionObserver' in window)) {
 			targets.forEach((el) => el.classList.add('is-in'));
@@ -357,7 +357,7 @@
 	function initFlashlight() {
 		if (!window.matchMedia('(hover: hover)').matches) return;
 		document.addEventListener('pointermove', (e) => {
-			const card = e.target.closest && e.target.closest('.con-card, .con-project-card');
+			const card = e.target.closest && e.target.closest('.con-project-card');
 			if (!card) return;
 			const r = card.getBoundingClientRect();
 			card.style.setProperty('--mx', e.clientX - r.left + 'px');
