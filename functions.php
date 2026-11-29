@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Enqueue parent/child styles, console script, and Google Fonts.
+ * Enqueue parent/child styles and the console script.
  */
 function cotrimdev_enqueue_assets() {
 	$theme   = wp_get_theme();
@@ -37,34 +37,72 @@ function cotrimdev_enqueue_assets() {
 		$version
 	);
 
-	wp_enqueue_style(
-		'cotrimdev-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
-		array(),
-		null
-	);
+	$console_deps = array();
+	if ( is_front_page() || is_404() ) {
+		wp_enqueue_script(
+			'cotrimdev-ascii',
+			get_stylesheet_directory_uri() . '/assets/js/ascii.js',
+			array(),
+			$version,
+			true
+		);
+		$console_deps[] = 'cotrimdev-ascii';
+	}
 
 	wp_enqueue_script(
 		'cotrimdev-console',
 		get_stylesheet_directory_uri() . '/assets/js/console.js',
-		array(),
+		$console_deps,
 		$version,
 		true
+	);
+
+	wp_add_inline_script(
+		'cotrimdev-console',
+		'window.cotrimPalette = ' . wp_json_encode( cotrimdev_palette_data( $version ) ) . ';',
+		'before'
 	);
 }
 add_action( 'wp_enqueue_scripts', 'cotrimdev_enqueue_assets' );
 
-/**
- * Preconnect to Google Fonts for faster loads.
- */
-function cotrimdev_resource_hints( $urls, $relation_type ) {
-	if ( 'preconnect' === $relation_type ) {
-		$urls[] = array( 'href' => 'https://fonts.googleapis.com' );
-		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+function cotrimdev_palette_data( $version ) {
+	$posts = array();
+	$all   = get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+	foreach ( wp_list_pluck( $all, 'ID' ) as $id ) {
+		$posts[] = array(
+			'number' => sprintf( '#%03d', cotrimdev_post_number( $id ) ),
+			'title'  => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+			'slug'   => get_post_field( 'post_name', $id ),
+			'url'    => get_permalink( $id ),
+			'tag'    => cotrimdev_primary_tag( $id ),
+		);
 	}
-	return $urls;
+	$base = get_stylesheet_directory_uri() . '/assets/';
+	return array(
+		'posts'  => $posts,
+		'links'  => array(
+			'github'   => 'https://github.com/bcotrim',
+			'linkedin' => 'https://linkedin.com/in/bcotrim',
+			'mail'     => 'mailto:bernardo@cotrim.dev',
+			'rss'      => home_url( '/feed/' ),
+		),
+		'blog'   => home_url( '/blog/' ),
+		'assets' => array(
+			'js'  => add_query_arg( 'ver', $version, $base . 'js/palette.js' ),
+			'css' => add_query_arg( 'ver', $version, $base . 'css/palette.css' ),
+		),
+	);
 }
-add_filter( 'wp_resource_hints', 'cotrimdev_resource_hints', 10, 2 );
+
+add_filter( 'syntax_highlighting_code_block_styling', '__return_false' );
 
 /**
  * Body class used as the scoping root for console.css.
@@ -90,6 +128,81 @@ function cotrimdev_post_title_transition( $content ) {
 	return preg_replace( '/^<h1\b/', '<h1 style="view-transition-name:con-post-' . (int) get_queried_object_id() . '"', ltrim( $content ), 1 );
 }
 add_filter( 'render_block_core/post-title', 'cotrimdev_post_title_transition' );
+
+function cotrimdev_sidenotes( $content ) {
+	if ( ! is_singular( 'post' ) || false === strpos( $content, 'data-fn=' ) ) {
+		return $content;
+	}
+	if ( ! preg_match( '#<ol\b[^>]*class="[^"]*\bwp-block-footnotes\b[^"]*"[^>]*>(.*?)</ol>#s', $content, $list ) ) {
+		return $content;
+	}
+	preg_match_all( '#<li\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</li>#s', $list[1], $items, PREG_SET_ORDER );
+	$notes = array();
+	foreach ( $items as $item ) {
+		$backlink          = '#\s*<a\b[^>]*href="\#' . preg_quote( $item[1], '#' ) . '-link"[^>]*>.*?</a>\s*$#s';
+		$notes[ $item[1] ] = trim( preg_replace( $backlink, '', $item[2] ) );
+	}
+	if ( ! $notes ) {
+		return $content;
+	}
+	return preg_replace_callback(
+		'#<sup\b[^>]*\bdata-fn="([^"]+)"[^>]*>.*?</sup>#s',
+		function ( $m ) use ( $notes ) {
+			if ( ! isset( $notes[ $m[1] ] ) ) {
+				return $m[0];
+			}
+			return $m[0] . '<span class="con-sidenote" role="note"><span class="con-sidenote-num">' . esc_html( trim( wp_strip_all_tags( $m[0] ) ) ) . '</span> ' . $notes[ $m[1] ] . '</span>';
+		},
+		$content
+	);
+}
+add_filter( 'render_block_core/post-content', 'cotrimdev_sidenotes' );
+
+function cotrimdev_heading_id( $base, $keep = false ) {
+	static $seen = array();
+	if ( null === $base ) {
+		$seen = array();
+		return '';
+	}
+	$base = '' === $base ? 'section' : $base;
+	$id   = $base;
+	for ( $n = 2; ! $keep && isset( $seen[ $id ] ); $n++ ) {
+		$id = $base . '-' . $n;
+	}
+	$seen[ $id ] = true;
+	return $id;
+}
+
+function cotrimdev_reset_heading_ids( $pre, $block ) {
+	if ( 'core/post-content' === $block['blockName'] ) {
+		cotrimdev_heading_id( null );
+	}
+	return $pre;
+}
+add_filter( 'pre_render_block', 'cotrimdev_reset_heading_ids', 10, 2 );
+
+function cotrimdev_heading_anchor( $html ) {
+	if ( ! is_singular( 'post' ) || ! preg_match( '#^\s*<h([2-4])\b([^>]*)>(.*)</h\1>\s*$#s', $html, $m ) ) {
+		return $html;
+	}
+	$attrs = $m[2];
+	$label = trim( wp_strip_all_tags( $m[3] ) );
+	if ( preg_match( '#\bid="([^"]+)"#', $attrs, $existing ) ) {
+		$id = cotrimdev_heading_id( $existing[1], true );
+	} else {
+		$id    = cotrimdev_heading_id( sanitize_title( $label ) );
+		$attrs = ' id="' . esc_attr( $id ) . '"' . $attrs;
+	}
+	return sprintf(
+		'<h%1$s%2$s>%3$s<a class="con-anchor" href="#%4$s" aria-label="%5$s">#</a></h%1$s>',
+		$m[1],
+		$attrs,
+		$m[3],
+		esc_attr( $id ),
+		esc_attr( 'Link to section: ' . $label )
+	);
+}
+add_filter( 'render_block_core/heading', 'cotrimdev_heading_anchor' );
 
 function cotrimdev_sc_portrait() {
 	$path = get_stylesheet_directory() . '/assets/portrait.txt';
@@ -120,7 +233,7 @@ function cotrimdev_sc_portrait() {
 		$html .= $tone ? '<span class="t' . $tone . '">' . esc_html( $run ) . '</span>' : $run;
 		$out[] = $html;
 	}
-	return '<pre class="con-portrait" data-con-portrait data-boot role="img" aria-label="ASCII portrait of Bernardo Cotrim">' . implode( "\n", $out ) . '</pre>';
+	return '<div class="con-portrait" data-con-portrait data-boot role="img" aria-label="ASCII portrait of Bernardo Cotrim"><pre aria-hidden="true">' . implode( "\n", $out ) . '</pre></div>';
 }
 add_shortcode( 'con_portrait', 'cotrimdev_sc_portrait' );
 
@@ -154,11 +267,67 @@ function cotrimdev_primary_tag( $post_id ) {
 	return 'essay';
 }
 
-/**
- * Running index: total post count - current position (newest = highest number).
- * Cached per-request in a static array.
- */
+function cotrimdev_register_post_meta() {
+	register_post_meta(
+		'post',
+		'cotrim_number',
+		array(
+			'type'              => 'integer',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'absint',
+			'auth_callback'     => function () {
+				return current_user_can( 'edit_posts' );
+			},
+		)
+	);
+	cotrimdev_backfill_post_numbers();
+}
+add_action( 'init', 'cotrimdev_register_post_meta' );
+
+function cotrimdev_backfill_post_numbers() {
+	global $wpdb;
+	if ( get_option( 'cotrimdev_numbers_backfilled' ) ) {
+		return;
+	}
+	$numbered = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = %s", 'cotrim_number' ) );
+	if ( 0 === $numbered ) {
+		$ids = get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'orderby'        => 'date',
+				'order'          => 'ASC',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+		foreach ( $ids as $i => $id ) {
+			update_post_meta( $id, 'cotrim_number', $i + 1 );
+		}
+	}
+	update_option( 'cotrimdev_numbers_backfilled', 1 );
+}
+
+function cotrimdev_assign_post_number( $new_status, $old_status, $post ) {
+	global $wpdb;
+	if ( 'publish' !== $new_status || 'publish' === $old_status || 'post' !== $post->post_type ) {
+		return;
+	}
+	cotrimdev_backfill_post_numbers();
+	if ( (int) get_post_meta( $post->ID, 'cotrim_number', true ) > 0 ) {
+		return;
+	}
+	$max = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(CAST(meta_value AS UNSIGNED)) FROM {$wpdb->postmeta} WHERE meta_key = %s", 'cotrim_number' ) );
+	update_post_meta( $post->ID, 'cotrim_number', $max + 1 );
+}
+add_action( 'transition_post_status', 'cotrimdev_assign_post_number', 10, 3 );
+
 function cotrimdev_post_number( $post_id ) {
+	$stored = (int) get_post_meta( $post_id, 'cotrim_number', true );
+	if ( $stored > 0 ) {
+		return $stored;
+	}
 	static $map = null;
 	if ( null === $map ) {
 		$all = get_posts(
@@ -348,6 +517,23 @@ function cotrimdev_sc_post_meta() {
 	);
 }
 add_shortcode( 'con_post_meta', 'cotrimdev_sc_post_meta' );
+
+function cotrimdev_sc_post_rail() {
+	$id  = get_the_ID();
+	$tag = cotrimdev_primary_tag( $id );
+
+	return sprintf(
+		'<aside class="con-rail" aria-label="Post details"><div class="con-rail-inner"><a class="con-back" href="%1$s"><span class="sign">~ $</span> cd ..</a><p class="con-rail-num">#%2$03d</p><dl class="con-rail-meta"><div><dt>date</dt><dd><time datetime="%3$s">%4$s</time></dd></div><div><dt>read</dt><dd>%5$s</dd></div><div><dt>tag</dt><dd><a class="con-badge con-badge--%6$s" href="%7$s">%6$s</a></dd></div></dl></div></aside>',
+		esc_url( home_url( '/blog' ) ),
+		(int) cotrimdev_post_number( $id ),
+		esc_attr( get_the_date( 'c', $id ) ),
+		esc_html( get_the_date( 'Y.m.d', $id ) ),
+		esc_html( str_replace( 'm', ' min', cotrimdev_reading_time( $id ) ) ),
+		esc_attr( $tag ),
+		esc_url( add_query_arg( 'tag', $tag, home_url( '/blog/' ) ) )
+	);
+}
+add_shortcode( 'con_post_rail', 'cotrimdev_sc_post_rail' );
 
 function cotrimdev_sc_post_dek() {
 	$id      = get_the_ID();
