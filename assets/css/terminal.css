@@ -86,6 +86,19 @@ body.cotrimdev-retro-theme .wp-site-blocks > footer {
 	border-radius: var(--r-sm);
 }
 
+.cotrimdev-retro-theme .skip-link.screen-reader-text:focus {
+	top: 10px;
+	left: var(--side);
+	padding: 9px 14px;
+	border: 1px solid var(--green-line);
+	border-radius: var(--r-md);
+	background: var(--surface);
+	box-shadow: var(--focus);
+	font: 500 13px/1.2 var(--mono);
+	color: var(--green-hi);
+	outline: none;
+}
+
 .con-icon {
 	width: 16px;
 	height: 16px;
@@ -505,6 +518,21 @@ body.cotrimdev-retro-theme .wp-site-blocks > footer {
 	border-color: var(--green-line);
 	background: var(--green-wash);
 }
+
+.con-empty {
+	margin: 0;
+	padding: 14px 0;
+	font: 400 13px/1.4 var(--mono);
+	color: var(--dim);
+}
+
+.con-empty::before {
+	content: "~ $ ";
+	content: "~ $ " / "";
+	color: var(--green);
+}
+
+.con-empty[hidden] { display: none; }
 
 .con-card-grid {
 	display: grid;

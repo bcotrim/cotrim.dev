@@ -52,25 +52,50 @@
 	function initBlogFilter() {
 		const bar = document.querySelector('[data-con-filter]');
 		if (!bar) return;
-		const chips = bar.querySelectorAll('.con-chip');
+		const chips = Array.from(bar.querySelectorAll('.con-chip[data-filter]'));
 		const list = document.querySelector('.con-postlist');
-		if (!list) return;
-		chips.forEach((chip) => {
-			chip.addEventListener('click', () => {
-				const tag = chip.getAttribute('data-filter') || 'all';
-				chips.forEach((c) => c.classList.toggle('is-active', c === chip));
-				const rows = list.querySelectorAll('[data-tag]');
-				rows.forEach((r) => {
-					const match = tag === 'all' || (r.getAttribute('data-tag') || '').split(' ').includes(tag);
-					r.style.display = match ? '' : 'none';
-				});
-				// Re-evaluate year groups: hide a year header if all its rows are hidden.
-				list.querySelectorAll('[data-year-group]').forEach((group) => {
-					const visible = Array.from(group.querySelectorAll('[data-tag]')).some((r) => r.style.display !== 'none');
-					group.style.display = visible ? '' : 'none';
-				});
+		if (!list || !chips.length) return;
+		const empty = document.createElement('p');
+		empty.className = 'con-empty';
+		empty.setAttribute('role', 'status');
+		empty.hidden = true;
+		list.after(empty);
+
+		function apply(tag) {
+			chips.forEach((c) => {
+				const on = (c.getAttribute('data-filter') || 'all') === tag;
+				c.classList.toggle('is-active', on);
+				c.setAttribute('aria-pressed', String(on));
 			});
+			let shown = 0;
+			list.querySelectorAll('[data-tag]').forEach((r) => {
+				const match = tag === 'all' || (r.getAttribute('data-tag') || '').split(' ').includes(tag);
+				r.style.display = match ? '' : 'none';
+				if (match) shown++;
+			});
+			list.querySelectorAll('[data-year-group]').forEach((group) => {
+				const visible = Array.from(group.querySelectorAll('[data-tag]')).some((r) => r.style.display !== 'none');
+				group.style.display = visible ? '' : 'none';
+			});
+			empty.hidden = shown > 0;
+			empty.textContent = shown ? '' : `no posts tagged ${tag} yet`;
+		}
+
+		function select(tag) {
+			apply(tag);
+			const url = new URL(window.location.href);
+			if (tag === 'all') url.searchParams.delete('tag');
+			else url.searchParams.set('tag', tag);
+			history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+		}
+
+		chips.forEach((chip) => {
+			chip.addEventListener('click', () => select(chip.getAttribute('data-filter') || 'all'));
 		});
+
+		const initial = new URLSearchParams(window.location.search).get('tag');
+		const known = chips.some((c) => c.getAttribute('data-filter') === initial);
+		apply(initial && known ? initial : 'all');
 	}
 
 	function initReadingProgress() {
