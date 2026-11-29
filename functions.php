@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Enqueue parent/child styles, console script, and Google Fonts.
+ * Enqueue parent/child styles and the console script.
  */
 function cotrimdev_enqueue_assets() {
 	$theme   = wp_get_theme();
@@ -37,13 +37,6 @@ function cotrimdev_enqueue_assets() {
 		$version
 	);
 
-	wp_enqueue_style(
-		'cotrimdev-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
-		array(),
-		null
-	);
-
 	wp_enqueue_script(
 		'cotrimdev-console',
 		get_stylesheet_directory_uri() . '/assets/js/console.js',
@@ -53,18 +46,6 @@ function cotrimdev_enqueue_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'cotrimdev_enqueue_assets' );
-
-/**
- * Preconnect to Google Fonts for faster loads.
- */
-function cotrimdev_resource_hints( $urls, $relation_type ) {
-	if ( 'preconnect' === $relation_type ) {
-		$urls[] = array( 'href' => 'https://fonts.googleapis.com' );
-		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
-	}
-	return $urls;
-}
-add_filter( 'wp_resource_hints', 'cotrimdev_resource_hints', 10, 2 );
 
 /**
  * Body class used as the scoping root for console.css.

@@ -12,8 +12,8 @@
 				{ "slug": "line-bold", "color": "rgba(255,255,255,0.14)",     "name": "Line Bold" },
 				{ "slug": "ink",       "color": "#EDEDED",                    "name": "Ink" },
 				{ "slug": "mute",      "color": "#ACACAC",                    "name": "Mute" },
-				{ "slug": "dim",       "color": "#838383",                    "name": "Dim" },
-				{ "slug": "faint",     "color": "#5A5A5A",                    "name": "Faint" },
+				{ "slug": "dim",       "color": "#9A9A9A",                    "name": "Dim" },
+				{ "slug": "faint",     "color": "#858585",                    "name": "Faint" },
 				{ "slug": "green",     "color": "#3FE07B",                    "name": "Green" },
 				{ "slug": "blue",      "color": "#6FE0EA",                    "name": "Cyan" },
 				{ "slug": "amber",     "color": "#F8C463",                    "name": "Amber" },
@@ -37,10 +37,10 @@
 					"fontFace": [
 						{
 							"fontFamily": "Geist",
-							"fontWeight": "400 700",
+							"fontWeight": "100 900",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
-							"src": [ "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFWNOITd.woff2" ]
+							"src": [ "file:./assets/fonts/geist-latin-wght-normal.woff2" ]
 						}
 					]
 				},
@@ -51,10 +51,10 @@
 					"fontFace": [
 						{
 							"fontFamily": "JetBrains Mono",
-							"fontWeight": "400 700",
+							"fontWeight": "100 800",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
-							"src": [ "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2" ]
+							"src": [ "file:./assets/fonts/jetbrains-mono-latin-wght-normal.woff2" ]
 						}
 					]
 				}
