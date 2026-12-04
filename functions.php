@@ -103,6 +103,7 @@ function cotrimdev_palette_data( $version ) {
 }
 
 add_filter( 'syntax_highlighting_code_block_styling', '__return_false' );
+add_filter( 'jetpack_enable_open_graph', '__return_true' );
 
 /**
  * Body class used as the scoping root for console.css.
