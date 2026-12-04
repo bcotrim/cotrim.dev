@@ -1,67 +1,37 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+WordPress block theme **Cotrim Azulejo** (`cotrim-azulejo`, child of **Twenty Twenty-Five**) for [cotrim.dev](https://cotrim.dev). Clean, crafted minimal: warm paper + ink, a single cobalt accent, Geist + JetBrains Mono, oversized tightly tracked display titles, light/dark that follows the OS unless the header toggle overrides it. The delight lives in micro-interactions, chiefly the azulejo tile wall on the home page and 404.
 
-## Project Overview
-
-WordPress block theme (`cotrimdev-console`, child of **Twenty Twenty-Five**) for [cotrim.dev](https://cotrim.dev). The visual direction follows the **Cotrim design system** (the `cotrim-design` skill): a neutral charcoal surface (`#0D0D0D` bg, Geist + JetBrains Mono), hairline borders, a single phosphor-green accent (`#3FE07B`) used sparingly. Terminal voice (`~ $` prompts, mono labels, numbered posts) without fake-terminal chrome. Dark-only, no theme toggle.
-
-No build tooling: copy/symlink into `wp-content/themes/` and activate.
+No build tooling: symlink into `wp-content/themes/` and activate.
 
 ## Architecture
 
-Visual + content rendering is split across four systems — understand their division of labor before editing:
+1. **`theme.json`**: palette (`paper`, `sunk`, `ink`, `text`, `mute`, `line`, `line-strong`, `cobalt`, `glaze`) with **light** values, self-hosted font faces, layout sizes (content 680, wide 1080), `customTemplates` for `page-now`.
+2. **`assets/css/craft.css`**: all visual rules. It aliases presets to short tokens (`--paper: var(--wp--preset--color--paper)` …) and flips the presets for dark mode twice, with the same values: under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` and under `:root[data-theme="dark"]`, so block styles and theme CSS switch together. Keep both blocks in sync. The theme toggle's label and icon state are CSS-only, keyed on `:root[data-theme]`. Code token colors (`--tok-*`) and `--todo` live here too. `--tile` is the Truchet tile SVG used as a CSS mask by `.craft-tile` and `.craft-glyph`. Pullquotes use the cobalt left rule, like quotes.
+3. **`assets/js/craft.js`**: deferred vanilla IIFE. The theme toggle (`[data-craft-mode]`: flips Light ↔ Dark, sets `html[data-theme]`, stores `cotrim-theme` in `localStorage`; the inline head script seeds it from `prefers-color-scheme` when nothing is stored), the tile wall (`[data-craft-wall]`: pointer turns, load ripple, Shuffle/Tidy up button), code copy buttons plus focusable scroll regions, and the Portugal clock in the footer (`[data-craft-clock][data-tz]`).
+4. **`functions.php`**: enqueue, the shortcode layer, content filters and post numbers.
+   - A tiny inline script at `wp_head` priority 1 applies the stored `cotrim-theme` (or the OS preference when none is stored) to `html[data-theme]` before first paint and sets `html[data-js]` (the toggle stays hidden without JS).
+   - It empties the parent's pluggable `twentytwentyfive_enqueue_styles()`, because TT25's style.css forces `!important` 1px link underlines.
+   - Shortcodes: `[craft_years since]` (years since a start year, used in the hero), `[craft_tiles cols rows missing caption]`, `[craft_nav]` (server-side `aria-current`), `[craft_posts count]`, `[craft_archive]` (year groups; uses the main query on archive/search, all posts on /blog/), `[craft_blog_intro]`, `[craft_post_meta]`, `[craft_post_dek]`, `[craft_post_tags]`, `[craft_post_nav]`.
+   - Post numbers live in the `cotrim_number` meta and are assigned `max + 1` on first publish. A one-time backfill is guarded by the `cotrimdev_numbers_backfilled` option. These names are shared with the previous theme, so the data carries over.
+   - Reading filters (single posts): core footnotes are copied into `span.craft-sidenote` after each `sup[data-fn]`, and h2–h4 get a leading `#` anchor (hanging in the margin, inline below 640px) with deduped ids. At ≥1240px `single` shows a sticky "Contents" box (`.craft-toc`, built by `craft.js` from the post's h2s, only when there are two or more) in the left gutter. `assets/og.png` is the link-preview card: a `jetpack_open_graph_tags` filter uses it everywhere except posts with a featured image. The `core/post-date` "modified" display falls back to the publish date when a page has never been edited.
+   - Code highlighting depends on the **Syntax-highlighting Code Block** plugin. Its CSS is disabled; `craft.css` styles `.hljs-*`.
+   - Jetpack Open Graph is forced on.
 
-1. **`theme.json`** — FSE tokens. Palette slugs (`bg`, `surface`, `ink`, `mute`, `dim`, `faint`, `line`, `line-bold`, `green`, `blue`, `amber`, `pink` — `blue` holds cyan, `pink` holds violet; slugs kept for back-compat), Geist + JetBrains Mono font families (self-hosted variable woff2 in `assets/fonts/`, loaded only via `fontFace` with `file:./` paths; OFL licenses sit next to them), 4px-based spacing scale, and block-level defaults. Colors flow out as `var(--wp--preset--color--*)` custom properties. Registers `customTemplates` for `page-projects` and `page-now`.
+## Templates
 
-2. **`assets/css/terminal.css`** — all visual system rules. Scoped under `.cotrimdev-retro-theme` (body class added by `cotrimdev_body_class()` in `functions.php`) so nothing leaks into wp-admin. Defines CSS custom properties that alias the theme.json presets (`--bg: var(--wp--preset--color--bg)` …) plus derived tokens (`--green-wash`, `--glow`, radii, motion) — use these inside CSS, use `var(--wp--preset--color--*)` inside block markup. Contains all the chrome/layout classes: `.con-shell`, `.con-status`, `.con-prompt`, `.con-eyebrow`, `.con-postlist`, `.con-badge`, `.con-kv`, `.con-project-card`, `.con-now-grid`, `.con-404-*`, the reading view (`.con-rail`, `.con-sidenote`, `.con-anchor`, footnotes, image-list gallery grid), the `.hljs-*` token colors, plus `@keyframes con-pulse`, `con-blink` and `con-progress`. The filename is historical — do not rename without also bumping the enqueue handle in `functions.php`.
-
-3. **`assets/js/console.js`** — vanilla IIFE, no framework. Behaviors: live `uptime` tick (`[data-con-uptime]`, driven by `data-since`) and Lisbon clock (`[data-con-clock][data-tz]`, `Intl.DateTimeFormat`); active-nav marker via `is-current` (single posts mark `blog`); blog tag filter (`.con-chip[data-filter]` with `aria-pressed`, shareable via `?tag=` read on load and written with `history.replaceState`, plus a `.con-empty` "no posts tagged X yet" state); reading-progress JS fallback (the bar is CSS `animation-timeline: scroll(root)`; JS only runs when that is unsupported); the ⌘K palette loader; the hero boot + portrait + 404 glyph hooks. Pulse and caret are CSS-only.
-   - **⌘K palette** — `assets/js/palette.js` + `assets/css/palette.css`, lazy-loaded by `initPalette()` on ⌘K / Ctrl-K / `/` (when not typing) or the header `[data-palette-open]` button (`hidden` until JS unhides it; `[data-palette-key]` shows ⌘K or "ctrl K"). Data comes from `window.cotrimPalette` (`posts`, `links`, `blog`, `assets`), printed by `cotrimdev_palette_data()` via `wp_add_inline_script`; `palette.js` attaches `cotrimPalette.open`. History lives in `sessionStorage`. The `rm -rf` egg links the post with slug `the-day-an-ai-agent-wiped-my-branch` when it exists.
-   - **ASCII WebGL** — `assets/js/ascii.js` (raw WebGL, no deps) exposes `window.cotrimAscii` (`mount`, `fromAsciiText`, `fromText`). Enqueued only on `is_front_page() || is_404()` as a dependency of `console.js`. The portrait mounts when the boot reveals `[data-con-portrait]` (83-column grid, same density as `assets/portrait.txt`) and fades the text `pre` via `.is-gl`; the 404 renders `[data-con-glyph]` from its own text and fades the span on `.is-live`. No WebGL or reduced motion → the text animation / static text stays.
-
-4. **`functions.php`** — enqueue order (parent style → child style → terminal.css → [ascii.js] → console.js + inline palette data), content filters, post-number meta, **and** the shortcode layer. The block templates defer post-list rendering to shortcodes instead of Query Loop blocks, because the Console row (post number, excerpt, year grouping, primary tag badge) cannot be expressed in stock Post Template children. Shortcodes live here:
-    - `[con_postlist count="N"]` — flat recent posts (home)
-    - `[con_archive_header]`, `[con_archive_list]` — blog archive with year groups
-    - `[con_post_rail]` (sticky left-gutter meta rail), `[con_post_breadcrumbs]` (renders the `~ $ cd ..` back link), `[con_post_meta]`, `[con_post_dek]`, `[con_post_tags]`, `[con_post_prevnext]` — single-post chrome
-    - `[con_portrait]` — `div[data-con-portrait][role=img]` wrapping an `aria-hidden` `pre` of `assets/portrait.txt`
-  
-   The shared helpers `cotrimdev_render_row()`, `cotrimdev_post_number()`, `cotrimdev_reading_time()`, `cotrimdev_primary_tag()` feed all of these.
-
-   **Post numbers** live in the `cotrim_number` post meta (integer, `show_in_rest`). A post gets `max + 1` on its first publish and is never renumbered. A one-time backfill (guarded by the `cotrimdev_numbers_backfilled` option) assigns 1..N by date when no post has the meta yet. `cotrimdev_post_number()` reads the meta and falls back to the date order.
-
-   **Reading-view filters** (single posts only): `cotrimdev_sidenotes()` on `render_block_core/post-content` copies each core Footnotes entry (`ol.wp-block-footnotes li`, minus the ↩ backlink) into an inline `span.con-sidenote[role=note]` after its `sup[data-fn]`; `cotrimdev_heading_anchor()` on `render_block_core/heading` adds `#` anchors to h2–h4 and generates deduped ids when missing (reset per post-content render). At ≥1240px the rail and sidenotes sit in the gutters outside the 720px column and the inline back link, meta strip and footnote list hide; below that the normal footnote list shows.
-
-   **Code highlighting** depends on the **Syntax-highlighting Code Block (with Server-side Rendering)** plugin (`syntax-highlighting-code-block`, highlight.php classes). Its bundled theme CSS is disabled with the `syntax_highlighting_code_block_styling` filter; `terminal.css` supplies the structural rules and Cotrim token colors. Code blocks need plain `<pre class="wp-block-code"><code>` markup for the plugin to match.
-
-### Templates & parts
-
-- `templates/front-page.html` — home (whoami + ASCII portrait + recent posts shortcode + project rows reusing `.con-postlist`)
-- `templates/home.html` — blog archive page (prompt + H1 shortcode + filter pills + year-grouped list shortcode)
-- `templates/archive.html` — category/tag archives (same list shortcode)
-- `templates/single.html` — post reading view (shortcodes for rail, back link, meta, dek, tags, prev/next; `[data-con-progress]` bar sits between header and article)
-- `templates/page-projects.html`, `templates/page-now.html` — custom page templates, registered via `customTemplates` in theme.json
-- `templates/404.html` — giant `404` numeral (`[data-con-glyph]`, WebGL glyphs when available) + `cd` chips
-- `parts/header.html` — sticky bar: `~ $ cotrim.dev` mark with blinking caret | `.con-shell-end` flex group with the WP navigation block (no overlay menu) and the ⌘K palette button
-- `parts/footer.html` — `● online` + live uptime, `portugal · <time data-con-clock>`, and the version string (keep it in sync with `style.css` `Version` and `theme.json` `custom.version`)
-
-### Post taxonomy expectations
-
-Posts must be tagged with one of **`essay`**, **`note`**, or **`link`** — the row colors and filter pills depend on those exact slugs. `cotrimdev_primary_tag()` picks the first matching one, falling back to `essay`.
+`front-page` (hero + tile wall, which moves above the name below 860px; writing, building, now teaser, then the subscribe row), `home` (/blog/), `archive`, `search`, `index`, `single`, `page`, `page-now` (title, lede and "Updated" date; the facts live in the page content as `.craft-now-list` > `.craft-now-item` groups, edited in WordPress), `404`. Parts: `header` (tile glyph + `cotrim.dev` mono wordmark, nav, theme toggle), `footer` (place + clock, links).
 
 ## Conventions
 
-- **Don't reintroduce Query Loop blocks for the post list.** The current row grid (number, reading time, tag color, year-grouped) is not expressible without post-processing. Extend the shortcodes instead, or wrap in a block binding if a future need warrants it.
-- **Colors**: reference palette slugs through `var(--wp--preset--color--<slug>)` in block markup, and the matching `var(--<slug>)` in `terminal.css`. Do not hardcode hex.
-- **No drop shadows** — separation comes from hairlines (`--line`, `--line-bold`) and background contrast. The only `box-shadow`s allowed are the phosphor `--glow` (interactive card hover) and the `--focus` ring.
-- **Pulse dots** must animate `opacity` only (`@keyframes con-pulse`), never `transform: scale` — it causes baseline jitter next to monospace text.
-- **Fonts**: self-hosted latin variable woff2 in `assets/fonts/`. Keep the `fontFace` block in `theme.json` in sync with the files; no third-party font requests or preconnects.
-- **Editor experience**: most content is in raw `wp:html` blocks or shortcodes, so the Site Editor shows placeholder text for those sections — this is intentional. The reading view (`single.html`) is still block-editable via `wp:post-content`.
+- Reference colors through tokens; never hardcode hex outside the dark-mode block in `craft.css`.
+- Display type: h1/post titles use the `title` size, weight 580 and `-0.06em` tracking; the home name goes to 112px at `-0.08em`. One-word page titles end in a cobalt `.craft-stop` full stop.
+- No shadows. Separation comes from hairlines and the `sunk` surface.
+- Every animation needs a reduced-motion fallback (there's a global one at the end of `craft.css`; the JS skips the ripple).
+- Don't reintroduce Query Loop blocks for post lists; extend the shortcodes instead.
+- Unknown facts go in `<span class="craft-todo">TODO: …</span>`.
+- Bump `Version` in `style.css` to cache-bust assets.
 
 ## Commands
 
-No npm, no composer, no build step:
-
-- **Deploy locally**: symlink repo into `wp-content/themes/cotrimdev-console/` (directory name must match `style.css`'s `Text Domain` if you slug-match, otherwise any name), make sure **Twenty Twenty-Five** is installed, activate.
-- **Cache-bust CSS/JS**: bump `Version:` in `style.css` — assets inherit that via `$theme->get('Version')` in `functions.php`.
-- **Lint PHP**: `php -l functions.php` from the theme root. Without a native `php`, use the Studio site: `cd ~/Studio/cotrim-dev && studio wp eval 'token_get_all(file_get_contents("wp-content/themes/cotrimdev-console/functions.php"), TOKEN_PARSE); echo "ok";'`.
+- Lint: `php -l functions.php`
