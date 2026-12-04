@@ -1060,6 +1060,8 @@ a.craft-row:focus-visible .craft-row-arrow { opacity: 1; transform: none; }
 .craft-home .craft-subscribe,
 .craft-article-foot .craft-subscribe { margin-top: 72px; padding-bottom: 0; border-top: 1px solid var(--line); border-bottom: 0; }
 
+body:has(.craft-subscribe) .craft-foot { margin-top: 24px; }
+
 .craft-subscribe-label { margin: 0; font-size: 16px; color: var(--ink); }
 
 .craft-subscribe .wp-block-jetpack-subscriptions__container,
