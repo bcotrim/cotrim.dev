@@ -450,3 +450,19 @@ function cotrim_craft_subscribe( $atts ) {
 	);
 }
 add_shortcode( 'craft_subscribe', 'cotrim_craft_subscribe' );
+
+function cotrim_craft_og_card( $tags ) {
+	if ( is_singular() && has_post_thumbnail() ) {
+		return $tags;
+	}
+	$card = get_theme_file_uri( 'assets/og.png' );
+	$tags['og:image']        = $card;
+	$tags['og:image:width']  = 1200;
+	$tags['og:image:height'] = 630;
+	$tags['og:image:alt']    = 'cotrim.dev: Bernardo Cotrim, software engineer at Automattic';
+	$tags['twitter:image']   = $card;
+	$tags['twitter:card']    = 'summary_large_image';
+	unset( $tags['og:image:secure_url'], $tags['twitter:image:alt'] );
+	return $tags;
+}
+add_filter( 'jetpack_open_graph_tags', 'cotrim_craft_og_card', 20 );
