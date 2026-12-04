@@ -5,7 +5,7 @@ Template: twentytwentyfive
 Description: A reading-first personal publication for cotrim.dev. Newsreader and JetBrains Mono on paper, an azulejo accent, and one generated tile per issue. Follows the OS light or dark setting.
 Author: Bernardo Cotrim
 Author URI: https://cotrim.dev
-Version: 0.1.0
+Version: 0.1.1
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -803,6 +803,7 @@ a.ed-wall-slot:focus-visible { z-index: 1; outline-offset: 0; outline-width: 3px
 
 .ed-prose td:first-child {
 	overflow-wrap: normal;
+	word-break: normal;
 	font-family: var(--mono);
 	font-size: 0.85em;
 	color: var(--ink);
@@ -1047,9 +1048,9 @@ a.ed-wall-slot:focus-visible { z-index: 1; outline-offset: 0; outline-width: 3px
 	.ed-footer { grid-template-columns: minmax(0, 1fr); }
 	.ed-footer-links { justify-content: flex-start; }
 
-	.ed-prose table { font-size: 0.8em; }
+	.ed-prose .wp-block-table table { font-size: 0.75em; }
 	.ed-prose th,
-	.ed-prose td { padding-inline: 0.5em; }
+	.ed-prose td { padding-inline: 0.4em; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
