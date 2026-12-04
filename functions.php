@@ -463,6 +463,9 @@ function cotrim_craft_og_card( $tags ) {
 	$tags['twitter:image']   = $card;
 	$tags['twitter:card']    = 'summary_large_image';
 	unset( $tags['og:image:secure_url'], $tags['twitter:image:alt'] );
+	if ( is_home() && ! is_front_page() ) {
+		$tags['og:title'] = 'Writing – cotrim.dev';
+	}
 	return $tags;
 }
 add_filter( 'jetpack_open_graph_tags', 'cotrim_craft_og_card', 20 );
