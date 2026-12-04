@@ -59,7 +59,7 @@
 				{ "slug": "body",   "size": "18px", "name": "Body" },
 				{ "slug": "large",  "size": "22px", "name": "Large" },
 				{ "slug": "h2",     "size": "26px", "name": "H2" },
-				{ "slug": "title",  "size": "clamp(34px, 5.2vw, 54px)", "name": "Title" }
+				{ "slug": "title",  "size": "clamp(42px, 6.2vw, 76px)", "name": "Title" }
 			],
 			"dropCap": false
 		},
@@ -108,7 +108,7 @@
 					"letterSpacing": "-0.02em"
 				}
 			},
-			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--title)", "lineHeight": "1.06", "letterSpacing": "-0.035em" } },
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--title)", "fontWeight": "580", "lineHeight": "1", "letterSpacing": "-0.06em" } },
 			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--h2)" } },
 			"h3": { "typography": { "fontSize": "20px" } },
 			"button": {
@@ -121,9 +121,9 @@
 			"core/post-title": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--title)",
-					"fontWeight": "600",
-					"lineHeight": "1.06",
-					"letterSpacing": "-0.035em"
+					"fontWeight": "580",
+					"lineHeight": "1",
+					"letterSpacing": "-0.06em"
 				},
 				"color": { "text": "var(--wp--preset--color--ink)" }
 			},

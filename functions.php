@@ -1,8 +1,8 @@
 <?php
 /**
- * Cotrim Craft (Opus) theme functions.
+ * Cotrim Azulejo theme functions.
  *
- * @package Cotrim_Craft_Opus
+ * @package Cotrim_Azulejo
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,9 +13,9 @@ function cotrim_craft_assets() {
 	$version = wp_get_theme()->get( 'Version' );
 	$base    = get_stylesheet_directory_uri() . '/assets/';
 
-	wp_enqueue_style( 'cotrim-craft-opus', $base . 'css/craft.css', array(), $version );
+	wp_enqueue_style( 'cotrim-azulejo', $base . 'css/craft.css', array(), $version );
 	wp_enqueue_script(
-		'cotrim-craft-opus',
+		'cotrim-azulejo',
 		$base . 'js/craft.js',
 		array(),
 		$version,
@@ -29,6 +29,11 @@ add_action( 'wp_enqueue_scripts', 'cotrim_craft_assets' );
 
 // Replaces the parent's pluggable enqueue: its style.css forces 1px !important link underlines.
 function twentytwentyfive_enqueue_styles() {}
+
+function cotrim_craft_theme_boot() {
+	echo "<script>(function(d){d.dataset.js='';try{var t=localStorage.getItem('cotrim-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)</script>\n";
+}
+add_action( 'wp_head', 'cotrim_craft_theme_boot', 1 );
 
 function cotrim_craft_preload_font() {
 	printf(

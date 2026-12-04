@@ -120,6 +120,32 @@
 		setInterval(tick, 15000);
 	}
 
+	function initMode(button) {
+		const root = document.documentElement;
+		const modes = ['system', 'light', 'dark'];
+		const names = { system: 'System', light: 'Light', dark: 'Dark' };
+		let mode = root.dataset.theme || 'system';
+
+		const render = () => {
+			const next = modes[(modes.indexOf(mode) + 1) % modes.length];
+			button.setAttribute('aria-label', `Theme: ${names[mode]}. Switch to ${names[next]}.`);
+		};
+
+		button.addEventListener('click', () => {
+			mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+			if (mode === 'system') delete root.dataset.theme;
+			else root.dataset.theme = mode;
+			try {
+				if (mode === 'system') localStorage.removeItem('cotrim-theme');
+				else localStorage.setItem('cotrim-theme', mode);
+			} catch (e) {}
+			render();
+		});
+
+		render();
+	}
+
+	document.querySelectorAll('[data-craft-mode]').forEach(initMode);
 	document.querySelectorAll('[data-craft-wall]').forEach(initWall);
 	document.querySelectorAll('.craft-prose pre.wp-block-code').forEach(initCopy);
 	document.querySelectorAll('[data-craft-clock]').forEach(initClock);
