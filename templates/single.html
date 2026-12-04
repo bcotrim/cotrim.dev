@@ -21,12 +21,21 @@
 	</header>
 	<!-- /wp:group -->
 
-	<!-- wp:post-content {"className":"craft-prose","layout":{"type":"constrained"}} /-->
+	<!-- wp:group {"className":"craft-reading","layout":{"type":"default"}} -->
+	<div class="wp-block-group craft-reading">
+		<!-- wp:html -->
+		<nav class="craft-toc" aria-labelledby="craft-toc-label" hidden><p class="craft-toc-label" id="craft-toc-label">Contents</p><ol role="list"></ol></nav>
+		<!-- /wp:html -->
+
+		<!-- wp:post-content {"className":"craft-prose","layout":{"type":"constrained"}} /-->
+	</div>
+	<!-- /wp:group -->
 
 	<!-- wp:html -->
 	<div class="craft-article-foot">
 		[craft_post_tags]
-		<p class="craft-signoff"><span class="craft-glyph" aria-hidden="true"></span><span>Written in Portugal by Bernardo Cotrim. Spotted a mistake? <a href="mailto:bernardo@cotrim.dev">Tell me</a>.</span></p>
+		<p class="craft-signoff">Spotted a mistake? <a href="mailto:bernardo@cotrim.dev">Tell me</a>.</p>
+		[craft_subscribe]
 		[craft_post_nav]
 	</div>
 	<!-- /wp:html -->

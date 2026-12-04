@@ -8,19 +8,19 @@ No build tooling: symlink into `wp-content/themes/` and activate.
 
 1. **`theme.json`**: palette (`paper`, `sunk`, `ink`, `text`, `mute`, `line`, `line-strong`, `cobalt`, `glaze`) with **light** values, self-hosted font faces, layout sizes (content 680, wide 1080), `customTemplates` for `page-now`.
 2. **`assets/css/craft.css`**: all visual rules. It aliases presets to short tokens (`--paper: var(--wp--preset--color--paper)` …) and flips the presets for dark mode twice, with the same values: under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` and under `:root[data-theme="dark"]`, so block styles and theme CSS switch together. Keep both blocks in sync. The theme toggle's label and icon state are CSS-only, keyed on `:root[data-theme]`. Code token colors (`--tok-*`) and `--todo` live here too. `--tile` is the Truchet tile SVG used as a CSS mask by `.craft-tile`, `.craft-glyph` and the pullquote mark.
-3. **`assets/js/craft.js`**: deferred vanilla IIFE. The theme toggle (`[data-craft-mode]`: cycles System → Light → Dark, sets `html[data-theme]`, stores `cotrim-theme` in `localStorage`, removes it for System), the tile wall (`[data-craft-wall]`: pointer turns, load ripple, Shuffle/Tidy up button), code copy buttons plus focusable scroll regions, and the Portugal clock in the footer (`[data-craft-clock][data-tz]`).
+3. **`assets/js/craft.js`**: deferred vanilla IIFE. The theme toggle (`[data-craft-mode]`: flips Light ↔ Dark, sets `html[data-theme]`, stores `cotrim-theme` in `localStorage`; the inline head script seeds it from `prefers-color-scheme` when nothing is stored), the tile wall (`[data-craft-wall]`: pointer turns, load ripple, Shuffle/Tidy up button), code copy buttons plus focusable scroll regions, and the Portugal clock in the footer (`[data-craft-clock][data-tz]`).
 4. **`functions.php`**: enqueue, the shortcode layer, content filters and post numbers.
-   - A tiny inline script at `wp_head` priority 1 applies the stored `cotrim-theme` to `html[data-theme]` before first paint and sets `html[data-js]` (the toggle stays hidden without JS).
+   - A tiny inline script at `wp_head` priority 1 applies the stored `cotrim-theme` (or the OS preference when none is stored) to `html[data-theme]` before first paint and sets `html[data-js]` (the toggle stays hidden without JS).
    - It empties the parent's pluggable `twentytwentyfive_enqueue_styles()`, because TT25's style.css forces `!important` 1px link underlines.
-   - Shortcodes: `[craft_tiles cols rows missing caption]`, `[craft_nav]` (server-side `aria-current`), `[craft_posts count]`, `[craft_archive]` (year groups; uses the main query on archive/search, all posts on /blog/), `[craft_blog_intro]`, `[craft_post_meta]`, `[craft_post_dek]`, `[craft_post_tags]`, `[craft_post_nav]`.
+   - Shortcodes: `[craft_years since]` (years since a start year, used in the hero), `[craft_tiles cols rows missing caption]`, `[craft_nav]` (server-side `aria-current`), `[craft_posts count]`, `[craft_archive]` (year groups; uses the main query on archive/search, all posts on /blog/), `[craft_blog_intro]`, `[craft_post_meta]`, `[craft_post_dek]`, `[craft_post_tags]`, `[craft_post_nav]`.
    - Post numbers live in the `cotrim_number` meta and are assigned `max + 1` on first publish. A one-time backfill is guarded by the `cotrimdev_numbers_backfilled` option. These names are shared with the previous theme, so the data carries over.
-   - Reading filters (single posts): core footnotes are copied into `span.craft-sidenote` after each `sup[data-fn]`, and h2–h4 get `#` anchors with deduped ids.
+   - Reading filters (single posts): core footnotes are copied into `span.craft-sidenote` after each `sup[data-fn]`, and h2–h4 get `#` anchors with deduped ids. At ≥1240px `single` shows a sticky "Contents" box (`.craft-toc`, built by `craft.js` from the post's h2s, only when there are two or more) in the left gutter. The `core/post-date` "modified" display falls back to the publish date when a page has never been edited.
    - Code highlighting depends on the **Syntax-highlighting Code Block** plugin. Its CSS is disabled; `craft.css` styles `.hljs-*`.
    - Jetpack Open Graph is forced on.
 
 ## Templates
 
-`front-page` (hero + tile wall, writing, building, now teaser), `home` (/blog/), `archive`, `search`, `index`, `single`, `page`, `page-now` (editable TODO scaffold + post content), `404`. Parts: `header` (tile glyph + `cotrim.dev` mono wordmark, nav, theme toggle), `footer` (place + clock, links).
+`front-page` (hero + tile wall, writing, building, now teaser), `home` (/blog/), `archive`, `search`, `index`, `single`, `page`, `page-now` (title, lede and "Updated" date; the facts live in the page content as `.craft-now-list` > `.craft-now-item` groups, edited in WordPress), `404`. Parts: `header` (tile glyph + `cotrim.dev` mono wordmark, nav, theme toggle), `footer` (place + clock, links).
 
 ## Conventions
 

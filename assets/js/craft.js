@@ -120,24 +120,59 @@
 		setInterval(tick, 15000);
 	}
 
+	function initToc(toc) {
+		const prose = document.querySelector('.craft-article .craft-prose');
+		const headings = prose ? [...prose.querySelectorAll(':scope > h2[id]')] : [];
+		if (headings.length < 2) return;
+
+		const list = toc.querySelector('ol');
+		const links = headings.map((h) => {
+			const label = h.cloneNode(true);
+			label.querySelectorAll('.craft-anchor').forEach((n) => n.remove());
+			const a = document.createElement('a');
+			a.href = `#${h.id}`;
+			a.textContent = label.textContent.trim();
+			const li = document.createElement('li');
+			li.append(a);
+			list.append(li);
+			return a;
+		});
+		toc.hidden = false;
+
+		let queued = false;
+		const update = () => {
+			queued = false;
+			let current = -1;
+			headings.forEach((h, i) => {
+				if (h.getBoundingClientRect().top < innerHeight * 0.3) current = i;
+			});
+			links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+		};
+		addEventListener('scroll', () => {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(update);
+			}
+		}, { passive: true });
+		update();
+	}
+
 	function initMode(button) {
 		const root = document.documentElement;
-		const modes = ['system', 'light', 'dark'];
-		const names = { system: 'System', light: 'Light', dark: 'Dark' };
-		let mode = root.dataset.theme || 'system';
+		const names = { light: 'Light', dark: 'Dark' };
+		const current = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+		const other = (mode) => (mode === 'dark' ? 'light' : 'dark');
 
 		const render = () => {
-			const next = modes[(modes.indexOf(mode) + 1) % modes.length];
-			button.setAttribute('aria-label', `Theme: ${names[mode]}. Switch to ${names[next]}.`);
+			const mode = current();
+			button.setAttribute('aria-label', `Theme: ${names[mode]}. Switch to ${names[other(mode)]}.`);
 		};
 
 		button.addEventListener('click', () => {
-			mode = modes[(modes.indexOf(mode) + 1) % modes.length];
-			if (mode === 'system') delete root.dataset.theme;
-			else root.dataset.theme = mode;
+			const mode = other(current());
+			root.dataset.theme = mode;
 			try {
-				if (mode === 'system') localStorage.removeItem('cotrim-theme');
-				else localStorage.setItem('cotrim-theme', mode);
+				localStorage.setItem('cotrim-theme', mode);
 			} catch (e) {}
 			render();
 		});
@@ -146,6 +181,7 @@
 	}
 
 	document.querySelectorAll('[data-craft-mode]').forEach(initMode);
+	document.querySelectorAll('.craft-toc').forEach(initToc);
 	document.querySelectorAll('[data-craft-wall]').forEach(initWall);
 	document.querySelectorAll('.craft-prose pre.wp-block-code').forEach(initCopy);
 	document.querySelectorAll('[data-craft-clock]').forEach(initClock);

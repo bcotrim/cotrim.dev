@@ -31,7 +31,7 @@ add_action( 'wp_enqueue_scripts', 'cotrim_craft_assets' );
 function twentytwentyfive_enqueue_styles() {}
 
 function cotrim_craft_theme_boot() {
-	echo "<script>(function(d){d.dataset.js='';try{var t=localStorage.getItem('cotrim-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)</script>\n";
+	echo "<script>(function(d){d.dataset.js='';var t;try{t=localStorage.getItem('cotrim-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})(document.documentElement)</script>\n";
 }
 add_action( 'wp_head', 'cotrim_craft_theme_boot', 1 );
 
@@ -421,3 +421,32 @@ function cotrim_craft_post_nav() {
 	return '<nav class="craft-postnav" aria-label="More posts">' . $out . '</nav>';
 }
 add_shortcode( 'craft_post_nav', 'cotrim_craft_post_nav' );
+
+function cotrim_craft_years( $atts ) {
+	$since = (int) shortcode_atts( array( 'since' => 2011 ), $atts )['since'];
+	return (string) ( (int) wp_date( 'Y' ) - $since );
+}
+add_shortcode( 'craft_years', 'cotrim_craft_years' );
+
+function cotrim_craft_updated_fallback( $html, $block ) {
+	if ( 'modified' !== ( $block['attrs']['displayType'] ?? '' ) || '' !== trim( wp_strip_all_tags( $html ) ) ) {
+		return $html;
+	}
+	$block['attrs']['displayType'] = 'date';
+	return render_block( $block );
+}
+add_filter( 'render_block_core/post-date', 'cotrim_craft_updated_fallback', 10, 2 );
+
+function cotrim_craft_subscribe( $atts ) {
+	$form = do_blocks( '<!-- wp:jetpack/subscriptions {"submitButtonText":"Subscribe","subscribePlaceholder":"Your email","showSubscribersTotal":false} /-->' );
+	if ( '' === trim( $form ) ) {
+		return '';
+	}
+	$id = shortcode_atts( array( 'id' => '' ), $atts )['id'];
+	return sprintf(
+		'<div class="craft-subscribe"%1$s><p class="craft-subscribe-label">Get new posts by email.</p>%2$s</div>',
+		$id ? ' id="' . esc_attr( $id ) . '"' : '',
+		$form
+	);
+}
+add_shortcode( 'craft_subscribe', 'cotrim_craft_subscribe' );

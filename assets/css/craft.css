@@ -222,20 +222,15 @@
 
 .craft-mode-icon { width: 14px; height: 14px; }
 .craft .craft-mode-icon circle { fill: transparent; transition: fill 0.3s var(--ease); }
-.craft .craft-mode-half { fill: currentColor; stroke: none; transition: opacity 0.3s var(--ease); }
-:root[data-theme="light"] .craft-mode-half { opacity: 0; }
-:root[data-theme="dark"] .craft-mode-half { opacity: 0; }
 :root[data-theme="dark"] .craft .craft-mode-icon circle { fill: currentColor; }
 
-.craft-mode-label { min-width: 6ch; text-align: left; }
-.craft-mode-label::after { content: "System"; }
-:root[data-theme="light"] .craft-mode-label::after { content: "Light"; }
+.craft-mode-label { min-width: 5ch; text-align: left; }
+.craft-mode-label::after { content: "Light"; }
 :root[data-theme="dark"] .craft-mode-label::after { content: "Dark"; }
 
 .craft-mark:hover { color: var(--ink); }
 .craft-mark:hover .craft-glyph,
-.craft-foot-place:hover .craft-glyph,
-.craft-signoff:hover .craft-glyph { transform: rotate(90deg); }
+.craft-foot-place:hover .craft-glyph { transform: rotate(90deg); }
 
 .craft-nav { display: flex; gap: 4px; }
 
@@ -984,6 +979,50 @@ a.craft-row:focus-visible .craft-row-arrow { opacity: 1; transform: none; }
 	.craft-prose .wp-block-footnotes { display: none; }
 }
 
+.craft-toc { display: none; }
+
+@media (min-width: 1240px) {
+	.craft-reading {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) calc(var(--measure) + 48px) minmax(0, 1fr);
+		align-items: start;
+	}
+
+	.craft-reading > .craft-prose { grid-column: 2; grid-row: 1; }
+
+	.craft-toc:not([hidden]) {
+		display: block;
+		grid-column: 1;
+		grid-row: 1;
+		justify-self: end;
+		position: sticky;
+		top: 32px;
+		width: min(100%, 200px);
+		max-height: calc(100vh - 64px);
+		margin-right: 40px;
+		overflow-y: auto;
+	}
+
+	.craft-toc-label { margin: 0 0 12px; font: 500 12px var(--mono); color: var(--mute); }
+
+	.craft-toc ol { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+
+	.craft-toc a {
+		display: block;
+		margin-left: -1px;
+		padding: 5px 0 5px 14px;
+		border-left: 2px solid transparent;
+		font-size: 14px;
+		line-height: 1.4;
+		color: var(--mute);
+		text-decoration: none;
+		transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+	}
+
+	.craft-toc a:hover { color: var(--ink); }
+	.craft-toc a[aria-current] { color: var(--ink); border-left-color: var(--cobalt); }
+}
+
 .craft-article-foot {
 	max-width: var(--measure);
 	margin: 80px auto 0;
@@ -1003,9 +1042,6 @@ a.craft-row:focus-visible .craft-row-arrow { opacity: 1; transform: none; }
 .craft-tags a:hover { color: var(--cobalt); border-color: var(--cobalt); }
 
 .craft-signoff {
-	display: flex;
-	align-items: center;
-	gap: 14px;
 	margin: 0;
 	padding-top: 28px;
 	border-top: 1px solid var(--line);
@@ -1013,7 +1049,65 @@ a.craft-row:focus-visible .craft-row-arrow { opacity: 1; transform: none; }
 	color: var(--mute);
 }
 
-.craft-signoff .craft-glyph { width: 22px; height: 22px; }
+.craft-subscribe {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin: 0;
+	padding: 24px 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.craft-home .craft-subscribe { margin-top: 8px; }
+.craft-article-foot .craft-subscribe { margin-bottom: 32px; }
+
+.craft-subscribe-label { margin: 0; font-size: 16px; color: var(--ink); }
+
+.craft-subscribe .wp-block-jetpack-subscriptions__container,
+.craft-subscribe form { margin: 0; }
+
+.craft-subscribe .wp-block-jetpack-subscriptions__form-elements { display: flex; gap: 8px; margin: 0; }
+.craft-subscribe :is(#subscribe-email, #subscribe-submit) { margin: 0 !important; }
+
+.craft .craft-subscribe input[type="email"] {
+	box-sizing: border-box;
+	width: 260px !important;
+	min-width: 0;
+	margin: 0 !important;
+	padding: 9px 16px !important;
+	border: 1px solid var(--line-strong) !important;
+	border-radius: 999px !important;
+	background: transparent !important;
+	color: var(--ink) !important;
+	font: 400 14px/1.2 var(--sans) !important;
+}
+
+.craft .craft-subscribe input[type="email"]::placeholder { color: var(--mute); opacity: 1; }
+
+.craft .craft-subscribe button[type="submit"] {
+	margin: 0 !important;
+	padding: 10px 18px !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--ink) !important;
+	color: var(--paper) !important;
+	font: 500 14px/1.2 var(--sans) !important;
+	cursor: pointer;
+	transition: background-color 0.2s var(--ease);
+}
+
+.craft .craft-subscribe button[type="submit"]:hover { background: var(--cobalt) !important; }
+
+.craft-home:not(:has(#subscribe)) .craft-links li:has(> a[href="#subscribe"]) { display: none; }
+
+@media (max-width: 640px) {
+	.craft-subscribe .wp-block-jetpack-subscriptions__form-elements,
+	.craft-subscribe :is(.wp-block-jetpack-subscriptions, .wp-block-jetpack-subscriptions__container, form) { width: 100%; }
+	.craft-subscribe #subscribe-email { flex: 1; }
+	.craft .craft-subscribe input[type="email"] { width: 100% !important; }
+}
 
 .craft-postnav {
 	display: grid;
@@ -1067,6 +1161,7 @@ a.craft-row:focus-visible .craft-row-arrow { opacity: 1; transform: none; }
 .craft .craft-now-item p { font-size: 18px; color: var(--ink); }
 
 .craft-now .craft-prose { margin-top: 48px; }
+.craft-now .craft-prose > :not(.craft-now-list) { max-width: var(--measure); }
 
 /* 404 */
 
