@@ -1,49 +1,25 @@
-<!-- wp:template-part {"slug":"header","area":"header"} /-->
-
-<!-- wp:html -->
-<div class="con-progress" data-con-progress aria-hidden="true"><div class="con-progress-fill"></div></div>
-<!-- /wp:html -->
+<!-- wp:template-part {"slug":"header","area":"header","tagName":"header"} /-->
 
 <!-- wp:group {"tagName":"main","className":"con-article","layout":{"type":"default"}} -->
 <main class="wp-block-group con-article">
-
-	<!-- wp:shortcode -->
-	[con_post_rail]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_breadcrumbs]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_meta]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:post-title {"level":1,"className":"con-h1-post"} /-->
-
-	<!-- wp:shortcode -->
-	[con_post_dek]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<hr class="con-rule con-rule--head" />
-	<!-- /wp:html -->
-
-	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
-
-	<!-- wp:shortcode -->
-	[con_post_tags]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_prevnext]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<p class="con-eof"><span class="sign">~ $</span> end of file</p>
-	<!-- /wp:html -->
-
+<!-- wp:shortcode -->
+[con_post_breadcrumbs]
+<!-- /wp:shortcode -->
+<!-- wp:shortcode -->
+[con_post_meta]
+<!-- /wp:shortcode -->
+<!-- wp:post-title {"level":1} /-->
+<!-- wp:shortcode -->
+[con_post_dek]
+<!-- /wp:shortcode -->
+<!-- wp:post-content {"layout":{"type":"default"}} /-->
+<!-- wp:shortcode -->
+[con_post_tags]
+<!-- /wp:shortcode -->
+<!-- wp:shortcode -->
+[con_post_prevnext]
+<!-- /wp:shortcode -->
 </main>
 <!-- /wp:group -->
 
-<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","area":"footer","tagName":"footer"} /-->

@@ -5,19 +5,19 @@
 		"appearanceTools": true,
 		"color": {
 			"palette": [
-				{ "slug": "bg",        "color": "#0D0D0D",                    "name": "Background" },
-				{ "slug": "surface",   "color": "#181818",                    "name": "Surface" },
-				{ "slug": "code-bg",   "color": "#080808",                    "name": "Code Background" },
-				{ "slug": "line",      "color": "rgba(255,255,255,0.09)",     "name": "Line" },
-				{ "slug": "line-bold", "color": "rgba(255,255,255,0.14)",     "name": "Line Bold" },
-				{ "slug": "ink",       "color": "#EDEDED",                    "name": "Ink" },
-				{ "slug": "mute",      "color": "#ACACAC",                    "name": "Mute" },
-				{ "slug": "dim",       "color": "#9A9A9A",                    "name": "Dim" },
-				{ "slug": "faint",     "color": "#858585",                    "name": "Faint" },
-				{ "slug": "green",     "color": "#3FE07B",                    "name": "Green" },
-				{ "slug": "blue",      "color": "#6FE0EA",                    "name": "Cyan" },
-				{ "slug": "amber",     "color": "#F8C463",                    "name": "Amber" },
-				{ "slug": "pink",      "color": "#A98BFF",                    "name": "Violet" }
+				{ "slug": "bg",        "color": "#f8f6ef",                    "name": "Paper" },
+				{ "slug": "surface",   "color": "#efece3",                    "name": "Surface" },
+				{ "slug": "code-bg",   "color": "#eaeff6",                    "name": "Code Background" },
+				{ "slug": "line",      "color": "#c9c4b8",     "name": "Line" },
+				{ "slug": "line-bold", "color": "#aca797",     "name": "Line Bold" },
+				{ "slug": "ink",       "color": "#242620",                    "name": "Ink" },
+				{ "slug": "mute",      "color": "#4a4b41",                    "name": "Mute" },
+				{ "slug": "dim",       "color": "#53564c",                    "name": "Dim" },
+				{ "slug": "faint",     "color": "#5b5c51",                    "name": "Faint" },
+				{ "slug": "green",     "color": "#23458e",                    "name": "Blue" },
+				{ "slug": "blue",      "color": "#23458e",                    "name": "Link" },
+				{ "slug": "amber",     "color": "#815016",                    "name": "Amber" },
+				{ "slug": "pink",      "color": "#714372",                    "name": "Plum" }
 			],
 			"gradients": [],
 			"duotone": [],
@@ -108,11 +108,7 @@
 			"style": true,
 			"width": true
 		},
-		"useRootPaddingAwareAlignments": true,
-		"custom": {
-			"uptime": { "since": "2024-06-01T00:00:00Z" },
-			"version": "v3.2 · 2026.11"
-		}
+		"useRootPaddingAwareAlignments": true
 	},
 	"styles": {
 		"color": {
@@ -132,17 +128,17 @@
 		"elements": {
 			"link": {
 				"color": { "text": "var(--wp--preset--color--ink)" },
-				"typography": { "textDecoration": "none" },
+				"typography": { "textDecoration": "underline" },
 				":hover": {
 					"color": { "text": "var(--wp--preset--color--blue)" },
-					"typography": { "textDecoration": "none" }
+					"typography": { "textDecoration": "underline" }
 				}
 			},
 			"heading": {
 				"color": { "text": "var(--wp--preset--color--ink)" },
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--sans)",
-					"fontWeight": "600",
+					"fontFamily": "Georgia, serif",
+					"fontWeight": "400",
 					"lineHeight": "1.05"
 				}
 			},
@@ -298,7 +294,6 @@
 		{ "name": "footer", "title": "Footer", "area": "footer" }
 	],
 	"customTemplates": [
-		{ "name": "page-projects", "title": "Projects",      "postTypes": [ "page" ] },
 		{ "name": "page-now",      "title": "Now",           "postTypes": [ "page" ] }
 	]
 }
