@@ -20,7 +20,7 @@ No build tooling: symlink into `wp-content/themes/` and activate.
 
 ## Templates
 
-`front-page` (hero + tile wall, which moves above the name below 860px; writing, building, now teaser, then the subscribe row), `home` (/blog/), `archive`, `search`, `index`, `single`, `page`, `page-now` (title, lede and "Updated" date; the facts live in the page content as `.craft-now-list` > `.craft-now-item` groups, edited in WordPress), `404`. Parts: `header` (tile glyph + `cotrim.dev` mono wordmark, nav, theme toggle), `footer` (place + clock, links).
+`front-page` (hero + tile wall, which moves above the name below 860px; writing, building, now teaser, then the subscribe row), `home` (/blog/), `archive`, `search`, `index`, `single`, `page`, `page-now` (title, lede and "Updated" date; the facts live in the page content as `.craft-now-list` > `.craft-now-item` groups, edited in WordPress), `404` (tile wall first in markup, placed right on desktop, like the home hero). Parts: `header` (tile glyph + `cotrim.dev` mono wordmark, nav, theme toggle), `footer` (place + clock, links).
 
 ## Conventions
 

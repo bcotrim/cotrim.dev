@@ -121,7 +121,8 @@
 }
 
 .craft-wallwrap { margin: 0; }
-.craft-home .craft-wallwrap { order: 1; }
+.craft-home .craft-wallwrap,
+.craft-404 .craft-wallwrap { order: 1; }
 
 .craft-wall {
 	display: grid;
@@ -1212,10 +1213,10 @@ body:has(.craft-subscribe) .craft-foot { margin-top: 24px; }
 
 	.craft .craft-hero-name { font-size: clamp(64px, 19vw, 104px); }
 
-	.craft-404 .craft-wallwrap { max-width: 320px; }
-
-	.craft-home .craft-wallwrap { order: 0; }
-	.craft-home .craft-wall > :nth-child(n + 25) { display: none; }
+	.craft-home .craft-wallwrap,
+	.craft-404 .craft-wallwrap { order: 0; }
+	.craft-home .craft-wall > :nth-child(n + 25),
+	.craft-404 .craft-wall > :nth-child(n + 25) { display: none; }
 
 	.craft-project { grid-template-columns: minmax(0, 1fr) auto; }
 	.craft-project-desc { grid-column: 1 / -1; grid-row: 2; }
