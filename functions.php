@@ -125,12 +125,11 @@ function cotrim_craft_heading_anchor( $html ) {
 		$attrs = ' id="' . esc_attr( $id ) . '"' . $attrs;
 	}
 	return sprintf(
-		'<h%1$s%2$s><a class="craft-anchor" href="#%4$s" aria-label="%5$s">#</a>%3$s</h%1$s>',
+		'<h%1$s%2$s><a class="craft-anchor" href="#%4$s" aria-hidden="true" tabindex="-1">#</a>%3$s</h%1$s>',
 		$m[1],
 		$attrs,
 		$m[3],
-		esc_attr( $id ),
-		esc_attr( 'Link to section: ' . $label )
+		esc_attr( $id )
 	);
 }
 add_filter( 'render_block_core/heading', 'cotrim_craft_heading_anchor' );
@@ -366,14 +365,17 @@ function cotrim_craft_blog_intro() {
 add_shortcode( 'craft_blog_intro', 'cotrim_craft_blog_intro' );
 
 function cotrim_craft_post_meta() {
-	$id = get_the_ID();
+	$id     = get_the_ID();
+	$author = (int) get_post_field( 'post_author', $id );
 	return sprintf(
-		'<p class="craft-meta"><a href="%1$s" class="craft-back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Writing</a><span class="craft-meta-sep" aria-hidden="true"></span><span>No. %2$03d</span><span aria-hidden="true">·</span><time datetime="%3$s">%4$s</time><span aria-hidden="true">·</span><span>%5$s read</span></p>',
+		'<p class="craft-meta"><a href="%1$s" class="craft-back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Writing</a><span class="craft-meta-sep" aria-hidden="true"></span><span>No. %2$03d</span><span aria-hidden="true">·</span><time datetime="%3$s">%4$s</time><span aria-hidden="true">·</span><span>%5$s read</span><span aria-hidden="true">·</span><span>by <a href="%6$s">%7$s</a></span></p>',
 		esc_url( home_url( '/blog/' ) ),
 		(int) cotrim_craft_post_number( $id ),
 		esc_attr( get_the_date( 'c', $id ) ),
 		esc_html( get_the_date( 'j F Y', $id ) ),
-		esc_html( cotrim_craft_reading_time( $id ) )
+		esc_html( cotrim_craft_reading_time( $id ) ),
+		esc_url( get_author_posts_url( $author ) ),
+		esc_html( get_the_author_meta( 'display_name', $author ) )
 	);
 }
 add_shortcode( 'craft_post_meta', 'cotrim_craft_post_meta' );
@@ -427,6 +429,11 @@ function cotrim_craft_years( $atts ) {
 	return (string) ( (int) wp_date( 'Y' ) - $since );
 }
 add_shortcode( 'craft_years', 'cotrim_craft_years' );
+
+function cotrim_craft_year() {
+	return wp_date( 'Y' );
+}
+add_shortcode( 'craft_year', 'cotrim_craft_year' );
 
 function cotrim_craft_updated_fallback( $html, $block ) {
 	if ( 'modified' !== ( $block['attrs']['displayType'] ?? '' ) || '' !== trim( wp_strip_all_tags( $html ) ) ) {
