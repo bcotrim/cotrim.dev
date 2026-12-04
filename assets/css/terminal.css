@@ -1497,6 +1497,7 @@ hr.wp-block-separator,
 	.con-postlist a.con-row { grid-template-columns: 36px 1fr auto; gap: 12px; }
 	.con-postlist .col-date { display: none; }
 	.con-postlist--projects a.con-row { grid-template-columns: 36px 1fr auto; }
+	.con-postlist .col-title small { white-space: normal; }
 	.con-postlist--projects .col-date { display: block; min-width: 0; }
 
 	.con-now-grid,
