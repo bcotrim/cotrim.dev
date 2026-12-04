@@ -4,15 +4,17 @@
 	const cfg = window.cotrimPalette;
 	if (!cfg || cfg.open) return;
 
-	const HISTORY_KEY = 'cotrim:palette-history';
+	const HISTORY_KEY = 'cotrim-tui:palette-history';
 	const WIPED_SLUG = 'the-day-an-ai-agent-wiped-my-branch';
 	const posts = cfg.posts || [];
 	const links = cfg.links || {};
 	const blogUrl = cfg.blog || '/blog/';
+	const nowUrl = cfg.now || '/now/';
 
 	const BASE = [
 		{ command: 'ls blog', label: 'ls blog', hint: 'list every post' },
 		{ command: 'cd blog', label: 'cd blog', hint: 'go to the writing index' },
+		{ command: 'cd now', label: 'cd now', hint: 'what I am up to' },
 		{ command: 'cd ~', label: 'cd ~', hint: 'go home' },
 		{ command: 'whoami', label: 'whoami', hint: 'who is this' },
 		...Object.keys(links).map((name) => ({
@@ -135,6 +137,7 @@
 		const t = (target || '~').replace(/\/+$/, '') || '/';
 		if (['~', '/'].includes(t)) return go('/');
 		if (['blog', '~/blog', '/blog'].includes(t)) return go(blogUrl);
+		if (['now', '~/now', '/now'].includes(t)) return go(nowUrl);
 		if (t === '..') {
 			if (document.body.classList.contains('single-post')) return go(blogUrl);
 			const parts = window.location.pathname.split('/').filter(Boolean);
@@ -157,11 +160,20 @@
 	function help() {
 		[
 			['ls blog', 'list every post'],
-			['cd <blog|~|..|post>', 'navigate'],
+			['cd <~|blog|now|..|post>', 'navigate'],
 			['open <post|github|linkedin|mail|rss>', 'fuzzy-open a post or link'],
 			['whoami', 'who is this'],
 			['clear', 'clear the screen'],
 			['exit', 'close (or press esc)'],
+			['', ''],
+			['keys', ''],
+			['j / k', 'move through lists, or scroll a post'],
+			['[ / ]', 'previous / next section in a post'],
+			['g h · g b · g n', 'go home, blog, now'],
+			['g g · G', 'top / bottom of the page'],
+			['1–5', 'jump to a pane'],
+			['/', 'filter the blog list, or open this hub'],
+			['⌘K · ctrl K', 'open this hub'],
 		].forEach(([cmd, desc]) => {
 			const line = el('span');
 			line.append(el('span', 'pal-cmd', cmd.padEnd(38, ' ')), el('span', 'pal-dim', desc));
@@ -209,7 +221,7 @@
 			case 'cat':
 				return open(arg);
 			case 'whoami': {
-				const hero = document.querySelector('[data-con-hero]');
+				const hero = document.querySelector('[data-tui-hero]');
 				if (hero) {
 					dialog.close();
 					hero.scrollIntoView({ behavior: 'smooth' });
@@ -329,7 +341,7 @@
 		dialog.setAttribute('aria-label', 'Command palette');
 
 		const head = el('div', 'pal-head');
-		head.append(el('span', 'pal-title', 'cotrim.dev — zsh'), el('kbd', 'pal-esc', 'esc'));
+		head.append(el('span', 'pal-title', 'hub'), el('kbd', 'pal-esc', 'esc'));
 
 		output = el('div', 'pal-out');
 		output.setAttribute('role', 'log');
@@ -379,7 +391,7 @@
 		print('cotrim.dev shell. type help for commands.', 'pal-dim');
 	}
 
-	cfg.open = function () {
+	cfg.open = function (command) {
 		if (!dialog) build();
 		if (dialog.open) return;
 		returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -388,5 +400,6 @@
 		input.value = '';
 		compute();
 		input.focus();
+		if (command) run(command);
 	};
 })();

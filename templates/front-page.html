@@ -1,47 +1,61 @@
-<!-- wp:template-part {"slug":"header","area":"header"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page">
+<!-- wp:html -->
+<main class="tui-main tui-home" id="main">
 
-	<!-- wp:html -->
-	<section class="con-hero" data-con-hero>
-		<p class="con-prompt"><span class="sign">~ $</span> <span class="cmd" data-con-type>whoami</span></p>
-		<div class="con-hero-text">
-		<h1 class="con-hero-name" data-boot>Bernardo Cotrim</h1>
-		<p class="con-role" data-boot>Software engineer at <b>Automattic</b>.</p>
-		<p class="con-lede" data-boot>14 yrs on the web. Portugal. Wife, two kids, three cats, a dog. Always something going on, and it's amazing.</p>
-		<div class="con-links" data-boot>
-			<a href="https://github.com/bcotrim"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>github</a>
-			<a href="https://linkedin.com/in/bcotrim"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>linkedin</a>
-			<a href="mailto:bernardo@cotrim.dev"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>mail</a>
-			<a href="/feed/"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>rss</a>
+	<section class="tui-pane tui-whoami" aria-labelledby="whoami-title" data-tui-hero>
+		<p class="tui-pane-title" aria-hidden="true"><span class="tui-key">1</span>whoami</p>
+		[tui_portrait]
+		<div class="tui-fetch">
+			<p class="tui-fetch-host"><span class="tui-green">bernardo</span>@<span class="tui-green">cotrim.dev</span></p>
+			<h1 class="tui-name" id="whoami-title">Bernardo Cotrim</h1>
+			<p class="tui-role">Software engineer at Automattic. I work on WordPress Studio and WordPress.com developer tools.</p>
+			<p class="tui-lede">14 yrs on the web. Portugal. Wife, two kids, three cats, a dog. Always something going on, and it's amazing.</p>
+			<ul class="tui-links">
+				<li><a href="https://github.com/bcotrim">github</a></li>
+				<li><a href="https://linkedin.com/in/bcotrim">linkedin</a></li>
+				<li><a href="mailto:bernardo@cotrim.dev">mail</a></li>
+				<li><a href="/feed/">rss</a></li>
+			</ul>
 		</div>
+		<div class="tui-fetch-kv">
+		<dl class="tui-kv">
+			<div><dt>role</dt><dd>software engineer</dd></div>
+			<div><dt>org</dt><dd>Automattic</dd></div>
+			<div><dt>works on</dt><dd>WordPress Studio<br>WP.com dev tools</dd></div>
+			<div><dt>web</dt><dd>14 yrs</dd></div>
+			<div><dt>based</dt><dd>Portugal</dd></div>
+			<div><dt>local</dt><dd><time data-tui-clock data-tz="Europe/Lisbon">--:--</time></dd></div>
+			<div><dt>family</dt><dd>wife · 2 kids · 3 cats · dog</dd></div>
+			[tui_stats]
+		</dl>
+		<div class="tui-swatches" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 		</div>
-		[con_portrait]
 	</section>
-	<!-- /wp:html -->
 
-	<!-- wp:html -->
-	<p class="con-eyebrow"><span><span class="sign">~ $</span> ls blog/ &#45;&#45;recent</span><a href="/blog">view all →</a></p>
-	<!-- /wp:html -->
+	<section class="tui-pane tui-posts" aria-labelledby="posts-title">
+		<h2 class="tui-pane-title" id="posts-title"><span class="tui-key">2</span>recent posts</h2>
+		[tui_posts count="6"]
+		<p class="tui-pane-foot"><a href="/blog/">ls blog/ →</a></p>
+	</section>
 
-	<!-- wp:shortcode -->
-	[con_postlist count="5"]
-	<!-- /wp:shortcode -->
+	<section class="tui-pane tui-preview" aria-labelledby="preview-title">
+		<h2 class="tui-pane-title" id="preview-title"><span class="tui-key">3</span>preview</h2>
+		[tui_preview]
+	</section>
 
-	<!-- wp:html -->
-	<p class="con-eyebrow con-section"><span><span class="sign">~ $</span> ls projects/</span></p>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<div class="con-postlist con-postlist--projects">
-		<a class="con-row" href="https://github.com/Automattic/studio"><span class="col-num" aria-hidden="true"><svg class="con-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="col-title"><span class="t">wordpress-studio</span><small>Local WordPress dev environment. Desktop app and CLI, powered by Playground.</small></span><span class="col-date">2024 — now</span></a>
-		<a class="con-row" href="https://developer.wordpress.com/docs/developer-tools/"><span class="col-num" aria-hidden="true"><svg class="con-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="col-title"><span class="t">wpcom-dev-tools</span><small>Workflow and automation tooling for WordPress.com engineers.</small></span><span class="col-date">2021 — now</span></a>
-		<a class="con-row" href="https://github.com/bcotrim/cotrim.dev"><span class="col-num" aria-hidden="true"><svg class="con-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="col-title"><span class="t">cotrim.dev</span><small>This website. A block theme with no build step. Dog food.</small></span><span class="col-date">2025</span></a>
-	</div>
-	<!-- /wp:html -->
+	<section class="tui-pane tui-projects" aria-labelledby="projects-title">
+		<h2 class="tui-pane-title" id="projects-title"><span class="tui-key">4</span>projects</h2>
+		<ul class="tui-list tui-procs" data-tui-list>
+			<li><a class="tui-row" href="https://github.com/Automattic/studio"><span class="tui-state tui-state--on">●</span><span class="tui-row-title">wordpress-studio<small>Local WordPress dev environment. Desktop app and CLI, powered by Playground.</small></span><span class="tui-row-date">2024–now</span></a></li>
+			<li><a class="tui-row" href="https://developer.wordpress.com/docs/developer-tools/"><span class="tui-state tui-state--on">●</span><span class="tui-row-title">wpcom-dev-tools<small>Developer tooling for WordPress.com.</small></span><span class="tui-row-date">2021–now</span></a></li>
+			<li><div class="tui-row"><span class="tui-state">○</span><span class="tui-row-title">ai-companion<small>A native macOS desktop pet for Claude Code that mirrors the agent's activity. <span class="tui-todo">TODO: link</span></small></span><span class="tui-row-date tui-todo">TODO: year</span></div></li>
+			<li><div class="tui-row"><span class="tui-state">○</span><span class="tui-row-title">hostdeck<small>A macOS app for <code>/etc/hosts</code>. <span class="tui-todo">TODO: link</span></small></span><span class="tui-row-date tui-todo">TODO: year</span></div></li>
+			<li><a class="tui-row" href="https://github.com/bcotrim/cotrim.dev"><span class="tui-state tui-state--on">●</span><span class="tui-row-title">cotrim.dev<small>This website. A WordPress block theme, dogfooded.</small></span><span class="tui-row-date">2025–now</span></a></li>
+		</ul>
+	</section>
 
 </main>
-<!-- /wp:group -->
+<!-- /wp:html -->
 
-<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

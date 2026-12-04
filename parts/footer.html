@@ -1,20 +1,13 @@
-<!-- wp:group {"className":"con-status","tagName":"div","layout":{"type":"default"}} -->
-<div class="wp-block-group con-status">
-
-	<!-- wp:html -->
-	<span class="con-online">
-		<span class="con-pulse" aria-hidden="true"></span>
-		<span>online · up <span data-con-uptime data-since="2024-06-01T00:00:00Z">0d 00:00:00</span></span>
-	</span>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<span class="con-local">portugal · <time data-con-clock data-tz="Europe/Lisbon">--:--:--</time></span>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<span class="con-build">v3.2 · 2026.11</span>
-	<!-- /wp:html -->
-
+<!-- wp:html -->
+<div class="tui-status">[tui_status]</div>
+<div class="tui-whichkey" data-tui-whichkey hidden>
+	<p class="tui-whichkey-title">g — go to</p>
+	<dl>
+		<div><dt>h</dt><dd>home</dd></div>
+		<div><dt>b</dt><dd>blog</dd></div>
+		<div><dt>n</dt><dd>now</dd></div>
+		<div><dt>g</dt><dd>top of page</dd></div>
+		<div><dt>e</dt><dd>end of page</dd></div>
+	</dl>
 </div>
-<!-- /wp:group -->
+<!-- /wp:html -->

@@ -1,30 +1,18 @@
-<!-- wp:template-part {"slug":"header","area":"header"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page">
-
-	<!-- wp:shortcode -->
-	[con_archive_header]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<div class="con-filter" data-con-filter role="group" aria-label="Filter posts by tag">
-		<button type="button" class="con-chip is-active" data-filter="all" aria-pressed="true">all</button>
-		<button type="button" class="con-chip" data-filter="essay" aria-pressed="false">essay</button>
-		<button type="button" class="con-chip" data-filter="note" aria-pressed="false">note</button>
-		<button type="button" class="con-chip" data-filter="link" aria-pressed="false">link</button>
-	</div>
-	<!-- /wp:html -->
-
-	<!-- wp:shortcode -->
-	[con_archive_list]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<p class="con-eof"><a href="/feed/"><span class="sign">~ $</span> cat feed.xml <span class="note"># rss</span></a></p>
-	<!-- /wp:html -->
-
+<!-- wp:html -->
+<main class="tui-main tui-archive" id="main">
+	<header class="tui-head">[tui_archive_header]</header>
+	<section class="tui-pane tui-posts" aria-labelledby="posts-title">
+		<h2 class="tui-pane-title" id="posts-title"><span class="tui-key">1</span>posts</h2>
+		[tui_archive]
+	</section>
+	<section class="tui-pane tui-preview" aria-labelledby="preview-title">
+		<h2 class="tui-pane-title" id="preview-title"><span class="tui-key">2</span>preview</h2>
+		[tui_preview]
+	</section>
+	<p class="tui-eof"><a href="/feed/"><span class="tui-sign">~ $</span> cat feed.xml <span class="tui-dim"># rss</span></a></p>
 </main>
-<!-- /wp:group -->
+<!-- /wp:html -->
 
-<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

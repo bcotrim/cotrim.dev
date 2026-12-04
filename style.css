@@ -1,18 +1,16 @@
 /*
-Theme Name: Cotrim.dev Console
+Theme Name: Cotrim TUI (Opus)
 Theme URI: https://cotrim.dev
 Template: twentytwentyfive
-Description: A dark, terminal-native block theme for cotrim.dev. Geist + JetBrains Mono, hairlines, a single phosphor-green accent. Child theme of Twenty Twenty-Five.
+Description: A modern text-UI theme for cotrim.dev. Panes, box-drawing borders, a status line, and keyboard-first navigation (j/k, /, g h, ⌘K) that works just as well with a mouse or a thumb. Child theme of Twenty Twenty-Five.
 Author: Bernardo Cotrim
 Author URI: https://cotrim.dev
-Version: 3.2.1
+Version: 0.1.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: cotrimdev-console
-Tags: blog, one-column, custom-colors, custom-menu, editor-style, full-site-editing, block-styles, dark-mode, block-patterns, block-templates
+Text Domain: cotrim-tui-opus
+Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-templates
 */
-
-/* Visual rules live in assets/css/terminal.css; theme.json handles tokens. */
