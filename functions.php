@@ -24,41 +24,29 @@ function cotrimdev_enqueue_assets() {
 	);
 
 	wp_enqueue_style(
-		'cotrimdev-style',
+		'cotrim-tui-sol-style',
 		get_stylesheet_directory_uri() . '/style.css',
 		array( 'twentytwentyfive-style' ),
 		$version
 	);
 
 	wp_enqueue_style(
-		'cotrimdev-console',
+		'cotrim-tui-sol-console',
 		get_stylesheet_directory_uri() . '/assets/css/terminal.css',
-		array( 'cotrimdev-style' ),
+		array( 'cotrim-tui-sol-style' ),
 		$version
 	);
 
-	$console_deps = array();
-	if ( is_front_page() || is_404() ) {
-		wp_enqueue_script(
-			'cotrimdev-ascii',
-			get_stylesheet_directory_uri() . '/assets/js/ascii.js',
-			array(),
-			$version,
-			true
-		);
-		$console_deps[] = 'cotrimdev-ascii';
-	}
-
 	wp_enqueue_script(
-		'cotrimdev-console',
+		'cotrim-tui-sol-console',
 		get_stylesheet_directory_uri() . '/assets/js/console.js',
-		$console_deps,
+		array(),
 		$version,
 		true
 	);
 
 	wp_add_inline_script(
-		'cotrimdev-console',
+		'cotrim-tui-sol-console',
 		'window.cotrimPalette = ' . wp_json_encode( cotrimdev_palette_data( $version ) ) . ';',
 		'before'
 	);
@@ -92,6 +80,7 @@ function cotrimdev_palette_data( $version ) {
 			'github'   => 'https://github.com/bcotrim',
 			'linkedin' => 'https://linkedin.com/in/bcotrim',
 			'mail'     => 'mailto:bernardo@cotrim.dev',
+			'now'      => home_url( '/now/' ),
 			'rss'      => home_url( '/feed/' ),
 		),
 		'blog'   => home_url( '/blog/' ),
@@ -113,14 +102,6 @@ function cotrimdev_body_class( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'cotrimdev_body_class' );
-
-// Runs before first paint so animated elements never flash; the 4s timeout un-hides the hero if console.js fails.
-function cotrimdev_motion_flags() {
-	$boot = is_front_page() ? 'true' : 'false';
-	$js   = "(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('con-js');var b={$boot};try{if(sessionStorage.getItem('con-booted'))b=false;}catch(e){}if(b){d.classList.add('con-boot');setTimeout(function(){d.classList.remove('con-boot');},4000);}})();";
-	wp_print_inline_script_tag( $js );
-}
-add_action( 'wp_head', 'cotrimdev_motion_flags', 1 );
 
 function cotrimdev_post_title_transition( $content ) {
 	if ( ! is_singular( 'post' ) ) {
@@ -370,7 +351,7 @@ function cotrimdev_render_row( $post_id ) {
 	$excerpt = get_post_field( 'post_excerpt', $post_id );
 
 	return sprintf(
-		'<a class="con-row" href="%1$s" data-tag="%2$s" data-year="%3$s"><span class="col-num">#%4$03d</span><span class="col-title"><span class="t" style="view-transition-name:con-post-%8$d">%5$s</span>%6$s</span><span class="con-badge con-badge--%2$s">%2$s</span><span class="col-date">%7$s</span></a>',
+		'<a class="con-row" href="%1$s" data-tag="%2$s" data-year="%3$s"><span class="col-num">#%4$03d</span><span class="col-title"><span class="t" style="view-transition-name:con-post-%8$d">%5$s</span>%6$s</span><span class="col-date">%7$s</span></a>',
 		esc_url( $url ),
 		esc_attr( $tag ),
 		esc_attr( $year ),
@@ -420,7 +401,7 @@ function cotrimdev_sc_archive_header() {
 
 	ob_start();
 	?>
-	<p class="con-prompt"><span class="sign">~ $</span> ls &#45;la blog/</p>
+	<p class="con-prompt">Archive / Writing</p>
 	<h1 class="con-h1-page">Writing</h1>
 	<p class="con-role"><?php echo (int) $total; ?> posts since <?php echo esc_html( $start ); ?>.</p>
 	<p class="con-subhead">Essays, short notes, and links. Mostly about tools, the web, and the craft of shipping small, durable things.</p>
@@ -510,7 +491,7 @@ function cotrimdev_sc_post_meta() {
 	$read = cotrimdev_reading_time( $id );
 
 	return sprintf(
-		'<div class="con-meta"><span class="num">#%1$03d</span><span class="con-badge con-badge--%2$s">%2$s</span><span>%3$s</span><span class="dot">·</span><span>%4$s read</span></div>',
+		'<div class="con-meta"><span class="num">#%1$03d</span><span>%3$s</span><span class="dot">·</span><span>%4$s read</span></div>',
 		(int) $num,
 		esc_attr( $tag ),
 		esc_html( $date ),
@@ -521,17 +502,14 @@ add_shortcode( 'con_post_meta', 'cotrimdev_sc_post_meta' );
 
 function cotrimdev_sc_post_rail() {
 	$id  = get_the_ID();
-	$tag = cotrimdev_primary_tag( $id );
 
 	return sprintf(
-		'<aside class="con-rail" aria-label="Post details"><div class="con-rail-inner"><a class="con-back" href="%1$s"><span class="sign">~ $</span> cd ..</a><p class="con-rail-num">#%2$03d</p><dl class="con-rail-meta"><div><dt>date</dt><dd><time datetime="%3$s">%4$s</time></dd></div><div><dt>read</dt><dd>%5$s</dd></div><div><dt>tag</dt><dd><a class="con-badge con-badge--%6$s" href="%7$s">%6$s</a></dd></div></dl></div></aside>',
+		'<aside class="con-rail" aria-label="Post details"><div class="con-rail-inner"><a class="con-back" href="%1$s"><span class="sign">~ $</span> cd ..</a><p class="con-rail-num">#%2$03d</p><dl class="con-rail-meta"><div><dt>date</dt><dd><time datetime="%3$s">%4$s</time></dd></div><div><dt>read</dt><dd>%5$s</dd></div></dl></div></aside>',
 		esc_url( home_url( '/blog' ) ),
 		(int) cotrimdev_post_number( $id ),
 		esc_attr( get_the_date( 'c', $id ) ),
 		esc_html( get_the_date( 'Y.m.d', $id ) ),
-		esc_html( str_replace( 'm', ' min', cotrimdev_reading_time( $id ) ) ),
-		esc_attr( $tag ),
-		esc_url( add_query_arg( 'tag', $tag, home_url( '/blog/' ) ) )
+		esc_html( str_replace( 'm', ' min', cotrimdev_reading_time( $id ) ) )
 	);
 }
 add_shortcode( 'con_post_rail', 'cotrimdev_sc_post_rail' );

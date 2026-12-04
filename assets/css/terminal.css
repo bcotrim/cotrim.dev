@@ -1351,16 +1351,6 @@ hr.wp-block-separator,
 	margin: 40px 0;
 }
 
-.con-js .con-postlist .con-row,
-.con-js .con-project-card,
-.con-js .con-now-card,
-.con-js .con-kv > div { opacity: 0; }
-
-.con-js .is-in {
-	animation: con-print 280ms var(--ease) both;
-	animation-delay: var(--d, 0ms);
-}
-
 @view-transition { navigation: auto; }
 
 .wp-site-blocks > header.wp-block-template-part { view-transition-name: con-header; }
@@ -1524,3 +1514,126 @@ hr.wp-block-separator,
 @media (max-width: 359px) {
 	.con-mark-name { display: none; }
 }
+
+.cotrimdev-retro-theme {
+	--r-sm: 2px;
+	--r-md: 2px;
+	--r-lg: 2px;
+	--glow: 0 0 0 1px var(--green-line);
+}
+
+.con-shell,
+.con-status {
+	max-width: 1160px;
+}
+
+.con-nav .wp-block-navigation-item__content,
+.con-shell .con-cmd {
+	min-height: 36px;
+	display: inline-flex;
+	align-items: center;
+}
+
+.con-shell .con-cmd[hidden] { display: none; }
+
+.con-nav .current-menu-item > a,
+.con-nav .is-current > a {
+	background: var(--green-wash);
+	color: var(--green);
+}
+
+.con-status kbd {
+	padding: 1px 5px;
+	border: 1px solid var(--line-bold);
+	color: var(--ink);
+	font: inherit;
+}
+
+.con-page.tui-home {
+	display: grid;
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+	gap: 16px;
+	align-content: start;
+	max-width: 1160px;
+}
+
+.tui-home .con-hero,
+.tui-writing,
+.tui-now,
+.con-page:not(.tui-home) .con-postlist {
+	border: 1px solid var(--line-bold);
+	background: var(--surface);
+	min-width: 0;
+}
+
+.tui-home .con-hero {
+	display: block;
+	padding: 0;
+}
+
+.tui-home .con-hero > .con-prompt,
+.tui-home .con-eyebrow,
+.con-year {
+	margin: 0;
+	padding: 10px 16px;
+	border-bottom: 1px solid var(--line-bold);
+	background: var(--code-bg);
+	color: var(--green);
+	font: 500 13px/1.5 var(--mono);
+}
+
+.tui-home .con-hero-text { padding: clamp(18px, 3vw, 36px); }
+.tui-home .con-hero-name { font-size: clamp(34px, 4vw, 56px); }
+.tui-home .con-links { flex-wrap: wrap; }
+.tui-home .con-section,
+.tui-home .con-postlist--projects { grid-column: 1 / -1; margin: 0; }
+.tui-home .con-section { margin-bottom: -16px; border: 1px solid var(--line-bold); }
+.tui-home .con-postlist--projects { border: 1px solid var(--line-bold); border-top: 0; }
+
+.con-postlist:not(.con-postlist--projects) a.con-row {
+	grid-template-columns: 3.6ch minmax(0, 1fr) auto;
+}
+
+.con-postlist a.con-row:focus-visible,
+.con-postlist a.con-row:hover {
+	background: var(--green-wash);
+	box-shadow: inset 3px 0 var(--green);
+}
+
+.con-postlist a.con-row:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+
+.con-postlist .col-title small { white-space: normal; }
+.con-article .wp-block-table { overflow-x: auto; }
+.con-article .wp-block-table td,
+.con-article .wp-block-table th { padding: 0.55em 0.7em; }
+.con-article .wp-block-table tr:nth-child(even) { background: var(--surface); }
+
+.tui-now {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 16px 24px;
+	padding: 24px;
+}
+.tui-now dt { color: var(--green); font-family: var(--mono); }
+.tui-now dd { margin: 0; }
+
+.con-page--404 .con-404-number { text-shadow: none; }
+.con-page--404 .con-404-echo { border-left: 2px solid var(--green); padding-left: 14px; }
+
+@media (max-width: 750px) {
+	.con-page.tui-home { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+	.con-postlist:not(.con-postlist--projects) a.con-row { grid-template-columns: 3.6ch minmax(0, 1fr); }
+	.con-postlist .col-date { display: none; }
+	.con-postlist--projects a.con-row { grid-template-columns: 24px minmax(0, 1fr); }
+	.con-postlist--projects .col-date { display: none; }
+}
+
+@media (max-width: 420px) {
+	.con-shell { gap: 5px; }
+	.con-mark { font-size: 12px; gap: 4px; }
+	.con-shell .con-cmd { padding-inline: 5px; }
+	.tui-now { grid-template-columns: 1fr; gap: 6px; }
+	.tui-now dd + dt { margin-top: 10px; }
+}
+
+html:has(body.cotrimdev-retro-theme) { scroll-padding-block: 74px 20px; }
