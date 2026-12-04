@@ -1,64 +1,34 @@
 <?php
 /**
- * cotrim.dev — Console theme functions.
+ * cotrim.dev — Phosphor (Opus) theme functions.
  *
- * @package Cotrimdev_Console
+ * @package Cotrim_Phosphor_Opus
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Enqueue parent/child styles and the console script.
- */
 function cotrimdev_enqueue_assets() {
 	$theme   = wp_get_theme();
 	$version = $theme->get( 'Version' );
+	$base    = get_stylesheet_directory_uri() . '/assets/';
 
-	wp_enqueue_style(
-		'twentytwentyfive-style',
-		get_template_directory_uri() . '/style.css',
-		array(),
-		$theme->parent() ? $theme->parent()->get( 'Version' ) : $version
+	$defer = array(
+		'in_footer' => true,
+		'strategy'  => 'defer',
 	);
 
-	wp_enqueue_style(
-		'cotrimdev-style',
-		get_stylesheet_directory_uri() . '/style.css',
-		array( 'twentytwentyfive-style' ),
-		$version
-	);
+	wp_enqueue_style( 'cotrim-phosphor-opus', $base . 'css/phosphor.css', array(), $version );
 
-	wp_enqueue_style(
-		'cotrimdev-console',
-		get_stylesheet_directory_uri() . '/assets/css/terminal.css',
-		array( 'cotrimdev-style' ),
-		$version
-	);
-
-	$console_deps = array();
+	$deps = array();
 	if ( is_front_page() || is_404() ) {
-		wp_enqueue_script(
-			'cotrimdev-ascii',
-			get_stylesheet_directory_uri() . '/assets/js/ascii.js',
-			array(),
-			$version,
-			true
-		);
-		$console_deps[] = 'cotrimdev-ascii';
+		wp_enqueue_script( 'cotrim-phosphor-opus-ascii', $base . 'js/ascii.js', array(), $version, $defer );
+		$deps[] = 'cotrim-phosphor-opus-ascii';
 	}
-
-	wp_enqueue_script(
-		'cotrimdev-console',
-		get_stylesheet_directory_uri() . '/assets/js/console.js',
-		$console_deps,
-		$version,
-		true
-	);
-
+	wp_enqueue_script( 'cotrim-phosphor-opus', $base . 'js/phosphor.js', $deps, $version, $defer );
 	wp_add_inline_script(
-		'cotrimdev-console',
+		'cotrim-phosphor-opus',
 		'window.cotrimPalette = ' . wp_json_encode( cotrimdev_palette_data( $version ) ) . ';',
 		'before'
 	);
@@ -67,22 +37,22 @@ add_action( 'wp_enqueue_scripts', 'cotrimdev_enqueue_assets' );
 
 function cotrimdev_palette_data( $version ) {
 	$posts = array();
-	$all   = get_posts(
+	$ids   = get_posts(
 		array(
 			'post_type'      => 'post',
 			'post_status'    => 'publish',
 			'posts_per_page' => -1,
-			'orderby'        => 'date',
-			'order'          => 'DESC',
+			'fields'         => 'ids',
 		)
 	);
-	foreach ( wp_list_pluck( $all, 'ID' ) as $id ) {
+	foreach ( $ids as $id ) {
+		$tags    = cotrimdev_tags( $id );
 		$posts[] = array(
 			'number' => sprintf( '#%03d', cotrimdev_post_number( $id ) ),
 			'title'  => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
 			'slug'   => get_post_field( 'post_name', $id ),
 			'url'    => get_permalink( $id ),
-			'tag'    => cotrimdev_primary_tag( $id ),
+			'tag'    => $tags ? $tags[0] : get_the_date( 'Y.m.d', $id ),
 		);
 	}
 	$base = get_stylesheet_directory_uri() . '/assets/';
@@ -103,30 +73,41 @@ function cotrimdev_palette_data( $version ) {
 }
 
 add_filter( 'syntax_highlighting_code_block_styling', '__return_false' );
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
 add_filter( 'jetpack_enable_open_graph', '__return_true' );
 
-/**
- * Body class used as the scoping root for console.css.
- */
 function cotrimdev_body_class( $classes ) {
-	$classes[] = 'cotrimdev-retro-theme';
+	$classes[] = 'phos';
 	return $classes;
 }
 add_filter( 'body_class', 'cotrimdev_body_class' );
 
-// Runs before first paint so animated elements never flash; the 4s timeout un-hides the hero if console.js fails.
-function cotrimdev_motion_flags() {
-	$boot = is_front_page() ? 'true' : 'false';
-	$js   = "(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('con-js');var b={$boot};try{if(sessionStorage.getItem('con-booted'))b=false;}catch(e){}if(b){d.classList.add('con-boot');setTimeout(function(){d.classList.remove('con-boot');},4000);}})();";
+// Runs before first paint so the saved tube colour never flashes and the boot screen covers the page from frame one.
+function cotrimdev_head_flags() {
+	$front = is_front_page() ? 'true' : 'false';
+	$js    = "(function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem('phos')||'{}')||{};}catch(e){}d.setAttribute('data-phosphor',/^p[134]$/.test(s.tube)?s.tube:'p1');if(s.fx===false)d.setAttribute('data-fx','off');if(s.keys===false)d.setAttribute('data-keys','off');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('phos-motion');if(!s.booted){d.classList.add({$front}?'phos-boot':'phos-warm');setTimeout(function(){d.classList.remove('phos-boot');},6000);}})();";
 	wp_print_inline_script_tag( $js );
 }
-add_action( 'wp_head', 'cotrimdev_motion_flags', 1 );
+add_action( 'wp_head', 'cotrimdev_head_flags', 1 );
+
+function cotrimdev_head_meta() {
+	$fonts = get_stylesheet_directory_uri() . '/assets/fonts/';
+	foreach ( array( 'jetbrains-mono-latin-wght-normal.woff2', 'vt323-latin-400-normal.woff2' ) as $file ) {
+		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $fonts . $file ) );
+	}
+	$desc = is_singular() && ! is_front_page() ? get_the_excerpt( get_queried_object_id() ) : '';
+	$desc = $desc ? $desc : get_bloginfo( 'description' );
+	$desc = $desc ? $desc : 'Bernardo Cotrim, software engineer at Automattic.';
+	printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_trim_words( $desc, 30 ) ) );
+}
+add_action( 'wp_head', 'cotrimdev_head_meta', 2 );
 
 function cotrimdev_post_title_transition( $content ) {
 	if ( ! is_singular( 'post' ) ) {
 		return $content;
 	}
-	return preg_replace( '/^<h1\b/', '<h1 style="view-transition-name:con-post-' . (int) get_queried_object_id() . '"', ltrim( $content ), 1 );
+	return preg_replace( '/^<h1\b/', '<h1 style="view-transition-name:phos-post-' . (int) get_queried_object_id() . '"', ltrim( $content ), 1 );
 }
 add_filter( 'render_block_core/post-title', 'cotrimdev_post_title_transition' );
 
@@ -152,7 +133,7 @@ function cotrimdev_sidenotes( $content ) {
 			if ( ! isset( $notes[ $m[1] ] ) ) {
 				return $m[0];
 			}
-			return $m[0] . '<span class="con-sidenote" role="note"><span class="con-sidenote-num">' . esc_html( trim( wp_strip_all_tags( $m[0] ) ) ) . '</span> ' . $notes[ $m[1] ] . '</span>';
+			return $m[0] . '<span class="phos-sidenote" role="note"><span class="phos-sidenote-num">' . esc_html( trim( wp_strip_all_tags( $m[0] ) ) ) . '</span> ' . $notes[ $m[1] ] . '</span>';
 		},
 		$content
 	);
@@ -195,7 +176,7 @@ function cotrimdev_heading_anchor( $html ) {
 		$attrs = ' id="' . esc_attr( $id ) . '"' . $attrs;
 	}
 	return sprintf(
-		'<h%1$s%2$s>%3$s<a class="con-anchor" href="#%4$s" aria-label="%5$s">#</a></h%1$s>',
+		'<h%1$s%2$s>%3$s<a class="phos-anchor" href="#%4$s" aria-label="%5$s">#</a></h%1$s>',
 		$m[1],
 		$attrs,
 		$m[3],
@@ -204,6 +185,71 @@ function cotrimdev_heading_anchor( $html ) {
 	);
 }
 add_filter( 'render_block_core/heading', 'cotrimdev_heading_anchor' );
+
+function cotrimdev_page_code() {
+	if ( is_front_page() ) {
+		return '100';
+	}
+	if ( is_404() ) {
+		return '404';
+	}
+	if ( is_page( 'now' ) ) {
+		return '300';
+	}
+	if ( is_home() || is_archive() || is_singular( 'post' ) ) {
+		return '200';
+	}
+	return '900';
+}
+
+function cotrimdev_sc_header() {
+	$items = array(
+		array( 'home', home_url( '/' ), is_front_page() ),
+		array( 'blog', home_url( '/blog/' ), is_home() || is_archive() || is_singular( 'post' ) ),
+		array( 'now', home_url( '/now/' ), is_page( 'now' ) ),
+	);
+	$nav = '';
+	foreach ( $items as $item ) {
+		$nav .= sprintf(
+			'<li><a href="%1$s" data-phos-key="%2$s" aria-keyshortcuts="%2$s"%3$s>%4$s</a></li>',
+			esc_url( $item[1] ),
+			esc_attr( $item[0][0] ),
+			$item[2] ? ' aria-current="page"' : '',
+			esc_html( $item[0] )
+		);
+	}
+	$progress = is_singular( 'post' ) ? '<div class="phos-progress" data-phos-progress aria-hidden="true"><div class="phos-progress-fill"></div></div>' : '';
+
+	return sprintf(
+		'<div class="phos-bar"><a class="phos-mark" href="%1$s"><span class="phos-pcode" aria-hidden="true">P%2$s</span><span class="phos-mark-name">cotrim.dev</span></a><nav class="phos-nav" aria-label="Main"><ul>%3$s</ul></nav><div class="phos-bar-end"><span class="phos-clock"><span class="phos-clock-label">lisbon</span> <time data-phos-clock data-tz="Europe/Lisbon">--:--:--</time></span>%4$s<button class="phos-btn phos-cmd" type="button" data-palette-open aria-keyshortcuts="Meta+K Control+K /" aria-label="command palette" hidden><kbd data-palette-key>⌘K</kbd></button></div></div>%5$s',
+		esc_url( home_url( '/' ) ),
+		esc_html( cotrimdev_page_code() ),
+		$nav,
+		cotrimdev_setup_panel(),
+		$progress
+	);
+}
+add_shortcode( 'phos_header', 'cotrimdev_sc_header' );
+
+function cotrimdev_setup_panel() {
+	$group = function ( $legend, $name, $options ) {
+		$out = '<fieldset><legend>' . esc_html( $legend ) . '</legend>';
+		foreach ( $options as $value => $label ) {
+			$out .= sprintf(
+				'<label><input type="radio" name="phos-%1$s" value="%2$s"> <span>%3$s</span></label>',
+				esc_attr( $name ),
+				esc_attr( $value ),
+				esc_html( $label )
+			);
+		}
+		return $out . '</fieldset>';
+	};
+	return '<details class="phos-setup" data-phos-setup hidden><summary class="phos-btn" aria-label="Display setup">setup</summary><div class="phos-setup-panel"><p class="phos-setup-title">display setup</p>'
+		. $group( 'phosphor', 'tube', array( 'p1' => 'P1 green', 'p3' => 'P3 amber', 'p4' => 'P4 white' ) )
+		. $group( 'crt effects', 'fx', array( 'on' => 'on', 'off' => 'off' ) )
+		. $group( 'hotkeys', 'keys', array( 'on' => 'on', 'off' => 'off' ) )
+		. '</div></details>';
+}
 
 function cotrimdev_sc_portrait() {
 	$path = get_stylesheet_directory() . '/assets/portrait.txt';
@@ -234,38 +280,18 @@ function cotrimdev_sc_portrait() {
 		$html .= $tone ? '<span class="t' . $tone . '">' . esc_html( $run ) . '</span>' : $run;
 		$out[] = $html;
 	}
-	return '<div class="con-portrait" data-con-portrait data-boot role="img" aria-label="ASCII portrait of Bernardo Cotrim"><pre aria-hidden="true">' . implode( "\n", $out ) . '</pre></div>';
+	return '<div class="phos-portrait" data-phos-portrait role="img" aria-label="ASCII portrait of Bernardo Cotrim"><pre aria-hidden="true">' . implode( "\n", $out ) . '</pre></div>';
 }
 add_shortcode( 'con_portrait', 'cotrimdev_sc_portrait' );
 
-/**
- * Approximate reading time in minutes from a post's content (220 wpm).
- */
 function cotrimdev_reading_time( $post_id ) {
-	$content = get_post_field( 'post_content', $post_id );
-	$words   = str_word_count( wp_strip_all_tags( $content ) );
-	$minutes = max( 1, (int) ceil( $words / 220 ) );
-	return $minutes . 'm';
+	$words = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ) );
+	return max( 1, (int) ceil( $words / 220 ) ) . ' min';
 }
 
-/**
- * Pick one "primary" tag for a post for the console row: essay / note / link.
- * Falls back to the first tag slug, or 'essay' if none.
- */
-function cotrimdev_primary_tag( $post_id ) {
-	$allowed = array( 'essay', 'note', 'link' );
-	$terms   = get_the_terms( $post_id, 'post_tag' );
-	if ( is_array( $terms ) ) {
-		foreach ( $terms as $t ) {
-			if ( in_array( $t->slug, $allowed, true ) ) {
-				return $t->slug;
-			}
-		}
-		if ( ! empty( $terms ) ) {
-			return $terms[0]->slug;
-		}
-	}
-	return 'essay';
+function cotrimdev_tags( $post_id ) {
+	$terms = get_the_terms( $post_id, 'post_tag' );
+	return is_array( $terms ) ? wp_list_pluck( $terms, 'slug' ) : array();
 }
 
 function cotrimdev_register_post_meta() {
@@ -341,109 +367,84 @@ function cotrimdev_post_number( $post_id ) {
 				'fields'         => 'ids',
 			)
 		);
-		$map = array();
-		foreach ( $all as $i => $id ) {
-			$map[ (int) $id ] = $i + 1;
-		}
+		$map = array_flip( array_map( 'intval', $all ) );
+		$map = array_map(
+			function ( $i ) {
+				return $i + 1;
+			},
+			$map
+		);
 	}
 	return isset( $map[ (int) $post_id ] ) ? $map[ (int) $post_id ] : 0;
 }
 
-/**
- * Total published post count.
- */
-function cotrimdev_total_posts() {
-	$counts = wp_count_posts( 'post' );
-	return (int) ( isset( $counts->publish ) ? $counts->publish : 0 );
-}
-
-/**
- * Render one styled row for the console post list.
- */
-function cotrimdev_render_row( $post_id ) {
-	$num     = cotrimdev_post_number( $post_id );
-	$date    = get_the_date( 'Y.m.d', $post_id );
-	$title   = get_the_title( $post_id );
-	$url     = get_permalink( $post_id );
-	$tag     = cotrimdev_primary_tag( $post_id );
-	$year    = get_the_date( 'Y', $post_id );
-	$excerpt = get_post_field( 'post_excerpt', $post_id );
-
+function cotrimdev_render_row( $post_id, $excerpt = false ) {
+	$summary = $excerpt ? get_post_field( 'post_excerpt', $post_id ) : '';
 	return sprintf(
-		'<a class="con-row" href="%1$s" data-tag="%2$s" data-year="%3$s"><span class="col-num">#%4$03d</span><span class="col-title"><span class="t" style="view-transition-name:con-post-%8$d">%5$s</span>%6$s</span><span class="con-badge con-badge--%2$s">%2$s</span><span class="col-date">%7$s</span></a>',
-		esc_url( $url ),
-		esc_attr( $tag ),
-		esc_attr( $year ),
-		(int) $num,
-		esc_html( $title ),
-		$excerpt ? '<small>' . esc_html( $excerpt ) . '</small>' : '',
-		esc_html( $date ),
-		(int) $post_id
+		'<li class="phos-row" data-tag="%1$s"><a href="%2$s"><span class="phos-row-num">%3$03d</span><span class="phos-row-title"><span style="view-transition-name:phos-post-%4$d">%5$s</span></span><span class="phos-row-lead" aria-hidden="true"></span><span class="phos-row-meta"><time datetime="%6$s">%7$s</time><span class="phos-row-read">%8$s</span></span></a>%9$s</li>',
+		esc_attr( implode( ' ', cotrimdev_tags( $post_id ) ) ),
+		esc_url( get_permalink( $post_id ) ),
+		(int) cotrimdev_post_number( $post_id ),
+		(int) $post_id,
+		esc_html( get_the_title( $post_id ) ),
+		esc_attr( get_the_date( 'c', $post_id ) ),
+		esc_html( get_the_date( 'Y.m.d', $post_id ) ),
+		esc_html( cotrimdev_reading_time( $post_id ) ),
+		$summary ? '<p class="phos-row-excerpt">' . esc_html( $summary ) . '</p>' : ''
 	);
 }
 
-/**
- * [con_postlist count="5"] — flat recent-posts list for the homepage.
- */
 function cotrimdev_sc_postlist( $atts ) {
-	$atts  = shortcode_atts( array( 'count' => 5 ), $atts, 'con_postlist' );
-	$posts = get_posts(
+	$atts = shortcode_atts( array( 'count' => 5 ), $atts, 'con_postlist' );
+	$ids  = get_posts(
 		array(
 			'post_type'      => 'post',
 			'post_status'    => 'publish',
 			'posts_per_page' => (int) $atts['count'],
-			'orderby'        => 'date',
-			'order'          => 'DESC',
 			'fields'         => 'ids',
 		)
 	);
-
-	if ( empty( $posts ) ) {
-		return '<div class="con-postlist"><p style="color:var(--mute);font-family:var(--sans)">No posts yet.</p></div>';
+	if ( empty( $ids ) ) {
+		return '<p class="phos-empty">No posts yet.</p>';
 	}
-
-	$rows = '';
-	foreach ( $posts as $id ) {
-		$rows .= cotrimdev_render_row( $id );
-	}
-	return '<div class="con-postlist">' . $rows . '</div>';
+	return '<ol class="phos-list" reversed>' . implode( '', array_map( 'cotrimdev_render_row', $ids ) ) . '</ol>';
 }
 add_shortcode( 'con_postlist', 'cotrimdev_sc_postlist' );
 
-/**
- * [con_archive_header] — big H1 + subhead used on the blog archive (home.html).
- */
 function cotrimdev_sc_archive_header() {
-	$total = cotrimdev_total_posts();
-	$first = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 1, 'orderby' => 'date', 'order' => 'ASC', 'fields' => 'ids' ) );
-	$start = ! empty( $first ) ? get_the_date( 'Y', $first[0] ) : '2021';
-
-	ob_start();
-	?>
-	<p class="con-prompt"><span class="sign">~ $</span> ls &#45;la blog/</p>
-	<h1 class="con-h1-page">Writing</h1>
-	<p class="con-role"><?php echo (int) $total; ?> posts since <?php echo esc_html( $start ); ?>.</p>
-	<p class="con-subhead">Essays, short notes, and links. Mostly about tools, the web, and the craft of shipping small, durable things.</p>
-	<?php
-	return ob_get_clean();
+	$total = (int) wp_count_posts( 'post' )->publish;
+	$first = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 1, 'order' => 'ASC', 'fields' => 'ids' ) );
+	$start = $first ? get_the_date( 'Y', $first[0] ) : gmdate( 'Y' );
+	return sprintf(
+		'<p class="phos-prompt"><span class="phos-sign">~ $</span> ls -l blog/</p><h1 class="phos-h1">Writing</h1><p class="phos-sub">%1$d %2$s since %3$s. Mostly about building developer tools, working with AI agents, and shipping small, durable things.</p>',
+		$total,
+		1 === $total ? 'file' : 'files',
+		esc_html( $start )
+	);
 }
 add_shortcode( 'con_archive_header', 'cotrimdev_sc_archive_header' );
 
-/**
- * [con_archive_list] — year-grouped, filterable list.
- */
-function cotrimdev_sc_archive_list( $atts ) {
-	$atts = shortcode_atts( array( 'archive' => '0' ), $atts, 'con_archive_list' );
+function cotrimdev_sc_filter() {
+	$terms = get_terms( array( 'taxonomy' => 'post_tag', 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC' ) );
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return '';
+	}
+	$out = '<div class="phos-filter" data-phos-filter role="group" aria-label="Filter posts by tag"><button type="button" class="phos-chip" data-filter="all" aria-pressed="true">all</button>';
+	foreach ( $terms as $t ) {
+		$out .= sprintf( '<button type="button" class="phos-chip" data-filter="%1$s" aria-pressed="false">%1$s</button>', esc_attr( $t->slug ) );
+	}
+	return $out . '</div>';
+}
+add_shortcode( 'phos_filter', 'cotrimdev_sc_filter' );
 
+function cotrimdev_sc_archive_list( $atts ) {
+	$atts  = shortcode_atts( array( 'archive' => '0' ), $atts, 'con_archive_list' );
 	$query = array(
 		'post_type'      => 'post',
 		'post_status'    => 'publish',
 		'posts_per_page' => -1,
-		'orderby'        => 'date',
-		'order'          => 'DESC',
 		'fields'         => 'ids',
 	);
-
 	if ( '1' === (string) $atts['archive'] && ( is_tag() || is_category() ) ) {
 		$term = get_queried_object();
 		if ( $term instanceof WP_Term ) {
@@ -456,113 +457,81 @@ function cotrimdev_sc_archive_list( $atts ) {
 			);
 		}
 	}
-
-	$post_ids = get_posts( $query );
-
-	if ( empty( $post_ids ) ) {
-		return '<div class="con-postlist"><p style="color:var(--mute);font-family:var(--sans)">No posts yet.</p></div>';
+	$ids = get_posts( $query );
+	if ( empty( $ids ) ) {
+		return '<p class="phos-empty">No posts yet.</p>';
 	}
 
-	// Group by year.
 	$groups = array();
-	foreach ( $post_ids as $id ) {
-		$y = get_the_date( 'Y', $id );
-		$groups[ $y ][] = $id;
+	foreach ( $ids as $id ) {
+		$groups[ get_the_date( 'Y', $id ) ][] = $id;
 	}
 	krsort( $groups );
 
-	$out  = '<div class="con-postlist">';
-	foreach ( $groups as $year => $ids ) {
-		$count = count( $ids );
+	$out = '<div class="phos-archive" data-phos-list>';
+	foreach ( $groups as $year => $group ) {
+		$count = count( $group );
 		$out  .= sprintf(
-			'<div data-year-group="%1$s"><div class="con-year"><span>%1$s</span><span>%2$d post%3$s</span></div>',
+			'<section class="phos-year" data-year-group aria-labelledby="y%1$s"><h2 class="phos-year-head" id="y%1$s"><span>%1$s</span><span class="phos-year-count">%2$d %3$s</span></h2><ol class="phos-list">',
 			esc_attr( $year ),
 			$count,
-			1 === $count ? '' : 's'
+			1 === $count ? 'file' : 'files'
 		);
-		foreach ( $ids as $id ) {
-			$out .= cotrimdev_render_row( $id );
+		foreach ( $group as $id ) {
+			$out .= cotrimdev_render_row( $id, true );
 		}
-		$out .= '</div>';
+		$out .= '</ol></section>';
 	}
-	$out .= '</div>';
-	return $out;
+	return $out . '</div>';
 }
 add_shortcode( 'con_archive_list', 'cotrimdev_sc_archive_list' );
 
-/**
- * Single-post shortcodes: breadcrumbs, meta strip, dek, tags, prev/next.
- */
-
-function cotrimdev_sc_post_breadcrumbs() {
-	return sprintf(
-		'<a class="con-back" href="%1$s"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg><span><span class="sign">~ $</span> cd ..</span></a>',
-		esc_url( home_url( '/blog' ) )
-	);
-}
-add_shortcode( 'con_post_breadcrumbs', 'cotrimdev_sc_post_breadcrumbs' );
-
 function cotrimdev_sc_post_meta() {
-	$id   = get_the_ID();
-	$num  = cotrimdev_post_number( $id );
-	$date = get_the_date( 'Y.m.d', $id );
-	$tag  = cotrimdev_primary_tag( $id );
-	$read = cotrimdev_reading_time( $id );
-
+	$id = get_the_ID();
 	return sprintf(
-		'<div class="con-meta"><span class="num">#%1$03d</span><span class="con-badge con-badge--%2$s">%2$s</span><span>%3$s</span><span class="dot">·</span><span>%4$s read</span></div>',
-		(int) $num,
-		esc_attr( $tag ),
-		esc_html( $date ),
-		esc_html( str_replace( 'm', ' min', $read ) )
+		'<p class="phos-meta"><span class="phos-meta-num">#%1$03d</span><time datetime="%2$s">%3$s</time><span>%4$s read</span></p>',
+		(int) cotrimdev_post_number( $id ),
+		esc_attr( get_the_date( 'c', $id ) ),
+		esc_html( get_the_date( 'Y.m.d', $id ) ),
+		esc_html( cotrimdev_reading_time( $id ) )
 	);
 }
 add_shortcode( 'con_post_meta', 'cotrimdev_sc_post_meta' );
 
 function cotrimdev_sc_post_rail() {
-	$id  = get_the_ID();
-	$tag = cotrimdev_primary_tag( $id );
-
+	$id = get_the_ID();
 	return sprintf(
-		'<aside class="con-rail" aria-label="Post details"><div class="con-rail-inner"><a class="con-back" href="%1$s"><span class="sign">~ $</span> cd ..</a><p class="con-rail-num">#%2$03d</p><dl class="con-rail-meta"><div><dt>date</dt><dd><time datetime="%3$s">%4$s</time></dd></div><div><dt>read</dt><dd>%5$s</dd></div><div><dt>tag</dt><dd><a class="con-badge con-badge--%6$s" href="%7$s">%6$s</a></dd></div></dl></div></aside>',
-		esc_url( home_url( '/blog' ) ),
+		'<aside class="phos-rail" aria-label="Post details"><div class="phos-rail-inner"><a class="phos-back" href="%1$s"><span class="phos-sign">~ $</span> cd ..</a><p class="phos-rail-num" aria-hidden="true">%2$03d</p><dl class="phos-rail-meta"><div><dt>date</dt><dd><time datetime="%3$s">%4$s</time></dd></div><div><dt>read</dt><dd>%5$s</dd></div></dl><nav class="phos-toc" data-phos-toc aria-label="Contents" hidden><p class="phos-toc-head">contents</p><ol></ol></nav></div></aside>',
+		esc_url( home_url( '/blog/' ) ),
 		(int) cotrimdev_post_number( $id ),
 		esc_attr( get_the_date( 'c', $id ) ),
 		esc_html( get_the_date( 'Y.m.d', $id ) ),
-		esc_html( str_replace( 'm', ' min', cotrimdev_reading_time( $id ) ) ),
-		esc_attr( $tag ),
-		esc_url( add_query_arg( 'tag', $tag, home_url( '/blog/' ) ) )
+		esc_html( cotrimdev_reading_time( $id ) )
 	);
 }
 add_shortcode( 'con_post_rail', 'cotrimdev_sc_post_rail' );
 
+function cotrimdev_sc_post_breadcrumbs() {
+	return sprintf( '<a class="phos-back phos-back--inline" href="%s"><span class="phos-sign">~ $</span> cd ..</a>', esc_url( home_url( '/blog/' ) ) );
+}
+add_shortcode( 'con_post_breadcrumbs', 'cotrimdev_sc_post_breadcrumbs' );
+
 function cotrimdev_sc_post_dek() {
-	$id      = get_the_ID();
-	$excerpt = get_post_field( 'post_excerpt', $id );
-	if ( empty( $excerpt ) ) {
-		return '';
-	}
-	return '<p class="con-dek">' . esc_html( $excerpt ) . '</p>';
+	$excerpt = get_post_field( 'post_excerpt', get_the_ID() );
+	return $excerpt ? '<p class="phos-dek">' . esc_html( $excerpt ) . '</p>' : '';
 }
 add_shortcode( 'con_post_dek', 'cotrimdev_sc_post_dek' );
 
 function cotrimdev_sc_post_tags() {
-	$id    = get_the_ID();
-	$terms = get_the_terms( $id, 'post_tag' );
+	$terms = get_the_terms( get_the_ID(), 'post_tag' );
 	if ( ! is_array( $terms ) || empty( $terms ) ) {
 		return '';
 	}
-	$primary = cotrimdev_primary_tag( $id );
-	$links   = '';
+	$links = '';
 	foreach ( $terms as $t ) {
-		$links .= sprintf(
-			'<a class="con-badge con-badge--%1$s" href="%2$s">%3$s</a>',
-			$t->slug === $primary ? esc_attr( $primary ) : 'plain',
-			esc_url( get_term_link( $t ) ),
-			esc_html( $t->slug )
-		);
+		$links .= sprintf( '<a class="phos-chip" href="%1$s">%2$s</a>', esc_url( get_term_link( $t ) ), esc_html( $t->slug ) );
 	}
-	return '<div class="con-post-tags">' . $links . '</div>';
+	return '<div class="phos-post-tags"><span class="phos-sign">tags</span>' . $links . '</div>';
 }
 add_shortcode( 'con_post_tags', 'cotrimdev_sc_post_tags' );
 
@@ -572,31 +541,31 @@ function cotrimdev_sc_post_prevnext() {
 	if ( ! $prev && ! $next ) {
 		return '';
 	}
-
-	$out = '<nav class="con-prevnext">';
-	if ( $prev ) {
-		$out .= sprintf(
-			'<a class="con-prevnext-card con-prevnext-card--prev" href="%1$s"><span class="con-prevnext-eyebrow">← #%2$03d</span><span class="con-prevnext-title" style="view-transition-name:con-post-%4$d">%3$s</span></a>',
-			esc_url( get_permalink( $prev->ID ) ),
-			(int) cotrimdev_post_number( $prev->ID ),
-			esc_html( get_the_title( $prev->ID ) ),
-			(int) $prev->ID
+	$card = function ( $post, $dir ) {
+		if ( ! $post ) {
+			return '<span></span>';
+		}
+		return sprintf(
+			'<a class="phos-pn phos-pn--%1$s" href="%2$s"><span class="phos-pn-dir">%3$s #%4$03d</span><span class="phos-pn-title" style="view-transition-name:phos-post-%5$d">%6$s</span></a>',
+			$dir,
+			esc_url( get_permalink( $post->ID ) ),
+			'prev' === $dir ? '&larr; prev' : 'next &rarr;',
+			(int) cotrimdev_post_number( $post->ID ),
+			(int) $post->ID,
+			esc_html( get_the_title( $post->ID ) )
 		);
-	} else {
-		$out .= '<span></span>';
-	}
-	if ( $next ) {
-		$out .= sprintf(
-			'<a class="con-prevnext-card con-prevnext-card--next" href="%1$s"><span class="con-prevnext-eyebrow">#%2$03d →</span><span class="con-prevnext-title" style="view-transition-name:con-post-%4$d">%3$s</span></a>',
-			esc_url( get_permalink( $next->ID ) ),
-			(int) cotrimdev_post_number( $next->ID ),
-			esc_html( get_the_title( $next->ID ) ),
-			(int) $next->ID
-		);
-	} else {
-		$out .= '<span></span>';
-	}
-	$out .= '</nav>';
-	return $out;
+	};
+	return '<nav class="phos-prevnext" aria-label="More posts">' . $card( $prev, 'prev' ) . $card( $next, 'next' ) . '</nav>';
 }
 add_shortcode( 'con_post_prevnext', 'cotrimdev_sc_post_prevnext' );
+
+function cotrimdev_sc_404_path() {
+	$path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
+	return esc_html( $path ? untrailingslashit( $path ) : '/that-page' );
+}
+add_shortcode( 'phos_404_path', 'cotrimdev_sc_404_path' );
+
+function cotrimdev_sc_modified() {
+	return sprintf( '<time datetime="%1$s">%2$s</time>', esc_attr( get_the_modified_date( 'c' ) ), esc_html( get_the_modified_date( 'Y.m.d' ) ) );
+}
+add_shortcode( 'phos_modified', 'cotrimdev_sc_modified' );

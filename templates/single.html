@@ -1,46 +1,26 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:html -->
-<div class="con-progress" data-con-progress aria-hidden="true"><div class="con-progress-fill"></div></div>
-<!-- /wp:html -->
-
-<!-- wp:group {"tagName":"main","className":"con-article","layout":{"type":"default"}} -->
-<main class="wp-block-group con-article">
-
-	<!-- wp:shortcode -->
-	[con_post_rail]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_breadcrumbs]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_meta]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:post-title {"level":1,"className":"con-h1-post"} /-->
-
-	<!-- wp:shortcode -->
-	[con_post_dek]
-	<!-- /wp:shortcode -->
+<!-- wp:group {"tagName":"main","className":"phos-article","layout":{"type":"default"}} -->
+<main class="wp-block-group phos-article">
 
 	<!-- wp:html -->
-	<hr class="con-rule con-rule--head" />
+	[con_post_rail]
+	[con_post_breadcrumbs]
+	[con_post_meta]
 	<!-- /wp:html -->
 
-	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
-
-	<!-- wp:shortcode -->
-	[con_post_tags]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_prevnext]
-	<!-- /wp:shortcode -->
+	<!-- wp:post-title {"level":1,"className":"phos-title"} /-->
 
 	<!-- wp:html -->
-	<p class="con-eof"><span class="sign">~ $</span> end of file</p>
+	[con_post_dek]
+	<!-- /wp:html -->
+
+	<!-- wp:post-content {"className":"phos-prose","layout":{"type":"default"}} /-->
+
+	<!-- wp:html -->
+	[con_post_tags]
+	<p class="phos-eof"><span class="phos-sign">~ $</span> eof<span class="phos-cursor" aria-hidden="true"></span></p>
+	[con_post_prevnext]
 	<!-- /wp:html -->
 
 </main>

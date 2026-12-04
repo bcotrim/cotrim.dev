@@ -1,18 +1,18 @@
 /*
-Theme Name: Cotrim.dev Console
+Theme Name: Cotrim Phosphor (Opus)
 Theme URI: https://cotrim.dev
 Template: twentytwentyfive
-Description: A dark, terminal-native block theme for cotrim.dev. Geist + JetBrains Mono, hairlines, a single phosphor-green accent. Child theme of Twenty Twenty-Five.
+Description: A CRT phosphor terminal theme for cotrim.dev: VT323 + JetBrains Mono, scanlines and bloom, a switchable P1/P3/P4 tube, BBS menus. Child theme of Twenty Twenty-Five.
 Author: Bernardo Cotrim
 Author URI: https://cotrim.dev
-Version: 3.2.1
+Version: 4.0.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: cotrimdev-console
+Text Domain: cotrim-phosphor-opus
 Tags: blog, one-column, custom-colors, custom-menu, editor-style, full-site-editing, block-styles, dark-mode, block-patterns, block-templates
 */
 
-/* Visual rules live in assets/css/terminal.css; theme.json handles tokens. */
+/* Visual rules live in assets/css/phosphor.css; theme.json handles tokens. */

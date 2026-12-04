@@ -132,7 +132,7 @@
 		ctx.fillText(text, ctx.textAlign === 'left' ? 0 : width / 2, height * (o.middle || 0.54));
 		const pixels = ctx.getImageData(0, 0, width, height).data;
 		const data = new Uint8Array(width * height);
-		for (let i = 0; i < data.length; i++) data[i] = pixels[i * 4];
+		for (let i = 0; i < data.length; i++) data[i] = Math.min(255, pixels[i * 4] * (o.gain || 1));
 		return { width, height, data };
 	}
 
@@ -203,7 +203,7 @@
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
 
 		const canvas = document.createElement('canvas');
-		canvas.className = 'con-ascii-canvas';
+		canvas.className = 'phos-ascii-canvas';
 		canvas.setAttribute('aria-hidden', 'true');
 
 		let gl = null;
@@ -246,8 +246,13 @@
 		gl.uniform1i(loc('tAtlas'), 1);
 		gl.uniform1f(loc('uGlyphs'), RAMP.length);
 		gl.uniform1f(loc('uRadius'), radius);
-		gl.uniform3fv(loc('uColor'), toRgb(styles.getPropertyValue('--green'), styles.color));
-		gl.uniform3fv(loc('uHot'), toRgb(styles.getPropertyValue('--green-hi'), styles.color));
+		function setColors() {
+			const cs = getComputedStyle(container);
+			gl.uniform3fv(loc('uColor'), toRgb(cs.getPropertyValue('--ink'), cs.color));
+			gl.uniform3fv(loc('uHot'), toRgb(cs.getPropertyValue('--hi'), cs.color));
+			dirty = true;
+			wake();
+		}
 		gl.uniform2f(u.pointer, -10, -10);
 
 		container.append(canvas);
@@ -331,6 +336,8 @@
 		document.documentElement.addEventListener('pointerleave', onLeave);
 		document.addEventListener('visibilitychange', wake);
 
+		document.addEventListener('phos-change', setColors);
+		setColors();
 		resize();
 		container.classList.add('is-live');
 		wake();
@@ -343,6 +350,7 @@
 			window.removeEventListener('pointerdown', onPointer);
 			document.documentElement.removeEventListener('pointerleave', onLeave);
 			document.removeEventListener('visibilitychange', wake);
+			document.removeEventListener('phos-change', setColors);
 			canvas.remove();
 			container.classList.remove('is-live');
 			const lose = gl.getExtension('WEBGL_lose_context');

@@ -1,19 +1,20 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page">
+<!-- wp:group {"tagName":"main","className":"phos-page","layout":{"type":"default"}} -->
+<main class="wp-block-group phos-page">
 
 	<!-- wp:html -->
-	<p class="con-prompt"><span class="sign">~ $</span> ls blog/ &#45;&#45;filter</p>
+	<p class="phos-prompt"><span class="phos-sign">~ $</span> ls -l blog/ --filter</p>
 	<!-- /wp:html -->
 
-	<!-- wp:query-title {"type":"archive","level":1,"className":"con-h1-page"} /-->
+	<!-- wp:query-title {"type":"archive","level":1,"className":"phos-h1"} /-->
 
-	<!-- wp:term-description {"className":"con-subhead"} /-->
+	<!-- wp:term-description {"className":"phos-sub"} /-->
 
-	<!-- wp:shortcode -->
+	<!-- wp:html -->
 	[con_archive_list archive="1"]
-	<!-- /wp:shortcode -->
+	<p class="phos-eof"><a href="/blog/"><span class="phos-sign">~ $</span> cd ..</a> <span class="phos-dim"># all writing</span></p>
+	<!-- /wp:html -->
 
 </main>
 <!-- /wp:group -->

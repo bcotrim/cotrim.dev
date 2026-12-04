@@ -1,27 +1,13 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page">
+<!-- wp:group {"tagName":"main","className":"phos-page","layout":{"type":"default"}} -->
+<main class="wp-block-group phos-page">
 
-	<!-- wp:shortcode -->
+	<!-- wp:html -->
 	[con_archive_header]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<div class="con-filter" data-con-filter role="group" aria-label="Filter posts by tag">
-		<button type="button" class="con-chip is-active" data-filter="all" aria-pressed="true">all</button>
-		<button type="button" class="con-chip" data-filter="essay" aria-pressed="false">essay</button>
-		<button type="button" class="con-chip" data-filter="note" aria-pressed="false">note</button>
-		<button type="button" class="con-chip" data-filter="link" aria-pressed="false">link</button>
-	</div>
-	<!-- /wp:html -->
-
-	<!-- wp:shortcode -->
+	[phos_filter]
 	[con_archive_list]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<p class="con-eof"><a href="/feed/"><span class="sign">~ $</span> cat feed.xml <span class="note"># rss</span></a></p>
+	<p class="phos-eof"><a href="/feed/"><span class="phos-sign">~ $</span> cat feed.xml</a> <span class="phos-dim"># subscribe via rss</span></p>
 	<!-- /wp:html -->
 
 </main>

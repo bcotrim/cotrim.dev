@@ -1,43 +1,44 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page">
+<!-- wp:group {"tagName":"main","className":"phos-page phos-page--home","layout":{"type":"default"}} -->
+<main class="wp-block-group phos-page phos-page--home">
 
 	<!-- wp:html -->
-	<section class="con-hero" data-con-hero>
-		<p class="con-prompt"><span class="sign">~ $</span> <span class="cmd" data-con-type>whoami</span></p>
-		<div class="con-hero-text">
-		<h1 class="con-hero-name" data-boot>Bernardo Cotrim</h1>
-		<p class="con-role" data-boot>Software engineer at <b>Automattic</b>.</p>
-		<p class="con-lede" data-boot>14 yrs on the web. Portugal. Wife, two kids, three cats, a dog. Always something going on, and it's amazing.</p>
-		<div class="con-links" data-boot>
-			<a href="https://github.com/bcotrim"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>github</a>
-			<a href="https://linkedin.com/in/bcotrim"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>linkedin</a>
-			<a href="mailto:bernardo@cotrim.dev"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>mail</a>
-			<a href="/feed/"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>rss</a>
-		</div>
-		</div>
+	<section class="phos-hero" aria-labelledby="whoami">
 		[con_portrait]
+		<div class="phos-hero-text">
+			<p class="phos-prompt"><span class="phos-sign">~ $</span> whoami<span class="phos-cursor" aria-hidden="true"></span></p>
+			<h1 class="phos-hero-name" id="whoami">Bernardo Cotrim</h1>
+			<p class="phos-hero-role">Software engineer at Automattic, building tools for people who build with WordPress.</p>
+			<dl class="phos-sysinfo">
+				<div><dt>work</dt><dd>WordPress Studio <span class="phos-dim">2024–now</span><br>WordPress.com dev tools <span class="phos-dim">2021–now</span></dd></div>
+				<div><dt>shipped</dt><dd>~670 merged PRs on GitHub</dd></div>
+				<div><dt>web</dt><dd>14 yrs</dd></div>
+				<div><dt>base</dt><dd>Portugal</dd></div>
+				<div><dt>home</dt><dd>wife, two kids, three cats, a dog</dd></div>
+			</dl>
+			<p class="phos-hero-lede">Always something going on, and it's amazing.</p>
+		</div>
 	</section>
 	<!-- /wp:html -->
 
 	<!-- wp:html -->
-	<p class="con-eyebrow"><span><span class="sign">~ $</span> ls blog/ &#45;&#45;recent</span><a href="/blog">view all →</a></p>
-	<!-- /wp:html -->
-
-	<!-- wp:shortcode -->
-	[con_postlist count="5"]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<p class="con-eyebrow con-section"><span><span class="sign">~ $</span> ls projects/</span></p>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<div class="con-postlist con-postlist--projects">
-		<a class="con-row" href="https://github.com/Automattic/studio"><span class="col-num" aria-hidden="true"><svg class="con-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="col-title"><span class="t">wordpress-studio</span><small>Local WordPress dev environment. Desktop app and CLI, powered by Playground.</small></span><span class="col-date">2024 — now</span></a>
-		<a class="con-row" href="https://developer.wordpress.com/docs/developer-tools/"><span class="col-num" aria-hidden="true"><svg class="con-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="col-title"><span class="t">wpcom-dev-tools</span><small>Workflow and automation tooling for WordPress.com engineers.</small></span><span class="col-date">2021 — now</span></a>
-		<a class="con-row" href="https://github.com/bcotrim/cotrim.dev"><span class="col-num" aria-hidden="true"><svg class="con-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="col-title"><span class="t">cotrim.dev</span><small>This website. A block theme with no build step. Dog food.</small></span><span class="col-date">2025</span></a>
+	<div class="phos-menu">
+		<section class="phos-box" aria-labelledby="menu-writing">
+			<h2 class="phos-box-title" id="menu-writing"><span class="phos-box-key" aria-hidden="true">1</span> latest writing</h2>
+			[con_postlist count="5"]
+			<p class="phos-box-foot"><a href="/blog/">all writing <span aria-hidden="true">→</span></a></p>
+		</section>
+		<section class="phos-box" aria-labelledby="menu-projects">
+			<h2 class="phos-box-title" id="menu-projects"><span class="phos-box-key" aria-hidden="true">2</span> projects</h2>
+			<ul class="phos-projects">
+				<li><a href="https://github.com/Automattic/studio"><span class="phos-proj-name">WordPress Studio</span><span class="phos-proj-when">2024–now</span><span class="phos-proj-desc">Local WordPress development. Desktop app and CLI, powered by Playground.</span></a></li>
+				<li><a href="https://developer.wordpress.com/docs/developer-tools/"><span class="phos-proj-name">WP.com developer tools</span><span class="phos-proj-when">2021–now</span><span class="phos-proj-desc">Workflow and automation tooling for WordPress.com developers.</span></a></li>
+				<li><div><span class="phos-proj-name">ai-companion</span><span class="phos-proj-when"><mark class="phos-todo">TODO: year</mark></span><span class="phos-proj-desc">A native macOS desktop pet for Claude Code that mirrors what the agent is doing. <mark class="phos-todo">TODO: link</mark></span></div></li>
+				<li><div><span class="phos-proj-name">hostdeck</span><span class="phos-proj-when"><mark class="phos-todo">TODO: year</mark></span><span class="phos-proj-desc">A macOS app for <code>/etc/hosts</code>. <mark class="phos-todo">TODO: link</mark></span></div></li>
+				<li><a href="https://github.com/bcotrim/cotrim.dev"><span class="phos-proj-name">cotrim.dev</span><span class="phos-proj-when">2025–now</span><span class="phos-proj-desc">This site. A WordPress block theme with no build step, dogfooding WordPress.com.</span></a></li>
+			</ul>
+		</section>
 	</div>
 	<!-- /wp:html -->
 

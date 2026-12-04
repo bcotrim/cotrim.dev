@@ -209,7 +209,7 @@
 			case 'cat':
 				return open(arg);
 			case 'whoami': {
-				const hero = document.querySelector('[data-con-hero]');
+				const hero = document.querySelector('.phos-hero');
 				if (hero) {
 					dialog.close();
 					hero.scrollIntoView({ behavior: 'smooth' });

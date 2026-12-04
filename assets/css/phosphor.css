@@ -1,0 +1,1635 @@
+:root {
+	--wp--preset--color--bg: #050a07;
+	--wp--preset--color--code: #020503;
+	--wp--preset--color--surface: #0b140e;
+	--wp--preset--color--line: #1f4a2c;
+	--wp--preset--color--dim: #3aa863;
+	--wp--preset--color--ink: #5df28f;
+	--wp--preset--color--hi: #d4ffe0;
+}
+
+:root[data-phosphor="p3"] {
+	--wp--preset--color--bg: #0b0703;
+	--wp--preset--color--code: #060402;
+	--wp--preset--color--surface: #151008;
+	--wp--preset--color--line: #4d3614;
+	--wp--preset--color--dim: #c0812a;
+	--wp--preset--color--ink: #ffb547;
+	--wp--preset--color--hi: #fff0cc;
+}
+
+:root[data-phosphor="p4"] {
+	--wp--preset--color--bg: #08090b;
+	--wp--preset--color--code: #040506;
+	--wp--preset--color--surface: #111317;
+	--wp--preset--color--line: #353b44;
+	--wp--preset--color--dim: #8d96a1;
+	--wp--preset--color--ink: #cfd6de;
+	--wp--preset--color--hi: #ffffff;
+}
+
+:root {
+	--bg: var(--wp--preset--color--bg);
+	--code: var(--wp--preset--color--code);
+	--surface: var(--wp--preset--color--surface);
+	--line: var(--wp--preset--color--line);
+	--dim: var(--wp--preset--color--dim);
+	--ink: var(--wp--preset--color--ink);
+	--hi: var(--wp--preset--color--hi);
+	--wash: color-mix(in srgb, var(--ink) 9%, transparent);
+	--mono: var(--wp--preset--font-family--mono);
+	--display: var(--wp--preset--font-family--display);
+	--bloom: 0 0 0.35em color-mix(in srgb, currentColor 45%, transparent);
+	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--side: 24px;
+	--wide: 1120px;
+	--measure: 680px;
+	--bar-h: 56px;
+	--top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--bar-h));
+	color-scheme: dark;
+	background: var(--bg);
+	scroll-padding-top: calc(var(--top) + 24px);
+}
+
+:root[data-fx="off"] {
+	--bloom: none;
+}
+
+body.phos {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font: 400 16px/1.75 var(--mono);
+	font-variant-ligatures: none;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+
+body.phos > .wp-site-blocks {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding: 0;
+}
+
+.phos .wp-site-blocks > main { flex: 1 0 auto; }
+
+.phos ::selection {
+	background: var(--ink);
+	color: var(--bg);
+	text-shadow: none;
+}
+
+.phos :focus-visible {
+	outline: 2px solid var(--hi);
+	outline-offset: 3px;
+}
+
+.phos a {
+	color: var(--hi);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+	text-decoration-color: var(--dim);
+}
+
+.phos a:hover {
+	background: var(--ink);
+	color: var(--bg);
+	text-decoration-color: transparent;
+	text-shadow: none;
+}
+
+.phos .skip-link.screen-reader-text:focus {
+	clip-path: none;
+	z-index: 2000;
+	top: 8px;
+	left: 8px;
+	width: auto;
+	height: auto;
+	padding: 8px 12px;
+	background: var(--ink);
+	color: var(--bg);
+	font: 500 14px var(--mono);
+}
+
+.phos-sign { color: var(--dim); }
+.phos-dim { color: var(--dim); }
+.phos-err { color: var(--hi); }
+
+.phos-cursor {
+	display: inline-block;
+	width: 0.6em;
+	height: 1.1em;
+	margin-left: 0.25em;
+	vertical-align: -0.2em;
+	background: var(--ink);
+	box-shadow: var(--bloom);
+}
+
+.phos-motion .phos-cursor { animation: phos-blink 1.06s steps(1) infinite; }
+
+mark.phos-todo {
+	padding: 0 0.35em;
+	background: none;
+	color: var(--hi);
+	outline: 1px dashed var(--hi);
+	outline-offset: -1px;
+	font-size: 0.85em;
+	white-space: nowrap;
+}
+
+/* header */
+
+.wp-site-blocks > header.wp-block-template-part {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 50;
+	background: var(--bg);
+	border-bottom: 3px double var(--line);
+	view-transition-name: phos-header;
+}
+
+.phos-bar {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	max-width: var(--wide);
+	height: var(--bar-h);
+	margin: 0 auto;
+	padding: 0 var(--side);
+	font-size: 14px;
+}
+
+.phos a.phos-mark {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--hi);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.phos-pcode {
+	padding: 1px 8px 0;
+	background: var(--ink);
+	color: var(--bg);
+	font: 400 23px/1 var(--display);
+	text-shadow: none;
+	box-shadow: var(--bloom);
+}
+
+.phos-mark-name {
+	font: 400 28px/1 var(--display);
+	letter-spacing: 0.02em;
+	text-shadow: var(--bloom);
+}
+
+.phos a.phos-mark:hover { background: none; color: var(--hi); }
+
+.phos-nav ul {
+	display: flex;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.phos .phos-nav a {
+	display: block;
+	padding: 2px 10px;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.phos .phos-nav a::first-letter {
+	text-decoration: underline;
+	text-decoration-color: currentColor;
+	text-underline-offset: 0.25em;
+}
+
+[data-keys="off"] .phos .phos-nav a::first-letter { text-decoration: none; }
+
+.phos .phos-nav a[aria-current="page"] {
+	color: var(--hi);
+	box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.phos .phos-nav a:hover {
+	background: var(--ink);
+	color: var(--bg);
+	box-shadow: none;
+}
+
+.phos-bar-end {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-left: auto;
+}
+
+.phos-clock {
+	margin-right: 8px;
+	color: var(--dim);
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+[data-phos-clock], [data-phos-uptime] { font-variant-numeric: tabular-nums; }
+
+.phos-clock time { color: var(--ink); }
+
+.phos-btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 30px;
+	padding: 0 10px;
+	border: 1px solid var(--line);
+	background: none;
+	color: var(--ink);
+	font: 400 12px/1 var(--mono);
+	cursor: pointer;
+}
+
+.phos-btn:hover,
+.phos-setup[open] > .phos-btn {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: var(--bg);
+	text-shadow: none;
+}
+
+.phos-btn kbd { font: inherit; }
+
+.phos-cmd[hidden],
+.phos-setup[hidden] { display: none; }
+
+.phos-setup { position: relative; }
+
+.phos-setup > summary { list-style: none; }
+.phos-setup > summary::-webkit-details-marker { display: none; }
+
+.phos-setup-panel {
+	position: absolute;
+	top: calc(100% + 14px);
+	right: 0;
+	z-index: 60;
+	width: 260px;
+	padding: 6px 18px 16px;
+	border: 3px double var(--dim);
+	background: var(--surface);
+	font-size: 13px;
+}
+
+.phos-setup-title {
+	margin: 0 -18px 8px;
+	padding: 2px 18px;
+	background: var(--ink);
+	color: var(--bg);
+	font: 400 20px/1.2 var(--display);
+	text-transform: uppercase;
+	text-shadow: none;
+}
+
+.phos-setup fieldset {
+	margin: 0;
+	padding: 6px 0 2px;
+	border: 0;
+}
+
+.phos-setup legend {
+	padding: 0;
+	color: var(--dim);
+}
+
+.phos-setup label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 28px;
+	margin-right: 14px;
+	cursor: pointer;
+}
+
+.phos-setup input {
+	appearance: none;
+	width: 14px;
+	height: 14px;
+	margin: 0;
+	border: 1px solid var(--ink);
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+}
+
+.phos-setup input:checked {
+	background: var(--ink);
+	box-shadow: inset 0 0 0 3px var(--surface), var(--bloom);
+}
+
+.phos-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -3px;
+	height: 3px;
+	pointer-events: none;
+}
+
+.phos-progress-fill {
+	height: 100%;
+	background: repeating-linear-gradient(to right, var(--ink) 0 8px, transparent 8px 10px);
+	box-shadow: var(--bloom);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+}
+
+@supports (animation-timeline: scroll()) {
+	.phos-progress-fill {
+		animation: phos-progress linear both;
+		animation-timeline: scroll(root);
+	}
+}
+
+/* page frame */
+
+.phos-page,
+.phos-article {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--wide);
+	margin: 0 auto;
+	padding: 56px var(--side) 96px;
+}
+
+.phos-prompt {
+	margin: 0 0 12px;
+	color: var(--ink);
+	font-size: 14px;
+}
+
+.phos-h1,
+.phos .phos-h1 {
+	margin: 0 0 12px;
+	color: var(--hi);
+	font: 400 64px/1 var(--display);
+	letter-spacing: 0.01em;
+	text-shadow: var(--bloom);
+}
+
+.phos-sub {
+	max-width: 62ch;
+	margin: 0 0 48px;
+	color: var(--ink);
+	font-size: 15px;
+}
+
+.phos-eof {
+	margin: 56px 0 0;
+	color: var(--dim);
+	font-size: 14px;
+}
+
+.phos .phos-eof a { color: var(--ink); text-decoration: none; }
+.phos .phos-eof a:hover { color: var(--bg); }
+
+.phos-empty { color: var(--dim); }
+
+/* home */
+
+.phos-hero {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 64px;
+	margin-bottom: 80px;
+}
+
+.phos-portrait {
+	position: relative;
+	color: var(--ink);
+	font: 400 8.4px/1 var(--mono);
+	user-select: none;
+	text-shadow: none;
+}
+
+.phos-portrait pre {
+	margin: 0;
+	font: inherit;
+	color: inherit;
+	background: none;
+	transition: opacity 400ms var(--ease);
+}
+
+.phos-portrait .t1 { color: color-mix(in srgb, var(--ink) 38%, transparent); }
+.phos-portrait .t2 { color: color-mix(in srgb, var(--ink) 60%, transparent); }
+.phos-portrait .t3 { color: color-mix(in srgb, var(--ink) 85%, transparent); }
+.phos-portrait .t4 { color: var(--hi); text-shadow: var(--bloom); }
+
+.phos-portrait.is-gl.is-live pre,
+.phos-404.is-live > span { opacity: 0; }
+
+.phos-ascii-canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	filter: drop-shadow(0 0 3px color-mix(in srgb, var(--ink) 45%, transparent));
+}
+
+[data-fx="off"] .phos-ascii-canvas { filter: none; }
+
+.phos-hero-name {
+	margin: 0 0 10px;
+	color: var(--hi);
+	font: 400 96px/0.9 var(--display);
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+	text-shadow: var(--bloom);
+}
+
+.phos-hero-role {
+	max-width: 46ch;
+	margin: 0 0 28px;
+	color: var(--ink);
+	font-size: 17px;
+}
+
+.phos-sysinfo {
+	margin: 0 0 24px;
+	padding: 14px 0;
+	border-top: 1px dashed var(--line);
+	border-bottom: 1px dashed var(--line);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.phos-sysinfo > div {
+	display: grid;
+	grid-template-columns: 9ch 1fr;
+	gap: 12px;
+	padding: 3px 0;
+}
+
+.phos-sysinfo dt { color: var(--dim); }
+.phos-sysinfo dt::after { content: ":"; }
+.phos-sysinfo dd { margin: 0; color: var(--hi); }
+
+.phos-hero-lede {
+	margin: 0;
+	color: var(--ink);
+	font-size: 15px;
+}
+
+.phos-menu {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: 40px;
+	align-items: start;
+}
+
+.phos-box {
+	position: relative;
+	margin: 0;
+	padding: 30px 8px 12px;
+	border: 3px double var(--dim);
+}
+
+.phos-box-title,
+.phos .phos-box-title {
+	position: absolute;
+	top: -0.62em;
+	left: 14px;
+	margin: 0;
+	padding: 0 10px;
+	background: var(--bg);
+	color: var(--hi);
+	font: 400 28px/1 var(--display);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	text-shadow: var(--bloom);
+}
+
+.phos-box-key {
+	display: inline-block;
+	min-width: 0.9em;
+	margin-right: 4px;
+	padding: 0 0.2em;
+	background: var(--ink);
+	color: var(--bg);
+	text-align: center;
+	text-shadow: none;
+}
+
+.phos-box > p { margin: 0 10px 12px; }
+
+.phos-box-foot {
+	margin: 8px 10px 4px;
+	font-size: 14px;
+	text-align: right;
+}
+
+.phos .phos-box-foot a { text-decoration: none; }
+
+/* post rows: dot leaders, BBS lightbar on hover/focus */
+
+.phos-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.phos .phos-row > a {
+	display: flex;
+	align-items: baseline;
+	gap: 14px;
+	padding: 8px 10px;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.phos-row-num {
+	flex: none;
+	color: var(--dim);
+	font-size: 14px;
+}
+
+.phos-row-title {
+	min-width: 0;
+	color: var(--hi);
+	text-wrap: pretty;
+}
+
+.phos-row-lead {
+	flex: 1 1 24px;
+	min-width: 24px;
+	align-self: flex-end;
+	margin-bottom: 0.55em;
+	border-bottom: 2px dotted var(--line);
+}
+
+.phos-row-meta {
+	display: flex;
+	gap: 14px;
+	flex: none;
+	color: var(--dim);
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.phos-row-read { min-width: 6ch; text-align: right; }
+
+.phos-box .phos-row-read { display: none; }
+
+.phos-row-excerpt {
+	margin: -4px 0 6px calc(3ch + 24px);
+	color: var(--dim);
+	font-size: 14px;
+}
+
+.phos .phos-row > a:hover,
+.phos .phos-row > a:focus-visible {
+	background: var(--ink);
+	color: var(--bg);
+	text-shadow: none;
+	outline-offset: 0;
+}
+
+.phos .phos-row > a:hover *,
+.phos .phos-row > a:focus-visible * { color: var(--bg); border-color: var(--bg); }
+
+.phos-projects {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.phos-projects li > a,
+.phos-projects li > div {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 2px 16px;
+	padding: 9px 10px 10px;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.phos-projects li + li { border-top: 1px dashed var(--line); }
+
+.phos-proj-name { color: var(--hi); }
+
+.phos-proj-when {
+	color: var(--dim);
+	font-size: 13px;
+}
+
+.phos-proj-desc {
+	grid-column: 1 / -1;
+	color: var(--ink);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.phos .phos-projects a:hover,
+.phos .phos-projects a:focus-visible {
+	background: var(--ink);
+	color: var(--bg);
+	text-shadow: none;
+}
+
+.phos .phos-projects a:hover *,
+.phos .phos-projects a:focus-visible * { color: var(--bg); }
+
+.phos-projects code {
+	font: inherit;
+	color: var(--hi);
+}
+
+/* archive */
+
+.phos-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: -24px 0 40px;
+}
+
+.phos-chip {
+	padding: 3px 10px;
+	border: 1px solid var(--line);
+	background: none;
+	color: var(--ink);
+	font: 400 13px/1.4 var(--mono);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.phos .phos-chip:hover,
+.phos-chip[aria-pressed="true"] {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: var(--bg);
+	text-shadow: none;
+}
+
+.phos-archive {
+	max-width: 880px;
+	border: 3px double var(--dim);
+	padding: 8px 8px 12px;
+}
+
+.phos-year + .phos-year { margin-top: 12px; }
+
+.phos-year-head,
+.phos .phos-year-head {
+	display: flex;
+	justify-content: space-between;
+	margin: 0 0 4px;
+	padding: 2px 10px;
+	background: var(--ink);
+	color: var(--bg);
+	font: 400 24px/1.2 var(--display);
+	text-shadow: none;
+}
+
+.phos-year-count { font-size: 20px; }
+
+.phos-empty-filter {
+	margin: 16px 10px;
+	color: var(--dim);
+}
+
+/* post */
+
+.phos-article {
+	position: relative;
+	max-width: calc(var(--measure) + 2 * var(--side));
+	padding-top: 48px;
+}
+
+.phos-rail { display: none; }
+
+.phos-back {
+	display: inline-block;
+	margin-bottom: 28px;
+	font-size: 14px;
+}
+
+.phos .phos-back { color: var(--ink); text-decoration: none; }
+
+.phos-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin: 0 0 14px;
+	color: var(--dim);
+	font-size: 13px;
+}
+
+.phos-meta-num {
+	padding: 0 6px;
+	background: var(--ink);
+	color: var(--bg);
+	text-shadow: none;
+}
+
+.phos .phos-title {
+	margin: 0 0 20px;
+	color: var(--hi);
+	font: 400 64px/0.98 var(--display);
+	letter-spacing: 0.005em;
+	text-wrap: balance;
+	text-shadow: var(--bloom);
+}
+
+.phos-dek {
+	margin: 0 0 8px;
+	color: var(--ink);
+	font-size: 17px;
+}
+
+.phos-prose {
+	margin-top: 40px;
+	padding-top: 40px;
+	border-top: 3px double var(--line);
+	counter-reset: h2;
+}
+
+.phos-page .phos-prose:empty { display: none; }
+
+.phos-prose > * { margin: 0 0 1.4em; }
+
+.phos-prose p { text-wrap: pretty; }
+
+.phos-prose strong { color: var(--hi); font-weight: 700; }
+
+.phos-prose :is(h2, h3, h4) {
+	position: relative;
+	color: var(--hi);
+	font-family: var(--display);
+	font-weight: 400;
+	text-wrap: balance;
+	text-shadow: var(--bloom);
+}
+
+.phos-prose h2 {
+	margin: 1.9em 0 0.6em;
+	font-size: 40px;
+	line-height: 1;
+	counter-increment: h2;
+	counter-reset: h3;
+}
+
+.phos-prose h2::before {
+	content: counter(h2) ".0 ";
+	content: counter(h2) ".0 " / "";
+	color: var(--dim);
+}
+
+.phos-prose h3 {
+	margin: 2em 0 0.5em;
+	font-size: 30px;
+	line-height: 1.05;
+	counter-increment: h3;
+}
+
+.phos-prose h3::before {
+	content: counter(h2) "." counter(h3) " ";
+	content: counter(h2) "." counter(h3) " " / "";
+	color: var(--dim);
+}
+
+.phos-prose h4 {
+	margin: 1.8em 0 0.4em;
+	font-size: 24px;
+}
+
+.phos-prose :is(h2, h3, h4) > code {
+	font: inherit;
+	padding: 0;
+	background: none;
+	border: 0;
+	color: var(--ink);
+}
+
+.phos .phos-anchor {
+	margin-left: 0.3em;
+	color: var(--dim);
+	text-decoration: none;
+	opacity: 0;
+}
+
+.phos-prose :is(h2, h3, h4):hover .phos-anchor,
+.phos .phos-anchor:focus-visible { opacity: 1; }
+
+@media (hover: none) {
+	.phos .phos-anchor { display: none; }
+}
+
+.phos-prose :is(ul, ol) { padding-left: 2.2em; }
+
+.phos-prose li { margin-bottom: 0.4em; }
+
+.phos-prose ul > li { list-style: none; position: relative; }
+
+.phos-prose ul > li::before {
+	content: "▪";
+	content: "▪" / "";
+	position: absolute;
+	left: -1.4em;
+	color: var(--dim);
+}
+
+.phos-prose ol > li::marker { color: var(--dim); }
+
+.phos-prose :not(pre) > code {
+	padding: 0.05em 0.35em;
+	background: var(--wash);
+	color: var(--hi);
+	font: inherit;
+	font-size: 0.94em;
+}
+
+.phos-prose hr,
+.phos-prose .wp-block-separator {
+	height: 0;
+	margin: 3em 0;
+	border: 0;
+	border-top: 3px double var(--line);
+	background: none;
+}
+
+.phos-prose .wp-block-code,
+.phos-prose .wp-block-preformatted {
+	position: relative;
+	margin: 2em 0;
+	padding: 22px 0 16px;
+	border: 1px solid var(--line);
+	background: var(--code);
+	color: var(--ink);
+	font: 400 14px/1.65 var(--mono);
+}
+
+.phos-prose .wp-block-preformatted { padding: 18px 20px; overflow-x: auto; }
+
+.phos-prose .wp-block-code > span {
+	display: block;
+	overflow-x: auto;
+	padding: 0 20px;
+}
+
+.phos-prose .wp-block-code code {
+	display: block;
+	padding: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	white-space: pre;
+	tab-size: 4;
+}
+
+.phos-prose .wp-block-code code.shcb-wrap-lines { white-space: pre-wrap; }
+
+.phos-prose .wp-block-code::before {
+	content: "code";
+	content: "code" / "";
+	position: absolute;
+	top: -0.75em;
+	left: 14px;
+	padding: 0 8px;
+	background: var(--bg);
+	color: var(--dim);
+	font: 400 21px/1.2 var(--display);
+	text-transform: uppercase;
+	text-shadow: none;
+}
+
+.phos-prose .wp-block-code[data-shcb-language-name]::before {
+	content: attr(data-shcb-language-name);
+	content: attr(data-shcb-language-name) / "";
+}
+
+.shcb-language {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.hljs.shcb-code-table {
+	display: table;
+	width: 100%;
+	border-spacing: 0;
+	counter-reset: line;
+}
+
+.hljs.shcb-code-table > .shcb-loc {
+	display: table-row;
+	background: none;
+	color: inherit;
+	counter-increment: line;
+}
+
+.hljs.shcb-code-table .shcb-loc > span { display: table-cell; }
+.hljs.shcb-code-table > mark.shcb-loc { background: var(--wash); }
+.hljs.shcb-line-numbers .shcb-loc > span { padding-left: 0.75em; }
+
+.hljs.shcb-line-numbers .shcb-loc::before {
+	content: counter(line);
+	display: table-cell;
+	width: 1%;
+	padding: 0 0.75em;
+	border-right: 1px solid var(--line);
+	color: var(--dim);
+	text-align: right;
+	user-select: none;
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-meta { color: var(--dim); font-style: italic; }
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-type,
+.hljs-doctag,
+.hljs-section,
+.hljs-strong { color: var(--hi); font-weight: 700; }
+
+.hljs-title,
+.hljs-name,
+.hljs-tag .hljs-name,
+.hljs-selector-id,
+.hljs-selector-class { color: var(--hi); }
+
+.hljs-string,
+.hljs-regexp,
+.hljs-symbol,
+.hljs-template-tag,
+.hljs-tag .hljs-attr { color: var(--ink); text-decoration: underline dotted color-mix(in srgb, var(--ink) 45%, transparent); text-underline-offset: 0.3em; }
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-attr,
+.hljs-params,
+.hljs-property { color: var(--hi); }
+
+.hljs-subst,
+.hljs-punctuation,
+.hljs-operator { color: var(--ink); }
+
+.hljs-addition { background: var(--wash); color: var(--hi); }
+.hljs-deletion { color: var(--dim); text-decoration: line-through; }
+.hljs-emphasis { font-style: italic; }
+.hljs-link { text-decoration: underline; }
+
+.phos-prose .wp-block-table {
+	margin: 2em 0;
+	overflow-x: auto;
+	border: 1px solid var(--line);
+}
+
+.phos-prose .wp-block-table table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: auto;
+	font-size: 14px;
+	line-height: 1.45;
+	font-variant-numeric: tabular-nums;
+}
+
+.phos-prose .wp-block-table :is(th, td) {
+	padding: 8px 14px;
+	border: 0;
+	text-align: left;
+	vertical-align: top;
+}
+
+.phos-prose .wp-block-table :is(th, td):not(:first-child) {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.phos-prose .wp-block-table thead { border: 0; }
+
+.phos-prose .wp-block-table th {
+	background: var(--ink);
+	color: var(--bg);
+	font-weight: 700;
+	text-shadow: none;
+}
+
+.phos-prose .wp-block-table tbody tr + tr td { border-top: 1px dashed var(--line); }
+
+.phos-prose .wp-block-table tbody tr:hover { background: var(--wash); }
+
+.phos-prose .wp-block-table td strong { text-shadow: var(--bloom); }
+
+.phos-prose .wp-block-table figcaption,
+.phos-prose figcaption {
+	margin: 8px 0 0;
+	padding: 0 14px 8px;
+	color: var(--dim);
+	font-size: 13px;
+	text-align: left;
+}
+
+.phos-prose .wp-block-pullquote {
+	margin: 2.6em 0;
+	padding: 28px 0;
+	border: 0;
+	border-top: 3px double var(--dim);
+	border-bottom: 3px double var(--dim);
+	text-align: left;
+}
+
+.phos-prose .wp-block-pullquote blockquote { margin: 0; padding: 0; border: 0; }
+
+.phos-prose .wp-block-pullquote p {
+	margin: 0;
+	color: var(--hi);
+	font: 400 38px/1.08 var(--display);
+	text-wrap: balance;
+	text-shadow: var(--bloom);
+}
+
+.phos-prose .wp-block-pullquote p::before { content: "> "; content: "> " / ""; color: var(--dim); }
+
+.phos-prose .wp-block-pullquote cite {
+	display: block;
+	margin-top: 12px;
+	color: var(--dim);
+	font-size: 13px;
+	font-style: normal;
+}
+
+.phos-prose blockquote.wp-block-quote,
+.phos-prose > blockquote {
+	margin: 2em 0;
+	padding: 2px 0 2px 20px;
+	border: 0;
+	border-left: 4px solid var(--dim);
+	color: var(--hi);
+}
+
+.phos-prose blockquote p:last-child { margin-bottom: 0; }
+
+.phos-prose blockquote cite { color: var(--dim); font-size: 13px; font-style: normal; }
+
+.phos-prose img {
+	max-width: 100%;
+	height: auto;
+	border: 1px solid var(--line);
+}
+
+.phos-prose figure { margin-left: 0; margin-right: 0; }
+
+.phos-prose .wp-block-jetpack-slideshow { margin: 2em 0; }
+
+.phos-prose .wp-block-jetpack-slideshow img { border: 0; }
+
+.phos-prose sup.fn a,
+.phos-prose sup a {
+	padding: 0 0.2em;
+	text-decoration: none;
+	font-size: 0.8em;
+}
+
+.phos-sidenote { display: none; }
+
+.phos-prose .wp-block-footnotes {
+	margin-top: 3em;
+	padding: 20px 0 0 2.2em;
+	border-top: 1px dashed var(--line);
+	color: var(--ink);
+	font-size: 14px;
+}
+
+.phos-post-tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 48px 0 0;
+	font-size: 13px;
+}
+
+.phos-prevnext {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	margin-top: 40px;
+}
+
+.phos .phos-pn {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 14px 16px;
+	border: 3px double var(--line);
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.phos-pn--next { text-align: right; }
+
+.phos-pn-dir { color: var(--dim); font-size: 13px; }
+
+.phos-pn-title {
+	color: var(--hi);
+	font: 400 24px/1.05 var(--display);
+}
+
+.phos .phos-pn:hover {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: var(--bg);
+}
+
+.phos .phos-pn:hover * { color: var(--bg); }
+
+/* now */
+
+.phos-now {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 48px 32px;
+	max-width: 960px;
+	margin-top: 24px;
+}
+
+.phos-now .phos-box { padding: 30px 18px 14px; }
+.phos-now .phos-box > p { margin: 0 0 8px; }
+.phos-now .phos-sysinfo { margin: 0; padding: 0; border: 0; }
+
+.phos-page > .phos-prose { max-width: var(--measure); }
+
+/* 404 */
+
+.phos-404 {
+	position: relative;
+	width: fit-content;
+	margin: 24px 0 8px;
+	color: var(--ink);
+	font: 400 clamp(150px, 34vw, 340px)/0.82 var(--display);
+	text-shadow: var(--bloom);
+}
+
+.phos-404 > span {
+	display: block;
+	transition: opacity 400ms var(--ease);
+}
+
+.phos-404-menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.phos .phos-404-menu a {
+	display: inline-block;
+	padding: 6px 14px 6px 6px;
+	border: 1px solid var(--line);
+	color: var(--hi);
+	text-decoration: none;
+}
+
+.phos .phos-404-menu a:hover .phos-box-key { background: var(--bg); color: var(--ink); }
+
+/* footer */
+
+.wp-site-blocks > footer.wp-block-template-part {
+	margin-top: auto;
+	border-top: 3px double var(--line);
+}
+
+.phos-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 28px;
+	max-width: var(--wide);
+	margin: 0 auto;
+	padding: 18px var(--side) 22px;
+	color: var(--dim);
+	font-size: 13px;
+}
+
+.phos-online { color: var(--ink); }
+
+.phos-led {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: var(--ink);
+	box-shadow: 0 0 6px var(--ink);
+}
+
+.phos-motion .phos-led { animation: phos-pulse 2.4s ease-in-out infinite; }
+
+.phos-status-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.phos .phos-status-links a { color: var(--ink); }
+
+.phos-build { margin-left: auto; }
+
+/* CRT: scanlines + vignette, rolling refresh band, boot screen */
+
+body.phos::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 900;
+	pointer-events: none;
+	background:
+		repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.2) 2px 3px),
+		radial-gradient(ellipse 120% 100% at 50% 50%, transparent 62%, rgb(0 0 0 / 0.5) 100%);
+}
+
+.phos-motion body.phos::before {
+	content: "";
+	position: fixed;
+	left: 0;
+	right: 0;
+	top: 0;
+	z-index: 901;
+	height: 22vh;
+	pointer-events: none;
+	background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ink) 4%, transparent) 70%, transparent);
+	animation: phos-roll 9s linear infinite;
+}
+
+[data-fx="off"] body.phos::after,
+[data-fx="off"] body.phos::before { display: none; }
+
+html.phos-boot::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 1001;
+	background: var(--bg);
+}
+
+.phos-bootscreen {
+	position: fixed;
+	inset: 0;
+	z-index: 1002;
+	box-sizing: border-box;
+	padding: max(10vh, 48px) max(7vw, 20px);
+	background: var(--bg);
+	color: var(--ink);
+	font: 400 15px/1.75 var(--mono);
+	text-shadow: var(--bloom);
+	cursor: pointer;
+	animation: phos-poweron 650ms var(--ease) both;
+}
+
+.phos-bootscreen pre {
+	margin: 0;
+	font: inherit;
+	white-space: pre-wrap;
+}
+
+.phos-bootscreen .phos-boot-head {
+	display: block;
+	margin-bottom: 1.2em;
+	color: var(--hi);
+	font: 400 34px/1 var(--display);
+}
+
+.phos-bootscreen .phos-boot-skip {
+	position: absolute;
+	bottom: max(6vh, 24px);
+	left: max(7vw, 20px);
+	color: var(--dim);
+	font-size: 13px;
+}
+
+.phos-bootscreen.is-off {
+	opacity: 0;
+	transition: opacity 220ms ease-out;
+}
+
+@property --slit {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
+html.phos-warm::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 1001;
+	pointer-events: none;
+	background: var(--bg);
+	-webkit-mask: linear-gradient(to bottom, #000 calc(50% - var(--slit)), transparent 0 calc(50% + var(--slit)), #000 0);
+	mask: linear-gradient(to bottom, #000 calc(50% - var(--slit)), transparent 0 calc(50% + var(--slit)), #000 0);
+	animation: phos-warmup 560ms var(--ease) forwards;
+}
+
+@keyframes phos-warmup {
+	0% { --slit: 0.2%; opacity: 1; }
+	75% { --slit: 50%; opacity: 1; }
+	100% { --slit: 50%; opacity: 0; visibility: hidden; }
+}
+
+.phos-degauss .wp-site-blocks { animation: phos-degauss 700ms ease-out; }
+
+@keyframes phos-poweron {
+	0% { transform: scale(0.6, 0.004); }
+	35% { transform: scale(1, 0.004); }
+	70%, 100% { transform: none; }
+}
+
+@keyframes phos-degauss {
+	0% { filter: none; transform: none; }
+	12% { filter: hue-rotate(120deg) saturate(3) blur(1.2px); transform: skewX(5deg) scale(1.012); }
+	30% { filter: hue-rotate(240deg) saturate(2.4) blur(0.6px); transform: skewX(-3.5deg); }
+	50% { filter: hue-rotate(320deg) saturate(1.6); transform: skewX(2deg); }
+	70% { transform: skewX(-0.8deg); filter: none; }
+	100% { filter: none; transform: none; }
+}
+
+@keyframes phos-roll {
+	from { transform: translateY(-22vh); }
+	to { transform: translateY(100vh); }
+}
+
+@keyframes phos-blink {
+	50% { opacity: 0; }
+}
+
+@keyframes phos-pulse {
+	50% { opacity: 0.35; }
+}
+
+@keyframes phos-progress {
+	to { transform: scaleX(1); }
+}
+
+@view-transition { navigation: auto; }
+
+::view-transition-group(*) { animation-duration: 260ms; }
+
+@media (prefers-reduced-motion: reduce) {
+	@view-transition { navigation: none; }
+
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	.phos-progress-fill {
+		animation-duration: auto !important;
+	}
+}
+
+/* wide: rail + sidenotes in the gutters */
+
+@media (min-width: 1240px) {
+	.phos-rail {
+		display: block;
+		position: absolute;
+		top: 48px;
+		bottom: 96px;
+		right: calc(100% + 8px);
+		width: 220px;
+	}
+
+	.phos-rail-inner {
+		position: sticky;
+		top: calc(var(--top) + 40px);
+	}
+
+	.phos-rail .phos-back { margin-bottom: 20px; }
+
+	.phos-rail-num {
+		margin: 0 0 8px;
+		color: var(--hi);
+		font: 400 72px/0.9 var(--display);
+		text-shadow: var(--bloom);
+	}
+
+	.phos-rail-meta {
+		margin: 0 0 28px;
+		font-size: 13px;
+	}
+
+	.phos-rail-meta div {
+		display: flex;
+		gap: 10px;
+	}
+
+	.phos-rail-meta dt { width: 5ch; color: var(--dim); }
+	.phos-rail-meta dd { margin: 0; }
+
+	.phos-toc {
+		font-size: 13px;
+		line-height: 1.45;
+	}
+
+	.phos-toc-head {
+		margin: 0 0 8px;
+		color: var(--dim);
+		text-transform: uppercase;
+	}
+
+	.phos-toc ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.phos .phos-toc a {
+		display: flex;
+		gap: 8px;
+		padding: 3px 6px;
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.phos-toc a span { color: var(--dim); }
+
+	.phos .phos-toc a[aria-current="true"] {
+		background: var(--wash);
+		color: var(--hi);
+		box-shadow: inset 2px 0 0 var(--ink);
+	}
+
+	.phos .phos-toc a:hover,
+	.phos .phos-toc a:hover span { background: var(--ink); color: var(--bg); }
+
+	.phos-back--inline,
+	.phos-article .phos-meta { display: none; }
+
+	.phos-sidenote {
+		display: block;
+		float: right;
+		clear: right;
+		box-sizing: border-box;
+		width: 220px;
+		margin: 4px -252px 16px 0;
+		padding-left: 12px;
+		border-left: 1px solid var(--line);
+		color: var(--dim);
+		font-size: 12.5px;
+		line-height: 1.55;
+	}
+
+	.phos-sidenote-num { color: var(--ink); }
+
+	.phos-prose .wp-block-footnotes { display: none; }
+
+	.phos-prose :is(h2, h3, h4) .phos-anchor {
+		position: absolute;
+		right: 100%;
+		margin: 0 12px 0 0;
+	}
+}
+
+/* narrow */
+
+@media (max-width: 900px) {
+	.phos-hero {
+		grid-template-columns: 1fr;
+		gap: 32px;
+		margin-bottom: 64px;
+	}
+
+	.phos-portrait { justify-self: center; }
+
+	.phos-menu { grid-template-columns: 1fr; gap: 48px; }
+
+	.phos-clock-label { display: none; }
+}
+
+@media (max-width: 720px) {
+	:root {
+		--side: 16px;
+		--bar-h: 96px;
+	}
+
+	.phos-bar {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		grid-template-areas: "mark end" "nav nav";
+		align-content: center;
+		row-gap: 8px;
+		column-gap: 12px;
+	}
+
+	.phos-mark { grid-area: mark; }
+	.phos-bar-end { grid-area: end; gap: 8px; }
+	.phos-nav { grid-area: nav; margin-left: -10px; }
+	.phos-clock { margin-right: 0; }
+
+	.phos-setup { position: static; }
+
+	.phos-setup-panel {
+		position: fixed;
+		top: calc(var(--top) + 8px);
+		left: var(--side);
+		right: var(--side);
+		width: auto;
+	}
+
+	.phos-portrait { font-size: 7px; }
+
+	body.phos { font-size: 15px; }
+
+	.phos-page,
+	.phos-article { padding-top: 36px; padding-bottom: 72px; }
+
+	.phos-h1,
+	.phos .phos-h1 { font-size: 48px; }
+
+	.phos-hero-name { font-size: 64px; }
+
+	.phos-hero-role { font-size: 16px; }
+
+	.phos .phos-title { font-size: 44px; }
+
+	.phos-prose h2 { font-size: 34px; }
+	.phos-prose h3 { font-size: 26px; }
+
+	.phos-prose .wp-block-pullquote p { font-size: 30px; }
+
+	.phos-prose :is(ul, ol) { padding-left: 1.6em; }
+
+	.phos-prose .wp-block-code,
+	.phos-prose .wp-block-preformatted { margin-left: calc(-1 * var(--side)); margin-right: calc(-1 * var(--side)); border-left: 0; border-right: 0; font-size: 13px; }
+
+	.phos-prose .wp-block-code > span { padding: 0 var(--side); }
+
+	.phos-prose .wp-block-table { margin-left: calc(-1 * var(--side)); margin-right: calc(-1 * var(--side)); border-left: 0; border-right: 0; }
+
+	.phos-prose .wp-block-table table { font-size: 12.5px; }
+
+	.phos-prose .wp-block-table :is(th, td) { padding: 7px 8px; }
+
+	.phos-prose .wp-block-table th { white-space: normal; }
+
+	.phos-prose .wp-block-table :is(th, td):first-child { min-width: 11ch; }
+
+	.phos-prose .wp-block-table :is(th, td):first-child { padding-left: var(--side); }
+
+	.phos-prose .wp-block-table :is(th, td):last-child { padding-right: var(--side); }
+
+	.phos-box { padding: 28px 2px 10px; }
+
+	.phos-box-title,
+	.phos .phos-box-title { font-size: 24px; left: 10px; }
+
+	.phos .phos-row > a {
+		flex-wrap: wrap;
+		row-gap: 0;
+		column-gap: 12px;
+		padding: 10px 8px;
+	}
+
+	.phos-row-title { flex: 1 1 0; }
+
+	.phos-row-lead { display: none; }
+
+	.phos-row-meta {
+		box-sizing: border-box;
+		flex-basis: 100%;
+		padding-left: calc(3ch + 12px);
+	}
+
+	.phos-row-excerpt { margin-left: calc(3ch + 20px); }
+
+	.phos-archive { margin: 0 calc(-1 * var(--side)); border-left: 0; border-right: 0; padding: 6px 0 10px; }
+
+	.phos-now { grid-template-columns: 1fr; gap: 40px; }
+
+	.phos-prevnext { grid-template-columns: 1fr; }
+
+	.phos-pn--next { text-align: left; }
+
+	.phos-status { gap: 10px 20px; }
+
+	.phos-build { margin-left: 0; }
+}
