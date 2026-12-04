@@ -289,6 +289,7 @@
 }
 
 .craft-foot a { color: var(--mute); text-decoration: none; }
+.craft-foot-links a { display: inline-block; padding-block: 3px; }
 .craft-foot a:hover { color: var(--ink); }
 .craft-foot-small { grid-column: 1 / -1; font-size: 13px; }
 .craft-foot-small a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
