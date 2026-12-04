@@ -1,10 +1,3 @@
-/**
- * Console — cotrim.dev v3 runtime behaviors.
- * Pulse/blink/hover are CSS-only. JS handles live uptime, active nav,
- * blog filter, reading-progress bar, the ASCII portrait render, the
- * whoami boot sequence, scroll-in stagger, and the card flashlight.
- */
-
 (function () {
 	'use strict';
 
@@ -142,7 +135,6 @@
 	function initPalette() {
 		const cfg = window.cotrimPalette;
 		if (!cfg || !cfg.assets) return;
-		const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 		let loading = null;
 
 		function inject(tag, attrs) {
@@ -169,8 +161,6 @@
 		const isTyping = (t) => t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName));
 
 		document.querySelectorAll('[data-palette-open]').forEach((button) => {
-			const key = button.querySelector('[data-palette-key]');
-			if (key) key.textContent = isMac ? '⌘K' : 'ctrl K';
 			button.hidden = false;
 			button.addEventListener('pointerenter', load, { once: true });
 			button.addEventListener('click', show);
@@ -186,92 +176,6 @@
 	}
 
 	const motion = () => document.documentElement.classList.contains('con-js');
-	const GLYPHS = '.,:;-~=+*o#%@';
-	const glyph = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
-
-	function createPortrait() {
-		const box = document.querySelector('[data-con-portrait]');
-		const pre = box && box.querySelector('pre');
-		if (!pre) return null;
-		const cells = [];
-		let row = 0;
-		pre.childNodes.forEach((node) => {
-			if (node.nodeType === Node.TEXT_NODE) {
-				row += (node.data.match(/\n/g) || []).length;
-				return;
-			}
-			const text = node.firstChild;
-			if (text) cells.push({ text, final: text.data, row });
-		});
-		const rows = row + 1;
-		let running = false;
-		let state = null;
-
-		function mountGl() {
-			const ascii = window.cotrimAscii;
-			if (!ascii) return Promise.resolve(false);
-			box.classList.add('is-gl');
-			return ascii.mount(box, ascii.fromAsciiText(pre.textContent), { columns: 83, cellAspect: 5 / 3, radius: 0.22 })
-				.then((destroy) => !!destroy, () => false)
-				.then((ok) => {
-					if (!ok) box.classList.remove('is-gl');
-					return ok;
-				});
-		}
-
-		function play() {
-			if (state) return;
-			state = 'pending';
-			mountGl().then((ok) => {
-				state = ok ? 'gl' : 'text';
-				if (ok) return;
-				playText();
-				box.addEventListener('pointerenter', () => playText('glitch'));
-			});
-		}
-
-		function playText(mode) {
-			if (running) return;
-			running = true;
-			const glitch = mode === 'glitch';
-			const duration = glitch ? 380 : 1100;
-			cells.forEach((c) => {
-				c.at = Array.from(c.final, () => glitch
-					? (Math.random() < 0.18 ? Math.random() * duration : 0)
-					: (c.row / rows) * 0.7 * duration + Math.random() * 0.3 * duration);
-			});
-			box.classList.add('is-live');
-			if (!glitch) {
-				box.classList.remove('is-rendering');
-				void box.offsetWidth;
-				box.classList.add('is-rendering');
-			}
-			const start = performance.now();
-			let last = 0;
-			function frame(now) {
-				const t = now - start;
-				if (t < duration) {
-					if (now - last > 33) {
-						last = now;
-						cells.forEach((c) => {
-							let out = '';
-							for (let i = 0; i < c.final.length; i++) out += t >= c.at[i] ? c.final[i] : glyph();
-							if (out !== c.text.data) c.text.data = out;
-						});
-					}
-					requestAnimationFrame(frame);
-					return;
-				}
-				cells.forEach((c) => { c.text.data = c.final; });
-				box.classList.remove('is-rendering');
-				running = false;
-			}
-			requestAnimationFrame(frame);
-		}
-
-		return { play };
-	}
-
 	function initGlyph404() {
 		const box = document.querySelector('[data-con-glyph]');
 		const ascii = window.cotrimAscii;
@@ -295,14 +199,10 @@
 			.catch(() => {});
 	}
 
-	function initBoot(portrait, done) {
+	function initBoot() {
 		const root = document.documentElement;
 		const hero = document.querySelector('[data-con-hero]');
-		if (!hero || !root.classList.contains('con-boot')) {
-			if (portrait) portrait.play();
-			done();
-			return;
-		}
+		if (!hero || !root.classList.contains('con-boot')) return;
 		const cmd = hero.querySelector('[data-con-type]');
 		const word = cmd.textContent;
 		const caret = document.createElement('span');
@@ -323,35 +223,14 @@
 				const items = hero.querySelectorAll('[data-boot]');
 				items.forEach((el, n) => setTimeout(() => {
 					el.classList.add('is-shown');
-					if (el.hasAttribute('data-con-portrait') && portrait) portrait.play();
 				}, n * 90));
 				setTimeout(() => {
 					caret.remove();
 					root.classList.remove('con-boot');
-					try { sessionStorage.setItem('con-booted', '1'); } catch (_) {}
-					done();
+					try { localStorage.setItem('cotrim-phosphor-sol-booted', '1'); } catch (_) {}
 				}, items.length * 90 + 200);
 			}, 180);
 		})();
-	}
-
-	function initStagger() {
-		const targets = document.querySelectorAll('.con-postlist .con-row, .con-project-card, .con-now-card, .con-kv > div');
-		if (!targets.length) return;
-		if (!('IntersectionObserver' in window)) {
-			targets.forEach((el) => el.classList.add('is-in'));
-			return;
-		}
-		const io = new IntersectionObserver((entries) => {
-			let n = 0;
-			entries.forEach((e) => {
-				if (!e.isIntersecting) return;
-				e.target.style.setProperty('--d', Math.min(n++, 12) * 35 + 'ms');
-				e.target.classList.add('is-in');
-				io.unobserve(e.target);
-			});
-		}, { rootMargin: '0px 0px -8% 0px' });
-		targets.forEach((el) => io.observe(el));
 	}
 
 	function initFlashlight() {
@@ -369,7 +248,7 @@
 		if (!motion()) return;
 		initFlashlight();
 		initGlyph404();
-		initBoot(createPortrait(), initStagger);
+		initBoot();
 	}
 
 	function ready(fn) {

@@ -5,17 +5,17 @@
 		"appearanceTools": true,
 		"color": {
 			"palette": [
-				{ "slug": "bg",        "color": "#0D0D0D",                    "name": "Background" },
-				{ "slug": "surface",   "color": "#181818",                    "name": "Surface" },
-				{ "slug": "code-bg",   "color": "#080808",                    "name": "Code Background" },
+				{ "slug": "bg",        "color": "#11150F",                    "name": "Background" },
+				{ "slug": "surface",   "color": "#1B2317",                    "name": "Surface" },
+				{ "slug": "code-bg",   "color": "#0B1009",                    "name": "Code Background" },
 				{ "slug": "line",      "color": "rgba(255,255,255,0.09)",     "name": "Line" },
 				{ "slug": "line-bold", "color": "rgba(255,255,255,0.14)",     "name": "Line Bold" },
-				{ "slug": "ink",       "color": "#EDEDED",                    "name": "Ink" },
-				{ "slug": "mute",      "color": "#ACACAC",                    "name": "Mute" },
-				{ "slug": "dim",       "color": "#9A9A9A",                    "name": "Dim" },
-				{ "slug": "faint",     "color": "#858585",                    "name": "Faint" },
-				{ "slug": "green",     "color": "#3FE07B",                    "name": "Green" },
-				{ "slug": "blue",      "color": "#6FE0EA",                    "name": "Cyan" },
+				{ "slug": "ink",       "color": "#ECF4D9",                    "name": "Ink" },
+				{ "slug": "mute",      "color": "#BCCAAE",                    "name": "Mute" },
+				{ "slug": "dim",       "color": "#AABBA0",                    "name": "Dim" },
+				{ "slug": "faint",     "color": "#94A787",                    "name": "Faint" },
+				{ "slug": "green",     "color": "#BEF784",                    "name": "Green" },
+				{ "slug": "blue",      "color": "#C7EDA9",                    "name": "Cyan" },
 				{ "slug": "amber",     "color": "#F8C463",                    "name": "Amber" },
 				{ "slug": "pink",      "color": "#A98BFF",                    "name": "Violet" }
 			],
@@ -111,7 +111,7 @@
 		"useRootPaddingAwareAlignments": true,
 		"custom": {
 			"uptime": { "since": "2024-06-01T00:00:00Z" },
-			"version": "v3.2 · 2026.11"
+			"version": "phosphor-sol · v1.0.0"
 		}
 	},
 	"styles": {
