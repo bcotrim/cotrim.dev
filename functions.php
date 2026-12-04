@@ -125,7 +125,7 @@ function cotrim_craft_heading_anchor( $html ) {
 		$attrs = ' id="' . esc_attr( $id ) . '"' . $attrs;
 	}
 	return sprintf(
-		'<h%1$s%2$s>%3$s<a class="craft-anchor" href="#%4$s" aria-label="%5$s">#</a></h%1$s>',
+		'<h%1$s%2$s><a class="craft-anchor" href="#%4$s" aria-label="%5$s">#</a>%3$s</h%1$s>',
 		$m[1],
 		$attrs,
 		$m[3],
