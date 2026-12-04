@@ -5,19 +5,19 @@
 		"appearanceTools": true,
 		"color": {
 			"palette": [
-				{ "slug": "bg",        "color": "#0D0D0D",                    "name": "Background" },
-				{ "slug": "surface",   "color": "#181818",                    "name": "Surface" },
-				{ "slug": "code-bg",   "color": "#080808",                    "name": "Code Background" },
-				{ "slug": "line",      "color": "rgba(255,255,255,0.09)",     "name": "Line" },
-				{ "slug": "line-bold", "color": "rgba(255,255,255,0.14)",     "name": "Line Bold" },
-				{ "slug": "ink",       "color": "#EDEDED",                    "name": "Ink" },
-				{ "slug": "mute",      "color": "#ACACAC",                    "name": "Mute" },
-				{ "slug": "dim",       "color": "#9A9A9A",                    "name": "Dim" },
-				{ "slug": "faint",     "color": "#858585",                    "name": "Faint" },
-				{ "slug": "green",     "color": "#3FE07B",                    "name": "Green" },
-				{ "slug": "blue",      "color": "#6FE0EA",                    "name": "Cyan" },
-				{ "slug": "amber",     "color": "#F8C463",                    "name": "Amber" },
-				{ "slug": "pink",      "color": "#A98BFF",                    "name": "Violet" }
+				{ "slug": "bg",        "color": "#f8f6f0",                    "name": "Background" },
+				{ "slug": "surface",   "color": "#efede5",                    "name": "Surface" },
+				{ "slug": "code-bg",   "color": "#eeece3",                    "name": "Code Background" },
+				{ "slug": "line",      "color": "#dedbd0",     "name": "Line" },
+				{ "slug": "line-bold", "color": "#bdb9ac",     "name": "Line Bold" },
+				{ "slug": "ink",       "color": "#24241f",                    "name": "Ink" },
+				{ "slug": "mute",      "color": "#52534b",                    "name": "Mute" },
+				{ "slug": "dim",       "color": "#595a50",                    "name": "Dim" },
+				{ "slug": "faint",     "color": "#5d5e54",                    "name": "Faint" },
+				{ "slug": "green",     "color": "#2649ae",                    "name": "Green" },
+				{ "slug": "blue",      "color": "#2649ae",                    "name": "Cyan" },
+				{ "slug": "amber",     "color": "#8c441a",                    "name": "Amber" },
+				{ "slug": "pink",      "color": "#6e367d",                    "name": "Violet" }
 			],
 			"gradients": [],
 			"duotone": [],
@@ -108,11 +108,7 @@
 			"style": true,
 			"width": true
 		},
-		"useRootPaddingAwareAlignments": true,
-		"custom": {
-			"uptime": { "since": "2024-06-01T00:00:00Z" },
-			"version": "v3.2 · 2026.11"
-		}
+		"useRootPaddingAwareAlignments": true
 	},
 	"styles": {
 		"color": {

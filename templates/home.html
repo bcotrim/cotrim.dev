@@ -1,30 +1,14 @@
-<!-- wp:template-part {"slug":"header","area":"header"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page">
-
-	<!-- wp:shortcode -->
-	[con_archive_header]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<div class="con-filter" data-con-filter role="group" aria-label="Filter posts by tag">
-		<button type="button" class="con-chip is-active" data-filter="all" aria-pressed="true">all</button>
-		<button type="button" class="con-chip" data-filter="essay" aria-pressed="false">essay</button>
-		<button type="button" class="con-chip" data-filter="note" aria-pressed="false">note</button>
-		<button type="button" class="con-chip" data-filter="link" aria-pressed="false">link</button>
-	</div>
-	<!-- /wp:html -->
-
-	<!-- wp:shortcode -->
-	[con_archive_list]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<p class="con-eof"><a href="/feed/"><span class="sign">~ $</span> cat feed.xml <span class="note"># rss</span></a></p>
-	<!-- /wp:html -->
-
+<!-- wp:group {"tagName":"main","className":"sheet","layout":{"type":"default"}} -->
+<main class="wp-block-group sheet">
+<!-- wp:html -->
+<h1>Writing</h1><p class="page-intro">Notes on building developer tools, working with AI, and what happens when things break.</p>
+<!-- /wp:html -->
+<!-- wp:shortcode -->
+[con_archive_list]
+<!-- /wp:shortcode -->
 </main>
 <!-- /wp:group -->
 
-<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

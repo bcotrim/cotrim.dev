@@ -1,35 +1,16 @@
-<!-- wp:template-part {"slug":"header","area":"header"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page con-page--404","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page con-page--404">
-
-	<!-- wp:html -->
-	<div class="con-404-echo">
-		<span class="sign">~ $</span> cd /that-page<br/>
-		<span class="err">cd: no such file or directory: /that-page</span>
-	</div>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<div class="con-404-number" data-con-glyph><span>404</span></div>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<h1 class="con-404-h1">Nothing lives here.</h1>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<p class="con-404-body">The page you're looking for was moved, archived, or never existed. Try one of these instead.</p>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<div class="con-404-chips">
-		<a href="/"><span class="cd">cd</span>~</a>
-		<a href="/blog"><span class="cd">cd</span>~/blog</a>
-	</div>
-	<!-- /wp:html -->
-
+<!-- wp:group {"tagName":"main","className":"sheet","layout":{"type":"default"}} -->
+<main class="wp-block-group sheet">
+<!-- wp:html -->
+<div class="missing">
+	<p class="missing-code" aria-hidden="true">404<span>.</span></p>
+	<h1>Page not found</h1>
+	<p>The page may have moved or been removed.</p>
+	<div class="contact"><a href="/">← Back home</a><a href="/blog/">Browse writing →</a></div>
+</div>
+<!-- /wp:html -->
 </main>
 <!-- /wp:group -->
 
-<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
