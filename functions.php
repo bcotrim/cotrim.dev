@@ -1,6 +1,6 @@
 <?php
 /**
- * Cotrim Azulejo theme functions.
+ * Azulejo theme functions.
  *
  * @package Cotrim_Azulejo
  */

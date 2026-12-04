@@ -1,4 +1,4 @@
-# Cotrim Azulejo
+# Azulejo
 
 A quiet, crafted WordPress block theme for [cotrim.dev](https://cotrim.dev). Child of **Twenty Twenty-Five**. No build step.
 

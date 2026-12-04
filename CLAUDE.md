@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-WordPress block theme **Cotrim Azulejo** (`cotrim-azulejo`, child of **Twenty Twenty-Five**) for [cotrim.dev](https://cotrim.dev). Clean, crafted minimal: warm paper + ink, a single cobalt accent, Geist + JetBrains Mono, oversized tightly tracked display titles, light/dark that follows the OS unless the header toggle overrides it. The delight lives in micro-interactions, chiefly the azulejo tile wall on the home page and 404.
+WordPress block theme **Azulejo** (`cotrim-azulejo`, child of **Twenty Twenty-Five**) for [cotrim.dev](https://cotrim.dev). Clean, crafted minimal: warm paper + ink, a single cobalt accent, Geist + JetBrains Mono, oversized tightly tracked display titles, light/dark that follows the OS unless the header toggle overrides it. The delight lives in micro-interactions, chiefly the azulejo tile wall on the home page and 404.
 
 No build tooling: symlink into `wp-content/themes/` and activate.
 
