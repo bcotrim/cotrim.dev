@@ -121,6 +121,7 @@
 }
 
 .craft-wallwrap { margin: 0; }
+.craft-home .craft-wallwrap { order: 1; }
 
 .craft-wall {
 	display: grid;
@@ -658,6 +659,8 @@ a.craft-row:focus-visible .craft-row-arrow { opacity: 1; transform: none; }
 .craft-back:hover svg { transform: translateX(-3px); }
 
 .craft-meta-sep { width: 16px; height: 1px; background: var(--line-strong); }
+.craft-meta a:not(.craft-back) { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.craft-meta a:not(.craft-back):hover { color: var(--ink); }
 
 .craft .craft-article-head .craft-dek {
 	margin-top: 20px;
@@ -713,7 +716,7 @@ a.craft-row:focus-visible .craft-row-arrow { opacity: 1; transform: none; }
 	position: absolute;
 	right: 100%;
 	padding-right: 0.3em;
-	color: var(--line-strong);
+	color: var(--mute);
 	font-weight: 400;
 	text-decoration: none;
 	opacity: 0;
@@ -1211,7 +1214,7 @@ body:has(.craft-subscribe) .craft-foot { margin-top: 24px; }
 
 	.craft-404 .craft-wallwrap { max-width: 320px; }
 
-	.craft-home .craft-wallwrap { order: -1; }
+	.craft-home .craft-wallwrap { order: 0; }
 	.craft-home .craft-wall > :nth-child(n + 25) { display: none; }
 
 	.craft-project { grid-template-columns: minmax(0, 1fr) auto; }
