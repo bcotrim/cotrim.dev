@@ -1,29 +1,16 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page">
-
-	<!-- wp:shortcode -->
-	[con_archive_header]
-	<!-- /wp:shortcode -->
-
+<!-- wp:group {"tagName":"main","className":"ed-page","layout":{"type":"default"}} -->
+<main class="wp-block-group ed-page">
 	<!-- wp:html -->
-	<div class="con-filter" data-con-filter role="group" aria-label="Filter posts by tag">
-		<button type="button" class="con-chip is-active" data-filter="all" aria-pressed="true">all</button>
-		<button type="button" class="con-chip" data-filter="essay" aria-pressed="false">essay</button>
-		<button type="button" class="con-chip" data-filter="note" aria-pressed="false">note</button>
-		<button type="button" class="con-chip" data-filter="link" aria-pressed="false">link</button>
-	</div>
+	<header class="ed-page-head">
+		<p class="ed-kicker">The index</p>
+		<h1 class="ed-page-title">Writing</h1>
+		[ed_archive_dek]
+	</header>
+	[ed_index group="1"]
+	<p class="ed-more"><a href="/feed/">Subscribe by RSS →</a></p>
 	<!-- /wp:html -->
-
-	<!-- wp:shortcode -->
-	[con_archive_list]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<p class="con-eof"><a href="/feed/"><span class="sign">~ $</span> cat feed.xml <span class="note"># rss</span></a></p>
-	<!-- /wp:html -->
-
 </main>
 <!-- /wp:group -->
 

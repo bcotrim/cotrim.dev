@@ -1,48 +1,32 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
 <!-- wp:html -->
-<div class="con-progress" data-con-progress aria-hidden="true"><div class="con-progress-fill"></div></div>
+<div class="ed-progress" aria-hidden="true"></div>
 <!-- /wp:html -->
 
-<!-- wp:group {"tagName":"main","className":"con-article","layout":{"type":"default"}} -->
-<main class="wp-block-group con-article">
-
-	<!-- wp:shortcode -->
-	[con_post_rail]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_breadcrumbs]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_meta]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:post-title {"level":1,"className":"con-h1-post"} /-->
-
-	<!-- wp:shortcode -->
-	[con_post_dek]
-	<!-- /wp:shortcode -->
-
+<!-- wp:group {"tagName":"main","className":"ed-article","layout":{"type":"default"}} -->
+<main class="wp-block-group ed-article" data-article>
 	<!-- wp:html -->
-	<hr class="con-rule con-rule--head" />
+	[ed_post_rail]
 	<!-- /wp:html -->
 
-	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+	<!-- wp:group {"tagName":"header","className":"ed-post-head","layout":{"type":"default"}} -->
+	<header class="wp-block-group ed-post-head">
+		<!-- wp:html -->
+		[ed_post_kicker]
+		<!-- /wp:html -->
+		<!-- wp:post-title {"level":1,"className":"ed-post-title"} /-->
+		<!-- wp:html -->
+		[ed_post_dek]
+		<!-- /wp:html -->
+	</header>
+	<!-- /wp:group -->
 
-	<!-- wp:shortcode -->
-	[con_post_tags]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_prevnext]
-	<!-- /wp:shortcode -->
+	<!-- wp:post-content {"className":"ed-prose","layout":{"type":"default"}} /-->
 
 	<!-- wp:html -->
-	<p class="con-eof"><span class="sign">~ $</span> end of file</p>
+	[ed_post_end]
 	<!-- /wp:html -->
-
 </main>
 <!-- /wp:group -->
 

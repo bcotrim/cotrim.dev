@@ -1,46 +1,62 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page">
-
+<!-- wp:group {"tagName":"main","className":"ed-page ed-home","layout":{"type":"default"}} -->
+<main class="wp-block-group ed-page ed-home">
 	<!-- wp:html -->
-	<section class="con-hero" data-con-hero>
-		<p class="con-prompt"><span class="sign">~ $</span> <span class="cmd" data-con-type>whoami</span></p>
-		<div class="con-hero-text">
-		<h1 class="con-hero-name" data-boot>Bernardo Cotrim</h1>
-		<p class="con-role" data-boot>Software engineer at <b>Automattic</b>.</p>
-		<p class="con-lede" data-boot>14 yrs on the web. Portugal. Wife, two kids, three cats, a dog. Always something going on, and it's amazing.</p>
-		<div class="con-links" data-boot>
-			<a href="https://github.com/bcotrim"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>github</a>
-			<a href="https://linkedin.com/in/bcotrim"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>linkedin</a>
-			<a href="mailto:bernardo@cotrim.dev"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>mail</a>
-			<a href="/feed/"><svg class="con-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>rss</a>
+	<section class="ed-hero" aria-labelledby="ed-hero-name">
+		<div class="ed-hero-text">
+			<p class="ed-kicker">Software engineer at Automattic</p>
+			<h1 class="ed-hero-name" id="ed-hero-name">Bernardo Cotrim</h1>
+			<p class="ed-hero-dek">I build developer tools for WordPress, mostly WordPress Studio and the WordPress.com developer tooling, and write honest build logs about it.</p>
+			<p class="ed-hero-bio">14 yrs on the web. Portugal. Wife, two kids, three cats, a dog. Always something going on, and it's amazing.</p>
+			<ul class="ed-links" role="list">
+				<li><a href="https://github.com/bcotrim">GitHub</a></li>
+				<li><a href="https://linkedin.com/in/bcotrim">LinkedIn</a></li>
+				<li><a href="mailto:bernardo@cotrim.dev">Email</a></li>
+				<li><a href="/feed/">RSS</a></li>
+			</ul>
 		</div>
-		</div>
-		[con_portrait]
+		[ed_wall]
+	</section>
+
+	<section class="ed-section" aria-labelledby="ed-writing">
+		<h2 class="ed-section-label" id="ed-writing">Writing</h2>
+		[ed_lead]
+		[ed_index count="4" offset="1"]
+		<p class="ed-more"><a href="/blog/">The full index →</a></p>
+	</section>
+
+	<section class="ed-section" aria-labelledby="ed-work">
+		<h2 class="ed-section-label" id="ed-work">Work</h2>
+		<dl class="ed-work">
+			<div>
+				<dt><a href="https://github.com/Automattic/studio">WordPress Studio</a></dt>
+				<dd class="ed-work-when">2024 – now</dd>
+				<dd>Local WordPress development: a desktop app and CLI, powered by Playground and, lately, native PHP.</dd>
+			</div>
+			<div>
+				<dt><a href="https://developer.wordpress.com/docs/developer-tools/">WordPress.com developer tools</a></dt>
+				<dd class="ed-work-when">2021 – now</dd>
+				<dd>Workflow and automation tooling for developers building on WordPress.com.</dd>
+			</div>
+			<div>
+				<dt>ai-companion</dt>
+				<dd class="ed-work-when">TODO: year</dd>
+				<dd>A native macOS desktop pet for Claude Code that mirrors what the agent is doing. <span class="ed-todo">TODO: link</span></dd>
+			</div>
+			<div>
+				<dt>hostdeck</dt>
+				<dd class="ed-work-when">TODO: year</dd>
+				<dd>A macOS app for editing <code>/etc/hosts</code>. <span class="ed-todo">TODO: link</span></dd>
+			</div>
+			<div>
+				<dt><a href="https://github.com/bcotrim/cotrim.dev">cotrim.dev</a></dt>
+				<dd class="ed-work-when">2025 – now</dd>
+				<dd>This site. A WordPress block theme, built in the open.</dd>
+			</div>
+		</dl>
 	</section>
 	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<p class="con-eyebrow"><span><span class="sign">~ $</span> ls blog/ &#45;&#45;recent</span><a href="/blog">view all →</a></p>
-	<!-- /wp:html -->
-
-	<!-- wp:shortcode -->
-	[con_postlist count="5"]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<p class="con-eyebrow con-section"><span><span class="sign">~ $</span> ls projects/</span></p>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<div class="con-postlist con-postlist--projects">
-		<a class="con-row" href="https://github.com/Automattic/studio"><span class="col-num" aria-hidden="true"><svg class="con-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="col-title"><span class="t">wordpress-studio</span><small>Local WordPress dev environment. Desktop app and CLI, powered by Playground.</small></span><span class="col-date">2024 — now</span></a>
-		<a class="con-row" href="https://developer.wordpress.com/docs/developer-tools/"><span class="col-num" aria-hidden="true"><svg class="con-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="col-title"><span class="t">wpcom-dev-tools</span><small>Workflow and automation tooling for WordPress.com engineers.</small></span><span class="col-date">2021 — now</span></a>
-		<a class="con-row" href="https://github.com/bcotrim/cotrim.dev"><span class="col-num" aria-hidden="true"><svg class="con-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span class="col-title"><span class="t">cotrim.dev</span><small>This website. A block theme with no build step. Dog food.</small></span><span class="col-date">2025</span></a>
-	</div>
-	<!-- /wp:html -->
-
 </main>
 <!-- /wp:group -->
 

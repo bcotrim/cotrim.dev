@@ -1,34 +1,19 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page con-page--404","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page con-page--404">
-
+<!-- wp:group {"tagName":"main","className":"ed-page ed-404","layout":{"type":"default"}} -->
+<main class="wp-block-group ed-page ed-404">
 	<!-- wp:html -->
-	<div class="con-404-echo">
-		<span class="sign">~ $</span> cd /that-page<br/>
-		<span class="err">cd: no such file or directory: /that-page</span>
+	[ed_wall broken="1"]
+	<div class="ed-404-text">
+		<p class="ed-kicker">404 · Not found</p>
+		<h1 class="ed-page-title">This tile fell off the wall.</h1>
+		<p class="ed-page-dek">It happens to the best façades in Lisbon. The page you wanted moved, or never existed.</p>
+		<ul class="ed-links" role="list">
+			<li><a href="/">Home</a></li>
+			<li><a href="/blog/">All writing</a></li>
+		</ul>
 	</div>
 	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<div class="con-404-number" data-con-glyph><span>404</span></div>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<h1 class="con-404-h1">Nothing lives here.</h1>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<p class="con-404-body">The page you're looking for was moved, archived, or never existed. Try one of these instead.</p>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<div class="con-404-chips">
-		<a href="/"><span class="cd">cd</span>~</a>
-		<a href="/blog"><span class="cd">cd</span>~/blog</a>
-	</div>
-	<!-- /wp:html -->
-
 </main>
 <!-- /wp:group -->
 
