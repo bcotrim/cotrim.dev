@@ -1,46 +1,34 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
 <!-- wp:html -->
-<div class="con-progress" data-con-progress aria-hidden="true"><div class="con-progress-fill"></div></div>
+<div class="craft-progress" aria-hidden="true"></div>
 <!-- /wp:html -->
 
-<!-- wp:group {"tagName":"main","className":"con-article","layout":{"type":"default"}} -->
-<main class="wp-block-group con-article">
+<!-- wp:group {"tagName":"main","className":"craft-main craft-article","layout":{"type":"default"}} -->
+<main class="wp-block-group craft-main craft-article">
 
-	<!-- wp:shortcode -->
-	[con_post_rail]
-	<!-- /wp:shortcode -->
+	<!-- wp:group {"tagName":"header","className":"craft-article-head","layout":{"type":"default"}} -->
+	<header class="wp-block-group craft-article-head">
+		<!-- wp:shortcode -->
+		[craft_post_meta]
+		<!-- /wp:shortcode -->
 
-	<!-- wp:shortcode -->
-	[con_post_breadcrumbs]
-	<!-- /wp:shortcode -->
+		<!-- wp:post-title {"level":1} /-->
 
-	<!-- wp:shortcode -->
-	[con_post_meta]
-	<!-- /wp:shortcode -->
+		<!-- wp:shortcode -->
+		[craft_post_dek]
+		<!-- /wp:shortcode -->
+	</header>
+	<!-- /wp:group -->
 
-	<!-- wp:post-title {"level":1,"className":"con-h1-post"} /-->
-
-	<!-- wp:shortcode -->
-	[con_post_dek]
-	<!-- /wp:shortcode -->
+	<!-- wp:post-content {"className":"craft-prose","layout":{"type":"constrained"}} /-->
 
 	<!-- wp:html -->
-	<hr class="con-rule con-rule--head" />
-	<!-- /wp:html -->
-
-	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
-
-	<!-- wp:shortcode -->
-	[con_post_tags]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:shortcode -->
-	[con_post_prevnext]
-	<!-- /wp:shortcode -->
-
-	<!-- wp:html -->
-	<p class="con-eof"><span class="sign">~ $</span> end of file</p>
+	<div class="craft-article-foot">
+		[craft_post_tags]
+		<p class="craft-signoff"><span class="craft-glyph" aria-hidden="true"></span><span>Written in Portugal by Bernardo Cotrim. Spotted a mistake? <a href="mailto:bernardo@cotrim.dev">Tell me</a>.</span></p>
+		[craft_post_nav]
+	</div>
 	<!-- /wp:html -->
 
 </main>

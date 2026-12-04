@@ -1,35 +1,19 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"con-page con-page--404","layout":{"type":"default"}} -->
-<main class="wp-block-group con-page con-page--404">
-
-	<!-- wp:html -->
-	<div class="con-404-echo">
-		<span class="sign">~ $</span> cd /that-page<br/>
-		<span class="err">cd: no such file or directory: /that-page</span>
+<!-- wp:html -->
+<main class="craft-main craft-404">
+	<div class="craft-404-text">
+		<p class="craft-kicker">404 · Not found</p>
+		<h1>A tile fell off the wall.</h1>
+		<p class="craft-lede">This page moved, or it never existed. The rest of the wall is still standing.</p>
+		<ul class="craft-links">
+			<li><a href="/">Home</a></li>
+			<li><a href="/blog/">Writing</a></li>
+			<li><a href="/now/">Now</a></li>
+		</ul>
 	</div>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<div class="con-404-number" data-con-glyph><span>404</span></div>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<h1 class="con-404-h1">Nothing lives here.</h1>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<p class="con-404-body">The page you're looking for was moved, archived, or never existed. Try one of these instead.</p>
-	<!-- /wp:html -->
-
-	<!-- wp:html -->
-	<div class="con-404-chips">
-		<a href="/"><span class="cd">cd</span>~</a>
-		<a href="/blog"><span class="cd">cd</span>~/blog</a>
-	</div>
-	<!-- /wp:html -->
-
+	[craft_tiles cols="6" rows="6" missing="15" caption="One missing. Move across the rest to turn them."]
 </main>
-<!-- /wp:group -->
+<!-- /wp:html -->
 
 <!-- wp:template-part {"slug":"footer","area":"footer"} /-->

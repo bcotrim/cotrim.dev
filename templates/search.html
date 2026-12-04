@@ -1,0 +1,23 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"craft-main craft-list","layout":{"type":"default"}} -->
+<main class="wp-block-group craft-main craft-list">
+
+	<!-- wp:group {"tagName":"header","className":"craft-page-head","layout":{"type":"default"}} -->
+	<header class="wp-block-group craft-page-head">
+		<!-- wp:query-title {"type":"search","level":1} /-->
+		<!-- wp:term-description {"className":"craft-lede"} /-->
+		<!-- wp:html -->
+		<p class="craft-feed"><a href="/blog/">All writing</a></p>
+		<!-- /wp:html -->
+	</header>
+	<!-- /wp:group -->
+
+	<!-- wp:shortcode -->
+	[craft_archive]
+	<!-- /wp:shortcode -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

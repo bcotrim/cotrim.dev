@@ -1,18 +1,16 @@
 /*
-Theme Name: Cotrim.dev Console
+Theme Name: Cotrim Craft (Opus)
 Theme URI: https://cotrim.dev
 Template: twentytwentyfive
-Description: A dark, terminal-native block theme for cotrim.dev. Geist + JetBrains Mono, hairlines, a single phosphor-green accent. Child theme of Twenty Twenty-Five.
+Description: A quiet, crafted block theme for cotrim.dev. Warm paper, cobalt azulejo tiles, Geist and JetBrains Mono. Follows the OS light or dark setting. Child theme of Twenty Twenty-Five.
 Author: Bernardo Cotrim
 Author URI: https://cotrim.dev
-Version: 3.2.1
+Version: 1.0.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: cotrimdev-console
-Tags: blog, one-column, custom-colors, custom-menu, editor-style, full-site-editing, block-styles, dark-mode, block-patterns, block-templates
+Text Domain: cotrim-craft-opus
+Tags: blog, one-column, custom-colors, editor-style, full-site-editing, block-templates
 */
-
-/* Visual rules live in assets/css/terminal.css; theme.json handles tokens. */
