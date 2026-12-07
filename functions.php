@@ -267,14 +267,12 @@ function cotrim_craft_nav() {
 add_shortcode( 'craft_nav', 'cotrim_craft_nav' );
 
 function cotrim_craft_row( $post_id, $date_format ) {
-	$excerpt = get_post_field( 'post_excerpt', $post_id );
 	return sprintf(
-		'<li><a class="craft-row" href="%1$s"><span class="craft-row-num" aria-hidden="true">%2$03d</span><span class="craft-row-title"><span style="view-transition-name:craft-post-%3$d">%4$s</span>%5$s</span><span class="craft-row-meta"><time datetime="%6$s">%7$s</time><span aria-hidden="true"> · </span><span>%8$s<span class="screen-reader-text"> read</span></span></span><svg class="craft-row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>',
+		'<li><a class="craft-row" href="%1$s"><span class="craft-row-num" aria-hidden="true">%2$03d</span><span class="craft-row-title"><span style="view-transition-name:craft-post-%3$d">%4$s</span></span><span class="craft-row-meta"><time datetime="%5$s">%6$s</time><span aria-hidden="true"> · </span><span>%7$s<span class="screen-reader-text"> read</span></span></span><svg class="craft-row-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>',
 		esc_url( get_permalink( $post_id ) ),
 		(int) cotrim_craft_post_number( $post_id ),
 		(int) $post_id,
 		esc_html( get_the_title( $post_id ) ),
-		$excerpt ? '<small>' . esc_html( $excerpt ) . '</small>' : '',
 		esc_attr( get_the_date( 'c', $post_id ) ),
 		esc_html( get_the_date( $date_format, $post_id ) ),
 		esc_html( cotrim_craft_reading_time( $post_id ) )
